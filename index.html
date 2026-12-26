@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>양주 세움교회 — SEUM CHURCH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+<!-- Ready for real Blender .glb model drop-in (assets/3d/seum_church_3d.glb) -->
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<style>
+  :root {
+    --ivory: #FAF8F5;
+    --surface: #FFFFFF;
+    --twilight: #14161B;
+    --twilight-2: #1E2129;
+    --ink: #1C1B1A;
+    --muted: #66615B;
+    --line: #E6E0D8;
+    --terracotta: #C84B28;
+    --terracotta-dark: #A63B1D;
+    --amber: #D98A4E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* 1. Top Terracotta Micro-bar (#15 Anchor x #13 Terracotta DNA) */
+  .topbar {
+    background: var(--terracotta);
+    color: #fff;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 9px 16px;
+  }
+  .topbar a { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; margin-left: 6px; }
+
+  /* 2. Crisp Editorial Header (#13 Resurrection Brooklyn Skeleton) */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(250, 248, 245, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1180px; margin: 0 auto;
+    padding: 16px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 34px; height: 34px; flex-shrink: 0;
+    background: var(--terracotta);
+    border-radius: 6px;
+    display: grid; place-items: center;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-kr { font-size: 16px; font-weight: 800; letter-spacing: 0.08em; color: var(--ink); }
+  .brand-en { font-size: 9.5px; font-weight: 600; letter-spacing: 0.28em; color: var(--muted); margin-top: 2px; }
+  nav { display: flex; align-items: center; gap: 28px; }
+  nav a {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--terracotta);
+    transition: opacity .2s;
+  }
+  nav a.active { color: var(--ink); }
+  nav a:hover { opacity: 0.65; }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+
+  /* 3. Full-bleed Hero (#15 Anchor Twilight LUT + #13 Centered Editorial Warmth) */
+  .hero {
+    position: relative;
+    min-height: 78vh;
+    max-height: 760px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: var(--twilight);
+    color: #fff;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover; object-position: center 38%;
+    filter: contrast(1.04) brightness(0.84);
+  }
+  .hero-scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg,
+      rgba(16, 18, 24, 0.42) 0%,
+      rgba(20, 22, 27, 0.36) 46%,
+      rgba(16, 18, 24, 0.78) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 780px; padding: 40px 24px;
+  }
+  .hero-eyebrow {
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.28em;
+    color: #F2C9A0; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 5.2vw, 58px);
+    font-weight: 800; line-height: 1.18; letter-spacing: -0.025em;
+    text-shadow: 0 6px 28px rgba(0,0,0,0.38);
+  }
+  .hero-sub {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(16px, 2vw, 21px);
+    font-weight: 400; color: rgba(255,255,255,0.92);
+    margin-top: 16px; letter-spacing: -0.01em;
+  }
+  .scroll-circle {
+    position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+    z-index: 2;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.72);
+    display: grid; place-items: center;
+    color: #fff; font-size: 18px;
+    transition: background .2s, border-color .2s;
+  }
+  .scroll-circle:hover { background: rgba(255,255,255,0.14); border-color: #fff; }
+
+  /* 4. Worship With Us + Map (#13 Resurrection Brooklyn Exact Below-Fold Split!) */
+  .section { max-width: 1120px; margin: 0 auto; padding: 84px 28px; }
+  .worship-split {
+    display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 56px; align-items: center;
+  }
+  .worship-info { text-align: center; }
+  .eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.22em;
+    color: var(--terracotta); text-transform: uppercase; margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: clamp(26px, 3.2vw, 34px);
+    font-weight: 800; letter-spacing: -0.025em; line-height: 1.25;
+  }
+  .service-list {
+    margin: 24px auto; max-width: 340px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 18px 0; display: flex; flex-direction: column; gap: 10px;
+  }
+  .service-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 14.5px;
+  }
+  .service-row span { color: var(--muted); font-weight: 500; }
+  .service-row strong { font-weight: 700; color: var(--ink); }
+  .addr { font-size: 14px; color: var(--muted); margin-bottom: 24px; line-height: 1.7; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--terracotta); color: #fff;
+    padding: 13px 28px; border-radius: 4px;
+    font-size: 14px; font-weight: 700; letter-spacing: 0.02em;
+    transition: background .2s, transform .2s;
+  }
+  .btn-primary:hover { background: var(--terracotta-dark); transform: translateY(-1px); }
+
+  /* Editorial Stylized Map Card (#13 Resurrection Brooklyn Style) */
+  .map-card {
+    position: relative;
+    background: #EAE5DC;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    height: 370px;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(20,22,27,0.06);
+  }
+  .map-svg { width: 100%; height: 100%; display: block; }
+  .map-pin-card {
+    position: absolute; top: 38%; left: 50%; transform: translate(-50%, -50%);
+    background: #fff; padding: 14px 18px; border-radius: 8px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.14);
+    text-align: center; min-width: 210px;
+  }
+  .map-pin-card strong { display: block; font-size: 14.5px; font-weight: 800; color: var(--ink); }
+  .map-pin-card span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .map-pin-dot {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--terracotta); border: 3px solid #fff;
+    box-shadow: 0 4px 12px rgba(200,75,40,0.5);
+    margin: 10px auto -24px;
+  }
+  .map-links {
+    position: absolute; bottom: 16px; right: 16px;
+    display: flex; gap: 8px;
+  }
+  .map-link {
+    background: rgba(255,255,255,0.95); color: var(--ink);
+    font-size: 12px; font-weight: 700; padding: 8px 13px; border-radius: 6px;
+    border: 1px solid var(--line);
+    transition: background .2s;
+  }
+  .map-link:hover { background: var(--ink); color: #fff; }
+
+  /* 5. Blender 3D Architectural Tour (#15 Twilight Dark Stage) */
+  .stage-3d-wrap {
+    background: var(--twilight);
+    color: #fff;
+    padding: 88px 28px;
+  }
+  .stage-3d-inner { max-width: 1120px; margin: 0 auto; }
+  .stage-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 24px; margin-bottom: 28px; flex-wrap: wrap;
+  }
+  .stage-head .eyebrow { color: var(--amber); }
+  .stage-head p { color: rgba(255,255,255,0.72); font-size: 14.5px; max-width: 480px; }
+  .floor-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px;
+  }
+  .floor-tab {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: rgba(255,255,255,0.78);
+    padding: 9px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all .2s;
+  }
+  .floor-tab.active, .floor-tab:hover {
+    background: var(--terracotta); border-color: var(--terracotta); color: #fff;
+  }
+  .viewer-box {
+    display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 24px;
+    background: var(--twilight-2);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 14px; overflow: hidden;
+  }
+  .viewer-canvas {
+    position: relative; min-height: 440px; background: #0E1014; overflow: hidden;
+  }
+  .viewer-canvas img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: opacity .35s ease;
+  }
+  model-viewer {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    --poster-color: transparent; display: none;
+  }
+  .viewer-badge {
+    position: absolute; top: 16px; left: 16px;
+    background: rgba(20,22,27,0.82); backdrop-filter: blur(8px);
+    border: 1px solid rgba(217,138,78,0.45);
+    color: #F2C9A0; font-size: 11.5px; font-weight: 700;
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .viewer-pins {
+    position: absolute; right: 16px; bottom: 16px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .pin-chip {
+    background: rgba(20,22,27,0.82); backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: #fff; font-size: 11.5px; padding: 5px 11px; border-radius: 6px;
+    cursor: pointer; text-align: left;
+  }
+  .pin-chip.active { border-color: var(--amber); color: #F2C9A0; }
+  .viewer-panel {
+    padding: 32px 28px; display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  }
+  .floor-num {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: var(--amber);
+  }
+  .floor-name { font-size: 24px; font-weight: 800; line-height: 1.25; }
+  .floor-desc { font-size: 14px; color: rgba(255,255,255,0.78); line-height: 1.7; }
+  .floor-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .floor-tag {
+    font-size: 12px; padding: 5px 11px; border-radius: 6px;
+    background: rgba(255,255,255,0.08); color: #E8DFD5;
+  }
+  .blender-note {
+    margin-top: 10px; padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.10);
+    font-size: 12px; color: rgba(255,255,255,0.56);
+  }
+
+  /* 6. THE SALON (#13 Signature Cultural Space) */
+  .salon-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 32px;
+  }
+  .ed-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    overflow: hidden; transition: transform .25s ease;
+  }
+  .ed-card:hover { transform: translateY(-4px); }
+  .ed-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .ed-body { padding: 20px; }
+  .ed-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: var(--terracotta); }
+  .ed-body h3 { font-size: 18px; font-weight: 800; margin: 6px 0 8px; }
+  .ed-body p { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+
+  /* 7. NEXT GEN (Young Families + Kids) */
+  .nextgen-wrap { background: #F2EDE6; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .ng-grid {
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center;
+  }
+  .ng-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ng-photos img { width: 100%; border-radius: 10px; object-fit: cover; display: block; }
+  .ng-photos img.tall { grid-row: span 2; height: 100%; min-height: 360px; }
+  .ng-photos img.sq { aspect-ratio: 4/3; }
+  .ng-list { margin-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+  .ng-item {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .ng-item strong { display: block; font-size: 14.5px; color: var(--ink); }
+  .ng-item span { font-size: 13px; color: var(--muted); }
+
+  /* Footer */
+  footer {
+    background: var(--twilight); color: rgba(255,255,255,0.72);
+    padding: 56px 28px; font-size: 13px;
+  }
+  .foot-inner {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap;
+  }
+  .foot-brand { color: #fff; font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+
+  @media (max-width: 860px) {
+    nav { display: none; }
+    .nav-toggle { display: block; }
+    .worship-split, .viewer-box, .salon-grid, .ng-grid { grid-template-columns: 1fr; }
+    .viewer-canvas { min-height: 300px; }
+    .section { padding: 56px 20px; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    주일예배 1부 09:00 · 2부 11:00 · 청년부 13:20 · 4F+ 통유리 자모실 상시 개방
+    <a href="#worship">처음 방문 안내 →</a>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 21V11C4 6.58 7.58 3 12 3C16.42 3 20 6.58 20 11V21" stroke="#fff" stroke-width="2.1"/>
+            <path d="M12 7V17M8.5 11H15.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-kr">세움교회</span>
+          <span class="brand-en">SEUM CHURCH · YANGJU</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#" class="active">HOME</a>
+        <a href="#worship">예배안내</a>
+        <a href="#space3d">3D 공간</a>
+        <a href="#salon">THE SALON</a>
+        <a href="#nextgen">다음세대</a>
+        <a href="#worship">오시는 길</a>
+      </nav>
+      <button class="nav-toggle" aria-label="메뉴">
+        <svg width="24" height="24" viewBox="0 0 24 24" stroke="#1C1B1A" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img class="hero-bg" src="assets/img/r13a15_hero_pc.jpg" alt="양주 세움교회 젊은 가정과 축복" />
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">SEUM CHURCH · YANGJU</div>
+      <h1>세움교회 양주</h1>
+      <p class="hero-sub">예배하고, 살아내고, 양주를 섬기는 젊은 공동체</p>
+    </div>
+    <a href="#worship" class="scroll-circle" aria-label="아래로 스크롤">↓</a>
+  </section>
+
+  <!-- #13 Resurrection Brooklyn Exact Below-the-Fold Split -->
+  <section id="worship" class="section">
+    <div class="worship-split">
+      <div class="worship-info">
+        <div class="eyebrow">WORSHIP WITH US</div>
+        <h2 class="section-title">함께 예배해요</h2>
+        <div class="service-list">
+          <div class="service-row"><span>주일 1부 예배</span><strong>오전 9:00 · 4F 본당</strong></div>
+          <div class="service-row"><span>주일 2부 예배</span><strong>오전 11:00 · 4F 본당</strong></div>
+          <div class="service-row"><span>다음세대 동시예배</span><strong>10:30~11:00 · 1F~3F</strong></div>
+          <div class="service-row"><span>청년대학부 예배</span><strong>오후 1:20 · 2F 강당</strong></div>
+        </div>
+        <p class="addr">
+          경기도 양주시 고덕로 139번길 36-6 (덕계동)<br />
+          유모차·아이와 함께하는 4F+ 복층 통유리 자모실 · 031-865-0091
+        </p>
+        <a class="btn-primary" href="#space3d">처음 방문 &amp; 3D 공간 보기</a>
+      </div>
+
+      <div class="map-card">
+        <svg class="map-svg" viewBox="0 0 600 370" preserveAspectRatio="xMidYMid slice">
+          <rect width="600" height="370" fill="#EAE4DA"/>
+          <path d="M-20 80 L620 140 M-20 250 L620 215 M150 -10 L110 390 M420 -10 L460 390" stroke="#FAF8F5" stroke-width="14"/>
+          <path d="M-20 175 L620 175 M295 -10 L295 390" stroke="#FFFFFF" stroke-width="20"/>
+          <rect x="30" y="20" width="90" height="60" rx="8" fill="#D9DEC9"/>
+          <rect x="475" y="240" width="110" height="90" rx="10" fill="#D9DEC9"/>
+          <rect x="195" y="95" width="75" height="55" rx="6" fill="#DDD5C9"/>
+          <rect x="335" y="195" width="85" height="65" rx="6" fill="#DDD5C9"/>
+          <text x="58" y="55" fill="#6F7A5E" font-size="11" font-weight="600">덕계 근린공원</text>
+          <text x="310" y="179" fill="#8C8378" font-size="11" font-weight="600">고덕로 139번길</text>
+        </svg>
+        <div class="map-pin-card">
+          <strong>양주 세움교회</strong>
+          <span>양주시 고덕로 139번길 36-6</span>
+          <div class="map-pin-dot"></div>
+        </div>
+        <div class="map-links">
+          <a class="map-link" href="https://map.naver.com/p/search/%EC%96%91%EC%A3%BC%20%EC%84%B8%EC%9B%80%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <a class="map-link" href="https://map.kakao.com/?q=%EC%96%91%EC%A3%BC%20%EC%84%B8%EC%9B%80%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener">카카오맵 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blender 3D Architectural Tour (#15 Anchor Twilight Dark Stage) -->
+  <section id="space3d" class="stage-3d-wrap">
+    <div class="stage-3d-inner">
+      <div class="stage-head">
+        <div>
+          <div class="eyebrow">BLENDER 3D ARCHITECTURE TOUR</div>
+          <h2 class="section-title">오시기 전에, 3D로 먼저 둘러보세요</h2>
+        </div>
+        <p>아이와 처음 교회에 올 때 가장 궁금한 자모실·주차·교육관 동선. 블렌더 3D 모델과 층별 안내로 한눈에 미리 경험하세요.</p>
+      </div>
+
+      <div class="floor-tabs" role="tablist">
+        <button class="floor-tab active" data-floor="ext">해질녘 외관 · 십자가</button>
+        <button class="floor-tab" data-floor="cutaway">4층 전체 단면 투어</button>
+        <button class="floor-tab" data-floor="front">현관 정면 · 주차</button>
+        <button class="floor-tab" data-floor="aerial">3D 조감도 디오라마</button>
+        <button class="floor-tab" data-floor="glb360">360° 인터랙티브 3D 회전</button>
+      </div>
+
+      <div class="viewer-box">
+        <div class="viewer-canvas">
+          <img id="stage-img" src="assets/img/bl_01_cafe.jpg" alt="양주 세움교회 블렌더 해질녘 3D 렌더링" />
+          <model-viewer id="seum-glb" src="assets/3d/seum_church_3d.glb" camera-controls auto-rotate shadow-intensity="1" exposure="0.95" environment-image="neutral"></model-viewer>
+          <div class="viewer-badge" id="stage-badge">BLENDER CYCLES · 세움교회_3D_해질녘렌더.blend</div>
+          <div class="viewer-pins">
+            <button class="pin-chip active" data-floor="ext">† 해질녘 외관 · 카페 마노아</button>
+            <button class="pin-chip" data-floor="cutaway">1F–4F+ 전체 단면 투어</button>
+            <button class="pin-chip" data-floor="aerial">건축 조감도 · 옥상 십자가</button>
+            <button class="pin-chip" data-floor="glb360">↻ 360° 직접 돌려보기 (GLB)</button>
+          </div>
+        </div>
+        <div class="viewer-panel">
+          <div class="floor-num" id="f-num">BLENDER 3D · TWILIGHT EXTERIOR</div>
+          <h3 class="floor-name" id="f-name">양주 덕계동, 해질녘 세움교회</h3>
+          <p class="floor-desc" id="f-desc">
+            실제 세움교회 도면을 기반으로 제작한 3D 건축 모델에 해질녘 노을 조명을 입혔습니다. 4층 높이 통유리 계단실과 1층 카페 마노아, 옥상 십자가까지 오시기 전에 미리 경험해 보세요.
+          </p>
+          <div class="floor-tags" id="f-tags">
+            <span class="floor-tag">4F+ 복층 통유리 자모실</span>
+            <span class="floor-tag">1F 카페 마노아</span>
+            <span class="floor-tag">옥상 십자가 · 태양광</span>
+          </div>
+          <div class="blender-note">
+            ※ <b>‘360° 인터랙티브 3D 회전’</b> 탭을 누르면 실제 <code>seum_church_3d.glb</code> 모델을 마우스로 직접 돌리고 확대할 수 있습니다. (로컬 서버 또는 배포 환경에서 활성화)
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE SALON (#13 Resurrection Brooklyn Cultural Salon Concept) -->
+  <section id="salon" class="section">
+    <div class="eyebrow">THE SALON · SEUM CULTURE</div>
+    <h2 class="section-title">교회와 동네 문화공간, 그 어딘가</h2>
+    <div class="salon-grid">
+      <article class="ed-card">
+        <img src="assets/img/r13a15_salon_dining.jpg" alt="3층 햇살 친교실" />
+        <div class="ed-body">
+          <div class="ed-kicker">CAFE &amp; LOUNGE</div>
+          <h3>카페 마노아 · 3F 햇살 라운지</h3>
+          <p>예배 전후 따뜻한 핸드드립 커피와 식탁 교제. 평일에도 이웃과 젊은 부모들이 편히 쉬어가는 동네 거실입니다.</p>
+        </div>
+      </article>
+      <article class="ed-card">
+        <img src="assets/img/r13a15_salon_lawn.jpg" alt="야외 잔디마당과 놀이터" />
+        <div class="ed-body">
+          <div class="ed-kicker">OUTDOOR GARDEN</div>
+          <h3>해질녘 잔디마당 · 아이들 놀이터</h3>
+          <p>도심 속에서 아이들이 마음껏 뛰어놀고, 부모들은 잔디밭 옆에서 숨을 돌리는 세움교회만의 야외 정원.</p>
+        </div>
+      </article>
+      <article class="ed-card">
+        <img src="assets/img/r13a15_sanctuary.jpg" alt="4층 우드 본당과 문화교실" />
+        <div class="ed-body">
+          <div class="ed-kicker">CLASSES &amp; CLUBS</div>
+          <h3>문화교실 · HBBC 스포츠 동아리</h3>
+          <p>커피·기타·영어 문화교실부터 농구(HBBC)·탁구·테니스 소모임까지, 2030이 취향으로 자연스럽게 연결됩니다.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- NEXT GEN (2030 Young Families & Kids) -->
+  <section id="nextgen" class="nextgen-wrap">
+    <div class="section">
+      <div class="ng-grid">
+        <div class="ng-photos">
+          <img class="tall" src="assets/img/r13a15_nextgen_mom.jpg" alt="젊은 엄마와 아이" />
+          <img class="sq" src="assets/img/r13a15_nextgen_mezz.jpg" alt="4층 복층 통유리 자모실" />
+          <img class="sq" src="assets/img/r13a15_baptism.jpg" alt="유아세례 순간" />
+        </div>
+        <div>
+          <div class="eyebrow">NEXT GENERATION · YOUNG FAMILIES</div>
+          <h2 class="section-title">아이가 울어도 눈치 보지 않는 주일</h2>
+          <p style="margin-top:12px; color:var(--muted); font-size:14.5px;">
+            전체 교인의 28%가 다음세대, 23%가 20~30대인 젊은 교회. 엄마·아빠가 온전히 예배에 집중하고 아이는 안전하게 자라도록 전 층을 설계했습니다.
+          </p>
+          <div class="ng-list">
+            <div class="ng-item">
+              <strong>4F+ 복층 통유리 자모실</strong>
+              <span>본당이 한눈에 내려다보이는 방음 통유리 · 수유실 · 유모차 여유 공간</span>
+            </div>
+            <div class="ng-item">
+              <strong>연령별 동시 예배 (영아 · 유치 · 초등 · 청소년)</strong>
+              <span>주일 오전 10:30~11:00, 부모 예배 시간에 맞춘 전문 교사 케어</span>
+            </div>
+            <div class="ng-item">
+              <strong>1F 세움선교원 · 2F 세움기독학교</strong>
+              <span>주일뿐 아니라 평일 아이의 배움과 신앙을 함께 세우는 교육 생태계</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-inner">
+      <div>
+        <div class="foot-brand">대한예수교장로회(통합) 양주 세움교회</div>
+        <div>담임목사 이진행 · 경기도 양주시 고덕로 139번길 36-6 (덕계동)</div>
+        <div>TEL. 031-865-0091 · YouTube @seumch3927</div>
+      </div>
+      <div>
+        © 2027 SEUM CHURCH YANGJU. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const floors = {
+      ext: {
+        img: 'assets/img/bl_01_cafe.jpg',
+        num: 'BLENDER 3D · TWILIGHT EXTERIOR',
+        name: '양주 덕계동, 해질녘 세움교회',
+        desc: '실제 세움교회 도면을 기반으로 제작한 3D 건축 모델에 해질녘 노을 조명을 입혔습니다. 4층 높이 통유리 계단실과 1층 카페 마노아, 옥상 십자가까지 오시기 전에 미리 경험해 보세요.',
+        tags: ['4F+ 복층 통유리 자모실', '1F 카페 마노아', '옥상 십자가 · 태양광'],
+        badge: 'BLENDER CYCLES · 해질녘 카페 정면'
+      },
+      cutaway: {
+        img: 'assets/img/bl_04_cutaway.jpg',
+        num: 'DOLLHOUSE CUTAWAY · 1F → 4F+',
+        name: '한눈에 보는 4개 층 + 자모실 단면',
+        desc: '1층 카페 마노아·선교원 → 2층 강당·세움기독학교 → 3층 청소년부·햇살 친교실·주방 → 4층 우드 본당·로비 → 우측 4F+ 복층 자모실과 옥상 십자가까지 모든 동선을 투명하게 공개합니다.',
+        tags: ['1F 선교원·카페', '2F 기독학교', '3F 친교실·청소년부', '4F 본당·자모실'],
+        badge: 'BLENDER CYCLES · 1F–4F+ 단면 투어'
+      },
+      front: {
+        img: 'assets/img/bl_02_front.jpg',
+        num: 'STREET ENTRANCE · PARKING',
+        name: '현관 정면 · 주차 & 유모차 진입',
+        desc: '적벽돌 1층 현관과 가로등, 지상 주차장에서 엘리베이터까지 턱 없이 연결되어 유모차를 끄는 젊은 부모님도 편안하게 들어오실 수 있습니다.',
+        tags: ['지상 주차장', '엘리베이터 직결', '양주 세움교회 현관'],
+        badge: 'BLENDER CYCLES · 해질녘 현관 정면'
+      },
+      aerial: {
+        img: 'assets/img/bl_03_aerial.jpg',
+        num: 'ARCHITECTURAL DIORAMA',
+        name: '3D 건축 조감도 · 야외 잔디마당',
+        desc: '교회 옆 야외 잔디마당과 디딤돌, 옥상 태양광 캐노피와 빛나는 십자가까지 세움교회 전체 부지를 한눈에 내려다봅니다.',
+        tags: ['야외 잔디마당', '옥상 십자가', '4층 통유리 채광창'],
+        badge: 'BLENDER CYCLES · 해질녘 조감도'
+      },
+      glb360: {
+        img: 'assets/img/bl_03_aerial.jpg',
+        num: 'INTERACTIVE WEB 3D · GLB',
+        name: '360° 직접 돌려보는 세움교회',
+        desc: '마우스 드래그로 360도 회전하고 휠로 확대하며 세움교회 외관과 층별 창문, 옥상 십자가를 자유롭게 둘러보세요.',
+        tags: ['Draco 압축 4MB GLB', '360° 회전·확대', '모바일 터치 지원'],
+        badge: 'LIVE 3D · 마우스/터치로 360° 회전해 보세요',
+        isGlb: true
+      }
+    };
+
+    const imgEl = document.getElementById('stage-img');
+    const glbEl = document.getElementById('seum-glb');
+    const badgeEl = document.getElementById('stage-badge');
+    const numEl = document.getElementById('f-num');
+    const nameEl = document.getElementById('f-name');
+    const descEl = document.getElementById('f-desc');
+    const tagsEl = document.getElementById('f-tags');
+
+    function selectFloor(key) {
+      const f = floors[key];
+      if (!f) return;
+      imgEl.src = f.img;
+      glbEl.style.display = f.isGlb ? 'block' : 'none';
+      badgeEl.textContent = f.badge;
+      numEl.textContent = f.num;
+      nameEl.textContent = f.name;
+      descEl.textContent = f.desc;
+      tagsEl.innerHTML = f.tags.map(t => `<span class="floor-tag">${t}</span>`).join('');
+      document.querySelectorAll('[data-floor]').forEach(el => {
+        el.classList.toggle('active', el.dataset.floor === key);
+      });
+    }
+    document.querySelectorAll('[data-floor]').forEach(btn => {
+      btn.addEventListener('click', () => selectFloor(btn.dataset.floor));
+    });
+  </script>
+</body>
+</html>
