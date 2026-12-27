@@ -1,0 +1,93 @@
+@charset "utf-8";
+
+/*
+    게시판 보기 형식(리스트/갤러리/웹진) 전환 버튼입니다.
+    교회마다 테마가 달라 색을 고정하지 않고, 테마 위에서 튀지 않는 회색 계열로만 잡았습니다.
+    테마별로 바꾸려면 게시판 설정의 CSS 항목에서 .board-view-types 를 덮어쓰면 됩니다.
+*/
+
+#dimodeBoard .board-view-types {
+    margin: 0 0 10px 0;
+    text-align: left;
+    line-height: 0;
+}
+
+#dimodeBoard .board-view-types .view-type-btn {
+    display: inline-block;
+    width: 34px;
+    height: 30px;
+    margin: 0 -1px 0 0; /* 버튼끼리 테두리를 겹쳐 한 덩어리로 보이게 합니다. */
+    padding: 0;
+    border: 1px solid #d5d5d5;
+    background-color: #fff;
+    color: #999;
+    font-size: 14px;
+    line-height: 28px;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+    outline: none;
+    -webkit-transition: background-color .15s, color .15s;
+    transition: background-color .15s, color .15s;
+}
+
+#dimodeBoard .board-view-types .view-type-btn:first-child {
+    border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
+}
+
+#dimodeBoard .board-view-types .view-type-btn:last-child {
+    margin-right: 0;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+}
+
+#dimodeBoard .board-view-types .view-type-btn:hover {
+    background-color: #f2f2f2;
+    color: #555;
+}
+
+#dimodeBoard .board-view-types .view-type-btn:focus {
+    position: relative;
+    z-index: 1;
+}
+
+#dimodeBoard .board-view-types .view-type-btn.selected {
+    position: relative;
+    z-index: 1;
+    border-color: #9e9e9e;
+    background-color: #9e9e9e;
+    color: #fff;
+    cursor: default;
+}
+
+#dimodeBoard .board-view-types .view-type-btn i {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* 아이콘만 노출하고, 글자는 읽기 도구와 검색엔진용으로만 남깁니다. */
+#dimodeBoard .board-view-types .view-type-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+    white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+    #dimodeBoard .board-view-types {
+        margin-bottom: 8px;
+    }
+
+    #dimodeBoard .board-view-types .view-type-btn {
+        width: 40px;
+        height: 34px;
+        line-height: 32px;
+        font-size: 15px;
+    }
+}

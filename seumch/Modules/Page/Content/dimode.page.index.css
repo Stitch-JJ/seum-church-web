@@ -1,0 +1,11 @@
+﻿@media(min-width:992px) {
+    .page-visible-narrow {
+        display: none !important;
+    }
+}
+
+@media(max-width:991px) {
+    .page-visible-wide {
+        display: none !important;
+    }
+}

@@ -1,0 +1,261 @@
+﻿@media (min-width: 1500px) {
+    #content > .container, #subgnb > .container { width: 1400px; } 
+}
+
+.document-readed_count{display:none;}
+
+/*sub*/
+#subtop { padding: 95px 0 0; }
+
+#content { padding:40px 0px; }
+#content .third-menus { margin:10px 0 42px 0;text-align:center; }
+#content .third-menus ul{ display:inline-block; }
+#content .third-menus ul li { border: 1px solid #dedede; float:left; margin-left:-1px;}
+#content .third-menus ul li a { color: #333;text-decoration: none;padding: 8px 17px;font-size: 12px;min-width: 160px;display: inline-block;text-align: center; }
+#content .third-menus ul li.active a { color:#fff; }
+#sub_title { font-size:2rem; font-weight:600; margin:0px 0px 50px; border-bottom:4px solid #000; display:inline-block; padding-bottom:10px;}
+#dimodePage { padding:30px 0px; border-top:1px solid #E5E5E5; }
+
+.lnb { padding:0px 30px;}
+.lnb_title { font-size:30px; border-bottom:1px solid #000; padding:40px 0px; font-weight:600; text-align:center; position:relative;}
+.sub-left-triangle { position: absolute; right: 0px; top: 0; width: 0; height: 0; border-left: 30px solid transparent; border-top-width: 30px; border-top-style: solid; border-top-color: #6599CB; }
+.sub_depth2 { margin-top:0px; padding-top:0px; }
+.sub_depth2 li { padding: 20px 25px; border-bottom:1px solid #ddd; transition:all ease 0.3s; }
+.sub_depth2 li.active, .sub_depth2 > li:hover { background:#d9d3f2; }
+.sub_depth2 > li > a { color:#777; font-weight:600;  font-size:17px; text-decoration:none; }
+.sub_depth2 li a { color:#777; font-weight:600;  font-size:16px; text-decoration:none; }
+.sub_depth2 li i { position:relative; margin:3px 15px 0px 0px; cursor:pointer; float:right; font-size:16px;}
+.sub_depth2 li i.fa-minus { display:none; }
+.sub_depth2 li:last-child { border-color:#000; }
+.sub_depth3 { padding:0px 15px; margin-top:15px; display:none; }
+.sub_depth3.active { display:block; }
+.sub_depth3 li { padding: 10px 20px; border-bottom:1px solid #999; background-color: #f4c9ff; }
+.sub_depth3 li a  { color:#999; font-size:15px;  text-decoration:none;  transition:all ease 0.3s; }
+.sub_depth3 li a:hover  { color:#739AB9; }
+.sub_depth3.a_96 li a:hover { color:#4E5397; }
+.sub_depth3.a_98 li a:hover { color:#E4C640; }
+/*글자자르기*/
+.dimode-theme  {word-break:keep-all;}
+
+ul.timeline > li > span {
+    display: block; width: 100%; 
+    margin-bottom:5px;
+}
+
+.icircle{width:350px; padding:10px 0 30px ; border-radius: 0 0 50px 50px ;margin: 0 auto; color: #fff; font-size: 20px; }
+.icircle1{background-color: #3877a0;}
+.icircle2{background-color: #2b8b78;}
+
+/*서브메뉴*/
+.d3-subgnb-menu { display: inline-block; }
+.d3-menulist { display: inline-block; padding: 15px 15px; float: left; }
+.d3-menulist a { font-size: 22px !important; color: #8F8F8F !important; font-weight: bold; }
+.d3-subgnb-menu div.active a { color: #325481 !important; padding-bottom: 10px; border-bottom: 2px solid #B4CEF1; font-weight: 700; }
+.d3-menulist a:hover { color: #325481 !important; text-decoration:none;}
+.subTitle{text-align:center;}
+.root_daum_roughmap_landing{width:100%!important;}
+
+/*교회소개 > 새가족 안내*/
+.sub19 .nurture_01 { display: flex !important; flex-direction: row; overflow: hidden; }
+.sub19 .nurture_01:before { width: 10% !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%); }
+
+@media (max-width:1499px) { /*교회소개 > 담임목사소개*/ .sub15 #component8931 #unit5942 { padding: 0px 0px 15px 20px !important; }
+    .sub15 #component2167 #unit5710 > div:last-of-type, .sub15 #component2167 #unit4949 > div:last-of-type { padding: 35px 30px !important; }
+
+    /*교회소개 > 비전선언문*/
+    .sub16 #component8692 > div:last-of-type { width:auto !important; display: flex; flex-wrap: wrap; }
+    .sub16 #unit2261 > div { padding: 10px !important; }
+    .sub16 #unit2261 .font-l { font-size: 1rem; height: 5.1rem; margin-bottom: 0 !important; align-items: center; display: flex; }
+    .sub16 #unit2261 > div > div { font-size: 15px; }
+
+    /*교회소개 > 섬기는 분들 > 교역자*/
+    .sub17 #component3107 #unit2762 > div { height: 552px !important; background-position: center !important; background-size: cover !important; }
+
+    /*다음세대 > 유치부, 초등부, 하다(중등부)*/
+    #component2732 #unit8308 > div { padding: 40px !important; }
+
+    /*양육,훈련 > 양육프로그램*/
+    .sub55 #component9471 #unit6119 > div { text-align: center; }
+    .sub55 .nurture_01 { left: unset; }
+    .sub55 .nurture_01 li { width: 18vw; height: 18vw; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; flex-direction: column; padding: 0; }
+    .sub55 .nurture_01 li br {display:none;}
+
+    /*국내외선교 > 국내선교*/
+    .sub62 #component7975:nth-of-type(4) #unit4738 > div { padding: 30px 15px !important; }
+
+    /*국내외선교 > 문화선교*/
+    .sub65 #unit8582 > div { padding: 15px 30px !important; height: 316.2px !important; }
+    
+}
+
+@media (max-width:1199px) {
+    /*교회소개 > 담임목사소개*/
+    .sub15 #component8931 { padding-top: 50px !important; padding-left: 0px !important; padding-right: 0px !important; }
+    .sub15 #component8931 #unit5942 > div:first-of-type { margin-top: 90px !important; }
+    .sub15 #component2167 #unit5710 > div:last-of-type, .sub15 #component2167 #unit4949 > div:last-of-type { padding: 35px 15px !important; }
+
+    /*교회소개 > 섬기는 분들 > 교역자*/
+    .sub17 #component3107 #unit2762 > div { height: 456px !important; }
+    .sub17 #component3107 #unit2762 > div > div { font-size: 15px; }
+
+    /*교회소개 > 예배안내*/
+    .sub18 #component8224 > div { align-items: center; display: flex; }
+    .sub18 #component8224 #unit5516 .col-sm-7 .font-xl, #component8224 #unit1360 .col-sm-7 .font-xl { font-size: 1.1rem; }
+
+    /*교회소개 > 새가족 안내*/
+    .sub19 #component3287, .sub19 #component2732 { margin: 0 !important; }
+    .sub19 #component2732 #unit8308 > div { padding: 20px !important; }
+
+    /*교회소개 > 찾아 오시는 길*/
+    .sub21 #unit6482 > div { padding: 20px !important; }
+    .sub21 #unit6482 > div .row .col-sm-2 { height: auto !important; }
+
+    /*다음세대 > 유치부, 초등부, 하다(중등부)*/
+    #component2732 #unit8308 > div { padding: 40px 30px !important; }
+
+    /*양육,훈련 > 양육프로그램*/
+    .sub55 .nurture_01 li > img { width: 80px; }
+
+    /*국내외선교 > 국내선교*/
+    .sub62 #component7975:nth-of-type(4) #unit4738 > div, .sub62 #component7975:nth-of-type(5) #unit4738 > div { padding: 20px 0 !important; height: 141px; display: flex; flex-direction: column; flex-wrap: wrap; justify-content: center; align-items: center; }
+    .sub62 #component7975:nth-of-type(4) #unit4738 > div > br, .sub62 #component7975:nth-of-type(5) #unit4738 > div > br { display: none; }
+
+    /*국내외선교 > 문화선교*/
+    .sub65 #unit8582 > div { height: 260.72px !important; }
+    .sub65 #unit8582 > div hr { margin-top: 10px !important; margin-bottom: 10px !important; }
+}  
+
+@media (max-width:992px) {
+	#subtop {padding: 90px 0 0;}
+
+    /*교회소개 > 담임목사소개*/
+    .sub15 #component8931 { padding-top: 110px !important; }
+    .sub15 #component8931 #unit5942 > div:first-of-type { margin-top: 0 !important; }
+    .sub15 #component8931 #unit5942 > div:last-of-type { margin-top: 20px !important; }
+
+    /*교회소개 > 비전선언문*/
+    .sub16 #component8692 { padding: 60px 0px 0px !important; }
+    .sub16 #unit4668 > div > div { position: relative !important; bottom: unset !important; right:unset !important; left: 100% !important; text-align: left; line-height: 1.7; width: fit-content; transform: translateX(-100%); margin-top: 20px; }
+
+    /*교회소개 > 섬기는 분들 > 교역자*/
+    .sub17 #component3107 #unit2762 > div { height: 347px !important; }
+
+    /*교회소개 > 새가족 안내*/
+    .sub19 #component3112 { margin: 30px 0px 15px !important; }
+    .sub19 #component3112 #unit8109 { margin: 0 !important; }
+    .sub19 #component7482 { margin: 10px 0px 10px !important; }
+    .sub19 #component2732 #unit8308 .row .col-sm-4 > .row { display: flex; flex-direction: column; text-align: center; align-items: center; }
+    .sub19 #component2732 #unit8308 .row .col-sm-4 > .row .col-sm-7 { width: 100%; margin-top: 15px; }
+    .sub19 .nurture_01 li { width: 160px !important; height: 160px !important; display: flex; flex-direction: column; flex-wrap: wrap; justify-content: center; align-items: center; padding: 0 !important; }
+    .sub19 .nurture_01 li > img { width: 57px; }
+    .sub19 .nurture_01 li > br {display:none;}
+
+    /*교회소개 > 찾아 오시는 길*/
+    .sub21 #unit6482 > div .row .col-sm-2 { width: 22%; }
+    .sub21 #unit6482 > div .row .col-sm-2, #unit6482 > div .row .col-sm-9 { margin-left: 0 !important; }
+
+    /*다음세대 > 유치부, 초등부, 하다(중등부)*/
+    #component2732 #unit8308 .col-sm-4 .row .col-sm-5 { padding: 0 !important; }
+
+    /*다음세대 > 선교원*/
+    .sub43 #component1763 { padding: 10px 0px !important; }
+
+    /*국내외선교 > 문화선교*/
+    .sub65 #unit8582 > div { height: 199.7px !important; }
+    .sub65 #unit8582 > div p.font-2xl { font-size: 1.0rem; }
+    .sub65 #unit8582 > div > div { font-size: 13px; }
+}
+
+@media (max-width:767px) {
+	#subtop {padding: 64px 0 0;}
+
+    /*교회소개 > 담임목사소개*/
+    .sub15 #component9199 #unit1176 { padding: 0 !important; }
+    .sub15 #component8931 #unit8777 > div { text-align: center; }
+    .sub15 #component8931 #unit8777 > div > img { width: 70%; }
+    .sub15 #component2167 #unit5710 > div:last-of-type, .sub15 #component2167 #unit4949 > div:last-of-type { padding: 15px 15px !important; }
+
+    /*교회소개 > 비전선언문*/
+    .sub16 #component2732 #unit8308 > div { padding: 20px !important; }
+    .sub16  #component8692 {padding:0 !important;}
+    .sub16 #unit2261 > div { height: auto !important; }
+    .sub16 #unit2261 {padding:0 !important;}
+    .sub16 #component8692 > div:last-of-type {padding:0 !important;}
+    .sub16 > .container > .col-xs-12.col-sm-12 {padding:0 !important;}
+    .sub16 #unit2261 .font-l { height: 3.4rem; align-items: end; }
+    .sub16 #unit4668 > div > div { left: unset !important; transform :unset !important;}
+
+    /*교회소개 > 섬기는 분들 > 교역자*/
+    .sub17 #component3107 #unit2762 { height: 0; padding: calc(426 / 650 * 50%) !important; margin: 20px 0; }
+    .sub17 #component3107 #unit2762 > div { position: absolute !important; top: 0; left: 0; width: 50%; height: 100% !important; border-radius: 0 !important; }
+    .sub17 #component3107 #unit2762 > div > div { color: #000 !important; width: 95%; text-align: left !important; left: 105%; right: unset !important; font-size: 10px; }
+    .sub17 #component3107 #unit2762 > div > div .font-d { font-size: 0.8rem; }
+    .sub17 #component3107 #unit2762 > div > div .font-xl { font-size: 1.0rem; }
+
+    /*교회소개 > 예배안내*/
+    .sub18 #component8224 #unit5516, .sub18 #component8224 #unit1360 { width:50%;}
+    .sub18 #component8224 #unit5516 .col-sm-7, .sub18 #component8224 #unit1360 .col-sm-7 { width: 100%; text-align: center; padding: 0; }
+    
+    /*교회소개 > 새가족 안내*/
+    .sub19 #component2732 #unit8308 .row .col-sm-4 > .row .col-sm-5 > div { padding: 7px 20px !important; }
+    .sub19 #component2732 #unit8308 .row .col-sm-4 > .row .col-sm-7 { margin-bottom: 15px !important; }
+    .sub19 #component3112 { margin: 0 !important; }
+    .sub19 #component2732 #unit8308 > div { padding: 10px !important; }
+    .sub19 .nurture_01 li { width: 32vw !important; height: 30vw !important; }
+    .sub19 .nurture_01 li > img { width: 35px; }
+    .sub19 .nurture_01 li > .font-m { font-size: 0.9rem; }
+    .sub19 #unit8109 span { white-space: nowrap; }
+    .sub19 #unit8109 > div {margin-bottom:15px;}
+
+    /*교회소개 > 찾아 오시는 길*/
+    .sub21 #unit6482 > div { padding: 10px !important; }
+    .sub21 #unit6482 > div .row .col-sm-2 { width: 100%; margin-bottom: 10px; border-right:unset !important; }
+    .sub21 .root_daum_roughmap .wrap_map { height: 230px !important; }
+
+    /*교회소개 > 교회조직*/
+    .sub23 #component2732 #unit8308 { padding: 0 !important; }
+    .sub23 #component2732 #unit8308 > div { padding: 10px !important; }
+    .sub23 .organ_01 td { padding: 5px 10px !important; }
+
+    /*다음세대 > 유치부, 초등부, 하다(중등부)*/
+    #component2732 #unit8308 .col-sm-4 .row .col-sm-5 { margin: 10px 0 !important; text-align: center; }
+    #component2732 #unit8308 > div { padding: 20px !important; }
+
+    /*다음세대 > 선교원*/
+    .sub43 #component3505 { padding-bottom: 0 !important; }
+    .sub43 #component3505 #unit9509 { margin-bottom: 20px !important; }
+
+    /*다음세대 > 기독학교*/
+    .sub44 #component1763 { padding: 10px 0px !important; }
+    .sub44 #component1763 #unit7186 > div > div { width: 40% !important; }
+
+    /*양육,훈련 > 양육프로그램*/
+    .sub55 #component9471, .sub55 #component3112 { margin: 0 !important; }
+    .sub55 .nurture_01 { flex-wrap: wrap; }
+    .sub55 .nurture_01:before { display: none; }
+    .sub55 .nurture_01 li { width: 35vw; height: 35vw; margin: 5px; }
+    .sub55 .nurture_01 li > img { width: 30px; }
+    .sub55 .nurture_01 li > span { font-size: 0.8rem; white-space: nowrap; }    
+    .sub55 #component9471 #unit6119 { padding: 0; width: 100%; }
+
+    /*국내외선교 > 국내선교*/
+    .sub62 #component1763 {padding:0 !important;}
+    .sub62 #component7975:nth-of-type(4) { padding-bottom: 0 !important; }
+    .sub62 #component7975:nth-of-type(4) #unit4738 > div, .sub62 #component7975:nth-of-type(5) #unit4738 > div { height: auto; }
+
+    /*국내외선교 > 문화선교*/
+    .sub65 #component9339 { padding: 0 !important; }
+    .sub65 #unit8582 > div { padding: 15px !important; }
+    .sub65 #unit3615 > div > img { border-radius: 10px 10px 0 0 !important; }
+    .sub65 #unit8582 > div { height: auto !important; border-radius: 0 0 10px 10px !important; }
+    
+    
+}
+
+@media (max-width:320px) {
+}
+
+/*********************kjl추가*************************/
+@media (max-width:767px) { 
+   .page-content { font-size:15px; word-break:keep-all; }
+}

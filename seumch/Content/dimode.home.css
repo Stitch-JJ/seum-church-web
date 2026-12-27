@@ -1,0 +1,247 @@
+﻿.direct-popup {
+    z-index: 9999;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+
+    .direct-popup .visible-popups > .each {
+        background-color: #fff;
+        background-size: 100% 100%;
+        border: 1px solid #ddd;
+        min-width: 210px;
+        min-height: 100px;
+        max-width: 100%;
+        position: absolute;
+        left: 0;
+        top: 0;
+        overflow: hidden;
+        display: none;
+    }
+
+        .direct-popup .visible-popups > .each > .content {
+            margin-bottom: 38px;
+        }
+
+            .direct-popup .visible-popups > .each > .content p {
+                margin: 0;
+            }
+
+            .direct-popup .visible-popups > .each > .content > img {
+                cursor: pointer;
+            }
+
+            .direct-popup .visible-popups > .each > .content .link-btn {
+                display: block;
+                text-align: center;
+            }
+
+        .direct-popup .visible-popups > .each > .bottom {
+            padding: 10px;
+            cursor: default;
+            border-top: 0px solid #eee;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #191616;
+            color: #fff;
+        }
+
+            .direct-popup .visible-popups > .each > .bottom span {
+                cursor: pointer;font-size:12px;
+            }
+
+                .direct-popup .visible-popups > .each > .bottom span.close-btn {
+                    float: right;
+                }
+
+        .direct-popup .visible-popups > .each[data-type=image] img {
+            min-width: 210px;
+        }
+
+    .direct-popup .manager {
+        position: fixed;
+        left: 100%;
+        top: 0;
+        /*width: 100%;*/
+        width: 90%;
+        height: 100%;
+        background-color: #eee;
+        border-left: 1px solid #ddd;
+        background-size: 700px;
+        background-repeat: no-repeat;
+        background-position: 40% 70%;
+        transition: left 0.5s;
+        z-index: 99;
+    }
+
+        .direct-popup .manager .dragger {
+            position: absolute;
+            right: 100%;
+            bottom: 42px;
+            padding: 10px 0;
+            background: #eee;
+            border: 1px solid #ddd;
+            border-right: 0;
+            cursor: pointer;
+            font-style: italic;
+            width: 80px;
+            text-align: center;
+            width: 99px;
+        }
+
+            .direct-popup .manager .dragger img {
+                height: 12px;
+                margin-right: 5px;
+                vertical-align: middle;
+            }
+
+        .direct-popup .manager .article {
+            height: 100%;
+            padding: 42px;
+            width: 100%;
+            position: relative;
+            /*min-width: 1200px;*/
+        }
+
+            .direct-popup .manager .article .close-btn {
+                position: absolute;
+                right: 10px;
+                top: 1px;
+                font-size: 42px;
+                line-height: 0.8;
+                color: #aaa;
+                cursor: pointer;
+            }
+
+                .direct-popup .manager .article .close-btn:hover {
+                    color: #3a3a3a;
+                }
+
+            .direct-popup .manager .article > .wrapper {
+                background: #fff;
+                height: 100%;
+                position: relative;
+                border: 1px solid #ddd;
+                padding: 91px 0 0 0;
+                width: 100%;
+            }
+
+                .direct-popup .manager .article > .wrapper > .title {
+                    font-size: 21px;
+                    font-weight: bold;
+                    padding-bottom: 20px;
+                    border-bottom: 1px dashed #ddd;
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    width: 100%;
+                    padding: 30px 50px;
+                }
+
+                    .direct-popup .manager .article > .wrapper > .title img {
+                        height: 21px;
+                        margin-right: 7px;
+                    }
+
+                .direct-popup .manager .article > .wrapper .core {
+                    height: 100%;
+                }
+
+                    .direct-popup .manager .article > .wrapper .core iframe {
+                        border: 0;
+                        width: 100%;
+                        height: 100%;
+                    }
+
+        .direct-popup .manager.active {
+            left: 10%;
+        }
+
+    .direct-popup.managing {
+        position: relative;
+    }
+
+        .direct-popup.managing .visible-popups {
+            display: none;
+        }
+#HpSearchSetting{padding: 1vh;text-decoration: none;z-index: 999;position: fixed;bottom: 0;font-size: 15px;cursor: pointer;font-weight: bold;background-color: rgba(0, 0, 0, .5);color: #fff;}
+#direcTerms{background-color: #000;}
+#direcTerms .TermsM{display: flex;gap: 1vw;}
+#direcTerms .TermsM a{padding: .5vw;text-decoration: none;color: #fff;cursor: pointer;font-size:12px}
+
+/* ==========================================
+   이용약관 / 개인정보처리방침 모달 스타일
+   ========================================== */
+
+/* 모달 전체 배경 (오버레이) */
+#termsAjaxModal {
+    display: none; /* 초기 상태 숨김 */
+    position: fixed;
+    z-index: 99999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+}
+
+/* 모달 내부 흰색 박스 */
+.terms-modal-dialog {
+    background-color: #fff;
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 모달 상단 헤더 (닫기 버튼 영역) */
+.terms-modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* 닫기 버튼(&times;) */
+#termsAjaxModalClose {
+    cursor: pointer;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1;
+    color: #333;
+}
+
+/* 닫기 버튼 마우스 오버 효과 (선택 사항) */
+#termsAjaxModalClose:hover {
+    color: #000;
+}
+
+/* 모달 본문 (스크롤 영역) */
+#termsAjaxModalBody {
+    padding: 20px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+@media(min-width:768px) and (max-width:991px) {
+    .direct-popup .visible-popups > .each
+	{/* width: 100% !important; */margin: 0 auto!important;}
+}
+@media(max-width:767px) {
+    .direct-popup .visible-popups > .each {
+        margin-left: 0 !important;
+    }
+
+    .direct-popup .manager .dragger {
+        display: none;
+    }
+	.video-wrap { width:100%;}
+	.video-wrap iframe { width:100%!important; height:auto!important;}
+}
