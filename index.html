@@ -624,6 +624,18 @@
       }
       const back = () => { if (!box.hidden) history.state?.tour ? history.back() : hide(); };
       document.querySelectorAll('[data-tour]').forEach(a => a.addEventListener('click', open));
+      // 버튼이 보이기 시작하면 미리 받아 두어, 눌렀을 때 바로 뜨게 함
+      let got = false;
+      const ready = () => {
+        if (got || navigator.connection?.saveData) return;
+        got = true;
+        ['kit.js', 'labels.js', 'model.js', 'church3d.js'].forEach(f => {
+          const l = document.createElement('link');
+          l.rel = 'prefetch'; l.href = 'tour/' + f; document.head.append(l);
+        });
+      };
+      document.querySelectorAll('[data-tour]').forEach(a => a.addEventListener('pointerenter', ready));
+      new IntersectionObserver((v, o) => { if (v.some(x => x.isIntersecting)) { ready(); o.disconnect(); } }, { rootMargin: '600px' }).observe(document.querySelector('.tour-card'));
       shut.addEventListener('click', back);
       addEventListener('popstate', hide);
       addEventListener('keydown', e => { if (e.key === 'Escape') back(); });
