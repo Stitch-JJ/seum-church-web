@@ -863,7 +863,7 @@
     gltfLoader.setDRACOLoader(dracoLoader);
 
     gltfLoader.load(
-      'assets/3d/seum_church_3d.glb?v=2',
+      'assets/3d/seum_church_3d.glb?v=3',
       (gltf) => {
         const root = gltf.scene;
         const box = new THREE.Box3().setFromObject(root);
@@ -873,6 +873,12 @@
         root.traverse((obj) => {
           if (groupNames.includes(obj.name)) {
             groups[obj.name] = obj;
+          }
+          if (obj.isMesh && obj.material) {
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            mats.forEach(m => {
+              if (m.aoMap) m.aoMapIntensity = 0.62;
+            });
           }
         });
         scene.add(root);
