@@ -587,6 +587,8 @@
           <button type="button" class="room-chip" data-room="class_b">교실(뒤)</button>
           <button type="button" class="room-chip" data-room="youth">중고등부실</button>
           <button type="button" class="room-chip" data-room="dining">식당</button>
+          <button type="button" class="room-chip" data-room="vip">VIP룸</button>
+          <button type="button" class="room-chip" data-room="seminar">세미나실</button>
           <button type="button" class="room-chip" data-room="kitchen">주방</button>
           <button type="button" class="room-chip" data-room="sanctuary">대강당</button>
           <button type="button" class="room-chip" data-room="zamo">자모실</button>
@@ -848,6 +850,7 @@
       { id: 'restroom',  text: '화장실',     side: 'front', pos: [10.30, 9.42, -5.0],  cam: [9.5, 8.8, -19.5],   desc: '전 층(1F~3F) 우측 계단 옆 깨끗한 화장실' },
       { id: 'kitchen',   text: '주방',       side: 'front', pos: [-1.80, 9.42, -5.0],  cam: [-1.5, 9.2, -19.0],  desc: '3F 애찬·교제를 준비하는 오픈 주방' },
       { id: 'youth',     text: '중고등부실', side: 'front', pos: [-7.65, 9.42, -5.0],  cam: [-6.5, 9.2, -19.5],  desc: '3F 청소년부(세움다함) 주일 11:00 전용 예배·모임실' },
+      { id: 'seminar',   text: '세미나실',   side: 'front', pos: [5.30, 9.42, -5.0],   cam: [5.0, 9.2, -19.5],   desc: '3F 모임과 배움을 위한 세미나실' },
       { id: 'infant',    text: '영유아실',   side: 'front', pos: [2.40, 6.37, -5.0],   cam: [2.2, 6.2, -18.5],   desc: '2F 영아부(10:30) · 아기들을 위한 안전 매트·도서관 공간' },
       { id: 'class_f',   text: '교실(앞)',   side: 'front', pos: [-1.85, 6.37, -5.0],  cam: [-1.8, 6.2, -18.5],  desc: '2F 세움기독학교 · 초등부 앞쪽 교실' },
       { id: 'hall',      text: '강당',       side: 'front', pos: [-7.65, 6.37, -5.0],  cam: [-6.8, 6.2, -19.5],  desc: '2F 소강당 · 청년대학부 예배(13:20) 및 모임 공간' },
@@ -856,6 +859,7 @@
       { id: 'cafe',      text: '카페 마노아',side: 'front', pos: [-8.20, 3.27, -5.0],  cam: [-7.4, 3.2, -19.0],  desc: '1F 카페 마노아 · 동네 이웃과 성도가 함께 쉬어가는 따뜻한 카페' },
       // Back-side (마당쪽) specific rooms
       { id: 'dining',    text: '식당',       side: 'back',  pos: [-2.55, 9.42, 4.5],   cam: [-2.0, 9.2, 19.5],   desc: '3F 햇살 친교실(식당) · 주일 점심 애찬과 소그룹 교제 공간' },
+      { id: 'vip',       text: 'VIP룸',      side: 'back',  pos: [2.05, 9.42, 4.5],    cam: [2.0, 9.2, 19.0],    desc: '3F 둘러앉아 이야기 나누는 작은 방' },
       { id: 'class_b',   text: '교실(뒤)',   side: 'back',  pos: [-0.35, 6.37, 4.5],   cam: [-0.5, 6.2, 19.0],   desc: '2F 세움기독학교 마당쪽 채광 교실' },
       { id: 'elevator',  text: '엘리베이터', side: 'back',  pos: [8.61, 5.85, 4.5],    cam: [7.8, 6.5, 21.0],    desc: '1F~4F 전 층 연결 · 유모차·어르신 이동 지원' },
       { id: 'stairs',    text: '계단',       side: 'back',  pos: [6.40, 7.60, 4.5],    cam: [6.2, 8.2, 22.0],    desc: '1F → 4F → 4F+ 자모실 → 옥상까지 이어지는 중앙 계단' }
@@ -887,7 +891,7 @@
     gltfLoader.setDRACOLoader(dracoLoader);
 
     gltfLoader.load(
-      'assets/3d/seum_church_3d.glb?v=5',
+      'assets/3d/seum_church_3d.glb?v=6',
       (gltf) => {
         churchRoot = gltf.scene;
         const box = new THREE.Box3().setFromObject(churchRoot);
