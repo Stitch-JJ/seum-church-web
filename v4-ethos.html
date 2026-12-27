@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>양주 세움교회 — SEUM CHURCH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --black: #000000;
+    --white: #FFFFFF;
+    --ink: #141414;
+    --muted: #4A4A4A;
+    --blue: #1E73B5;
+    --blue-hover: #165B91;
+    --charcoal: #333333;
+    --footer-grey: #E5E7E9;
+    --line: #E2E4E7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  html.tour-on, html.tour-on body { overflow: hidden; }
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+
+  /* 1. Pitch-Black Architectural Header (ethoschurch.org exact signature) */
+  header {
+    position: sticky; top: 0; z-index: 60;
+    background: var(--black);
+    color: var(--white);
+  }
+  .nav-inner {
+    max-width: 1360px; margin: 0 auto;
+    padding: 18px 34px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-svg { width: 34px; height: 34px; flex-shrink: 0; }
+  .brand-text {
+    font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+    font-size: 16px; font-weight: 800; letter-spacing: 0.14em; color: #fff;
+  }
+  nav { display: flex; align-items: center; gap: 28px; }
+  nav a {
+    font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em;
+    color: rgba(255,255,255,0.92); transition: color .18s;
+  }
+  nav a:hover { color: #7CC0F5; }
+  .nav-toggle { display: none; background: none; border: none; color: #fff; cursor: pointer; padding: 4px; }
+  .mobile-drawer {
+    display: none; flex-direction: column; gap: 14px;
+    padding: 18px 24px 24px; background: #111111; border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .mobile-drawer.open { display: flex; }
+  .mobile-drawer a { font-size: 15px; font-weight: 600; color: #fff; }
+
+  /* 2. Minimalist Architectural Hero (Left-Aligned Single Statement!) */
+  .hero {
+    position: relative;
+    height: clamp(460px, 68vh, 660px);
+    background: #14171A;
+    overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .hero img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 45%;
+  }
+  .hero-scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,12,15,0.28) 0%, rgba(10,12,15,0.44) 60%, rgba(10,12,15,0.58) 100%);
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 1080px; width: 100%; margin: 0 auto;
+    padding: 40px 32px 0;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 4.6vw, 56px);
+    font-weight: 800; letter-spacing: -0.03em; line-height: 1.2;
+    color: #FFFFFF;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.38);
+  }
+
+  /* 3. Pure White Editorial Mission Manifesto */
+  .manifesto {
+    max-width: 1080px; margin: 0 auto;
+    padding: 72px 32px 76px;
+  }
+  .manifesto h2 {
+    font-size: clamp(23px, 2.7vw, 31px);
+    font-weight: 800; letter-spacing: -0.03em; line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  .manifesto p {
+    font-size: 16px; color: #262626; line-height: 1.85;
+    max-width: 920px; margin-bottom: 18px;
+  }
+  .manifesto p:last-child { margin-bottom: 0; }
+  .blue-link {
+    color: var(--ink);
+    font-weight: 700;
+    border-bottom: 2px solid var(--blue);
+    padding-bottom: 1px;
+    transition: color .18s, background .18s;
+  }
+  .blue-link:hover { color: var(--blue); }
+
+  /* 4. Interactive Full-Bleed THIS WEEK Carousel */
+  .carousel-section {
+    position: relative;
+    height: 490px;
+    background: #14171C;
+    overflow: hidden;
+    color: #FFFFFF;
+  }
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity .5s ease;
+  }
+  .slide.active { opacity: 1; pointer-events: auto; }
+  .slide img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 45%;
+  }
+  .slide-scrim {
+    position: absolute; inset: 0;
+    background: rgba(12, 15, 20, 0.54);
+  }
+  .slide-content {
+    position: relative; z-index: 2;
+    max-width: 720px; padding: 0 76px;
+  }
+  .slide-title {
+    font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+    font-size: clamp(28px, 3.8vw, 44px);
+    font-weight: 900; letter-spacing: 0.04em;
+    margin-bottom: 14px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .slide-desc {
+    font-size: 16px; color: rgba(255,255,255,0.92); line-height: 1.7;
+    margin-bottom: 26px;
+  }
+  .btn-blue {
+    display: inline-block;
+    background: var(--blue); color: #FFFFFF;
+    border: none; border-radius: 4px;
+    padding: 13px 28px;
+    font-size: 14px; font-weight: 700; letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: background .18s, transform .18s;
+  }
+  .btn-blue:hover { background: var(--blue-hover); transform: translateY(-1px); }
+
+  .car-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: rgba(30, 115, 181, 0.88); color: #FFFFFF;
+    border: none; cursor: pointer;
+    display: grid; place-items: center; font-size: 20px;
+    transition: background .18s, transform .18s;
+  }
+  .car-arrow:hover { background: var(--blue); transform: translateY(-50%) scale(1.06); }
+  .car-prev { left: 28px; }
+  .car-next { right: 28px; }
+  .car-dots {
+    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 5;
+    display: flex; gap: 8px;
+  }
+  .car-dot {
+    width: 9px; height: 9px; border-radius: 50%; border: none; cursor: pointer;
+    background: rgba(255,255,255,0.40); transition: background .2s, transform .2s;
+  }
+  .car-dot.active { background: #FFFFFF; transform: scale(1.2); }
+
+  /* 5. Sunday Worship Gatherings + Overlapping Dual-Photo Collage (ethoschurch.org signature!) */
+  .gatherings {
+    max-width: 1080px; margin: 0 auto;
+    padding: 88px 32px 76px;
+  }
+  .gather-title {
+    font-size: clamp(24px, 2.6vw, 30px);
+    font-weight: 800; letter-spacing: -0.025em;
+    margin-bottom: 40px;
+  }
+  .gather-grid {
+    display: grid; grid-template-columns: 0.92fr 1.08fr;
+    gap: 56px; align-items: start;
+  }
+  .gather-list { display: flex; flex-direction: column; gap: 34px; }
+  .gather-item h3 {
+    display: inline-block;
+    font-size: 21px; font-weight: 800; letter-spacing: -0.02em;
+    color: var(--blue);
+    border-bottom: 2px solid var(--blue);
+    padding-bottom: 3px;
+    margin-bottom: 12px;
+  }
+  .gather-item p {
+    font-size: 14.5px; color: #2B2B2B; line-height: 1.75;
+  }
+  .gather-item p b { color: var(--ink); font-weight: 700; }
+
+  /* Exact Ethos Asymmetric Overlapping Collage */
+  .collage {
+    position: relative;
+    padding-left: 16%;
+    padding-top: 12px;
+  }
+  .collage-bg {
+    width: 84%; margin-left: auto; display: block;
+    aspect-ratio: 4 / 5; object-fit: cover;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.12);
+  }
+  .collage-fg {
+    position: absolute; left: 0; top: 10%;
+    width: 56%; display: block;
+    aspect-ratio: 4 / 3; object-fit: cover;
+    border: 6px solid #FFFFFF;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+  }
+
+  /* 6. Clean Architectural 3D Space Tour Card */
+  .tour-section {
+    max-width: 1080px; margin: 0 auto;
+    padding: 12px 32px 72px;
+  }
+  .tour-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 20px;
+  }
+  .tour-head h2 { font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; letter-spacing: -0.025em; }
+  .tour-head p { font-size: 14.5px; color: var(--muted); }
+  .tour-card {
+    position: relative; display: block; overflow: hidden;
+    background: #ECEFF1; border: 1px solid var(--line);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.07);
+  }
+  .tour-card img { display: block; width: 100%; height: auto; transition: transform .35s ease; }
+  .tour-card:hover img { transform: scale(1.015); }
+  .tour-go {
+    position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%);
+    background: var(--blue); color: #FFFFFF; white-space: nowrap;
+    font-size: 16.5px; font-weight: 800;
+    padding: 14px 34px; border-radius: 4px;
+    box-shadow: 0 12px 28px rgba(30,115,181,0.36);
+    transition: background .2s, transform .2s;
+  }
+  .tour-card:hover .tour-go { background: var(--blue-hover); transform: translateX(-50%) translateY(-2px); }
+  .tour-alt { text-align: right; margin-top: 10px; font-size: 13.5px; }
+  .tour-alt a { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* 7. Signature 3 Stacked Charcoal Action Bars (#333333 — ethoschurch.org exact signature!) */
+  .charcoal-stack {
+    max-width: 1080px; margin: 0 auto;
+    padding: 0 32px 88px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .charcoal-bar {
+    background: var(--charcoal);
+    color: #FFFFFF;
+    padding: 40px 44px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 32px;
+  }
+  .charcoal-bar h3 {
+    font-size: clamp(22px, 2.3vw, 27px);
+    font-weight: 800; letter-spacing: -0.025em;
+    margin-bottom: 10px;
+  }
+  .charcoal-bar p {
+    font-size: 14.5px; color: rgba(255,255,255,0.84);
+    max-width: 620px; line-height: 1.7;
+  }
+  .charcoal-bar .btn-blue { flex-shrink: 0; min-width: 168px; text-align: center; }
+
+  /* 8. Soft Architectural Light-Grey Footer (#E5E7E9 — ethoschurch.org exact signature!) */
+  footer {
+    background: var(--footer-grey);
+    color: #222222;
+    padding: 58px 32px 64px;
+    text-align: center;
+  }
+  .foot-nav {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 26px;
+    font-size: 14px; font-weight: 700; margin-bottom: 26px;
+  }
+  .foot-nav a, .foot-nav button {
+    background: none; border: none; color: inherit; cursor: pointer;
+    font-size: 14px; font-weight: 700; transition: color .18s;
+  }
+  .foot-nav a:hover, .foot-nav button:hover { color: var(--blue); }
+  .foot-meta { font-size: 13.5px; color: #4A4E54; line-height: 1.9; }
+  .foot-meta a { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .foot-copy { margin-top: 14px; font-size: 12.5px; color: #6B7077; }
+
+  /* Fullscreen 3D Tour Dialog */
+  .tour-full { position: fixed; inset: 0; z-index: 300; background: #ECEFF1; display: flex; flex-direction: column; }
+  .tour-full[hidden] { display: none; }
+  .tour-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 8px 14px 8px 20px; background: #FFFFFF; color: var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+  .tour-bar strong { font-size: 17px; font-weight: 800; }
+  .tour-bar button {
+    min-height: 42px; padding: 0 18px; border: 0; border-radius: 6px;
+    background: var(--black); color: #fff; font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+  }
+  .tour-full iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; }
+
+  /* First-Visit Modal */
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,0.72); backdrop-filter: blur(5px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-card {
+    background: #FFFFFF; color: var(--ink); border-radius: 8px;
+    max-width: 500px; width: 100%; padding: 28px; position: relative;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35); max-height: 90vh; overflow-y: auto;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px; background: none; border: none;
+    font-size: 22px; cursor: pointer; color: var(--muted);
+  }
+  .form-group { margin-top: 16px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .check-chip {
+    display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+    background: #F7F8FA; border: 1px solid var(--line); padding: 9px 11px; border-radius: 5px; cursor: pointer;
+  }
+  .visit-result {
+    margin-top: 16px; background: #F2F7FC; border: 1.5px solid var(--blue);
+    border-radius: 6px; padding: 14px; font-size: 13px; line-height: 1.7; display: none;
+  }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--black); color: #fff; padding: 10px 20px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none;
+    transition: all .25s ease;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .nav-toggle { display: block; }
+    .nav-inner { padding: 15px 20px; }
+    .hero { height: 420px; }
+    .hero-inner, .manifesto, .gatherings, .tour-section, .charcoal-stack { padding-left: 20px; padding-right: 20px; }
+    .gather-grid { grid-template-columns: 1fr; gap: 40px; }
+    .collage { padding-left: 10%; }
+    .collage-fg { width: 58%; top: 8%; }
+    .charcoal-bar { flex-direction: column; align-items: flex-start; padding: 30px 24px; gap: 20px; }
+    .car-arrow { width: 38px; height: 38px; font-size: 16px; }
+    .car-prev { left: 12px; }
+    .car-next { right: 12px; }
+    .slide-content { padding: 0 54px; }
+  }
+</style>
+</head>
+<body>
+  <!-- 1. Pitch-Black Minimalist Header -->
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <svg class="brand-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M12 7L5 20L12 33" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M28 7L35 20L28 33" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 11V29M14.5 17.5H25.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">SEUM CHURCH</span>
+      </a>
+      <nav>
+        <a href="#manifesto">교회소개</a>
+        <a href="#thisweek">이번 주 소식</a>
+        <a href="#gatherings">주일예배</a>
+        <a href="tour/" data-tour>교회 둘러보기</a>
+        <a href="#connect">처음 방문</a>
+        <a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener">설교말씀</a>
+        <a href="#footer">오시는 길</a>
+      </nav>
+      <button class="nav-toggle" id="mob-toggle" aria-label="메뉴 열기">
+        <svg width="24" height="24" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+    <div class="mobile-drawer" id="mob-drawer">
+      <a href="#manifesto" onclick="closeMobileNav()">교회소개</a>
+      <a href="#thisweek" onclick="closeMobileNav()">이번 주 소식</a>
+      <a href="#gatherings" onclick="closeMobileNav()">주일예배 안내</a>
+      <a href="tour/" data-tour>교회 둘러보기 (3D)</a>
+      <a href="#connect" onclick="closeMobileNav()">처음 방문 안내</a>
+      <a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener">설교말씀 ↗</a>
+      <a href="#footer" onclick="closeMobileNav()">오시는 길</a>
+    </div>
+  </header>
+
+  <!-- 2. Minimalist Architectural Hero -->
+  <section class="hero">
+    <img src="assets/img/ethos_hero_arch.jpg" alt="양주 세움교회 4층 본당" />
+    <div class="hero-scrim"></div>
+    <div class="hero-inner">
+      <h1>세움교회에 오신 것을 환영합니다.</h1>
+    </div>
+  </section>
+
+  <!-- 3. Pure White Editorial Mission Manifesto -->
+  <section id="manifesto" class="manifesto">
+    <h2>하나님을 사랑하고, 사람을 세우며, 양주를 섬기는 교회.</h2>
+    <p>
+      양주 세움교회는 경기도 양주 덕계동에 자리한 건강한 공동체입니다. 신앙의 여정 어느 지점에 서 계시든,
+      함께 예배하고 삶으로 <a href="#gatherings" class="blue-link">예수님을 닮아가는 주일</a>에 여러분을 초대합니다.
+    </p>
+    <p>
+      전체 성도의 절반 이상이 20~30대 청년과 다음세대로 이루어진 젊은 교회로서,
+      <a href="#gatherings" class="blue-link">아이와 부모가 함께 누리는 예배</a>와 4F+ 복층 통유리 자모실,
+      평일에도 이웃에게 열려 있는 <a href="tour/" data-tour class="blue-link">카페 마노아와 4개 층 문화공간</a>을 통해
+      지역 사회를 따뜻하게 섬기고 있습니다.
+    </p>
+  </section>
+
+  <!-- 4. Interactive THIS WEEK Full-Bleed Carousel -->
+  <section id="thisweek" class="carousel-section" aria-label="이번 주 세움 소식">
+    <div class="slide active">
+      <img src="assets/img/ethos_slide1.jpg" alt="양주 세움교회 주일 예배" />
+      <div class="slide-scrim"></div>
+      <div class="slide-content">
+        <h2 class="slide-title">THIS WEEK</h2>
+        <p class="slide-desc">
+          이번 주일 세움교회 가족들과 연결되는 방법, 예배 시간과 4F+ 자모실·주차 안내를 한눈에 확인해 보세요.
+        </p>
+        <button type="button" class="btn-blue" onclick="openVisitModal()">처음 방문 안내</button>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="assets/img/ethos_slide2.jpg" alt="양주 세움교회 야외 찬양 공동체" />
+      <div class="slide-scrim"></div>
+      <div class="slide-content">
+        <h2 class="slide-title">SEUM COMMUNITY</h2>
+        <p class="slide-desc">
+          2030 청년과 젊은 가정이 11개 목장, 카페 마노아, 문화교실과 HBBC 동아리로 자연스럽게 어울립니다.
+        </p>
+        <a href="tour/" data-tour class="btn-blue">교회 공간 3D 둘러보기</a>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="assets/img/ethos_slide3.jpg" alt="양주 세움교회 다음세대 예배" />
+      <div class="slide-scrim"></div>
+      <div class="slide-content">
+        <h2 class="slide-title">NEXT GENERATION</h2>
+        <p class="slide-desc">
+          영아·유치·초등·청소년부 동시예배와 방음 통유리 자모실, 세움선교원·기독학교로 아이와 부모가 함께 자랍니다.
+        </p>
+        <button type="button" class="btn-blue" onclick="openVisitModal()">아이 동반 동선 체크</button>
+      </div>
+    </div>
+
+    <button type="button" class="car-arrow car-prev" id="car-prev" aria-label="이전 슬라이드">←</button>
+    <button type="button" class="car-arrow car-next" id="car-next" aria-label="다음 슬라이드">→</button>
+    <div class="car-dots" id="car-dots">
+      <button type="button" class="car-dot active" data-idx="0" aria-label="1번 슬라이드"></button>
+      <button type="button" class="car-dot" data-idx="1" aria-label="2번 슬라이드"></button>
+      <button type="button" class="car-dot" data-idx="2" aria-label="3번 슬라이드"></button>
+    </div>
+  </section>
+
+  <!-- 5. Sunday Worship Gatherings + Overlapping Dual-Photo Collage -->
+  <section id="gatherings" class="gatherings">
+    <h2 class="gather-title">주일 예배 안내</h2>
+    <div class="gather-grid">
+      <div class="gather-list">
+        <div class="gather-item">
+          <h3>주일 1부 · 2부 예배</h3>
+          <p>
+            <b>오전 9:00 · 오전 11:00</b><br />
+            세움교회 4층 본당<br />
+            경기도 양주시 고덕로 139번길 36-6 (덕계동)
+          </p>
+        </div>
+
+        <div class="gather-item">
+          <h3>다음세대 동시예배</h3>
+          <p>
+            <b>오전 10:30 · 오전 11:00</b><br />
+            영아부(2F 10:30) · 유치부(1F 선교원 11:00)<br />
+            초등부(2F 11:00) · 청소년부 세움다함(3F 11:00)
+          </p>
+        </div>
+
+        <div class="gather-item">
+          <h3>청년대학부 예배</h3>
+          <p>
+            <b>오후 1:20</b><br />
+            세움교회 2층 소강당<br />
+            2030 청년과 대학생이 함께하는 예배와 소그룹 나눔
+          </p>
+        </div>
+
+        <div class="gather-item">
+          <h3>4F+ 자모실 · 온라인 예배</h3>
+          <p>
+            <b>주일 상시 개방 · 유튜브 실시간</b><br />
+            본당이 내려다보이는 방음 복층 통유리 자모실<br />
+            <a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener" class="blue-link">유튜브 @seumch3927 ↗</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="collage">
+        <img class="collage-bg" src="assets/img/ethos_collage_bg.jpg" alt="양주 세움교회 건물과 1층 카페 마노아" />
+        <img class="collage-fg" src="assets/img/ethos_collage_fg.jpg" alt="양주 세움교회 성찬 예배" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Fullscreen 3D Space Tour Preview Card -->
+  <section id="space3d" class="tour-section">
+    <div class="tour-head">
+      <div>
+        <h2>세움교회 공간 미리보기</h2>
+        <p>1층 카페 마노아·선교원부터 4층 본당·복층 자모실까지 전체화면으로 둘러보세요.</p>
+      </div>
+    </div>
+    <a class="tour-card" href="tour/" data-tour aria-label="세움교회 둘러보기 전체화면으로 열기">
+      <picture>
+        <source media="(max-width: 700px)" srcset="assets/img/tour_ph.webp" />
+        <img src="assets/img/tour_pc.webp" width="1800" height="900" alt="층마다 방이 보이는 세움교회 건물" />
+      </picture>
+      <span class="tour-go">전체화면으로 보기</span>
+    </a>
+    <p class="tour-alt"><a href="tour/" target="_blank" rel="noopener">새 탭에서 둘러보기 ↗</a></p>
+  </section>
+
+  <!-- 7. Signature 3 Stacked Charcoal Action Bars (#333333) -->
+  <section id="connect" class="charcoal-stack">
+    <div class="charcoal-bar">
+      <div>
+        <h3>처음 오셨나요?</h3>
+        <p>
+          양주 세움교회 첫 방문이 편안하도록 주차 위치, 4F+ 복층 통유리 자모실, 아이 연령별 부서 동선을 맞춤으로 정리해 드립니다.
+        </p>
+      </div>
+      <button type="button" class="btn-blue" onclick="openVisitModal()">맞춤 동선 안내</button>
+    </div>
+
+    <div class="charcoal-bar">
+      <div>
+        <h3>오시기 전에 3D로 둘러보세요.</h3>
+        <p>
+          건물을 터치해 1층 카페 마노아와 선교원, 2층 기독학교, 3층 햇살 친교실, 4층 본당과 자모실 위치를 미리 확인하실 수 있습니다.
+        </p>
+      </div>
+      <a href="tour/" data-tour class="btn-blue">전체화면 3D 보기</a>
+    </div>
+
+    <div class="charcoal-bar">
+      <div>
+        <h3>이번 주일 말씀 다시 보기.</h3>
+        <p>
+          매주 주일예배 설교와 찬양을 양주 세움교회 공식 유튜브 채널에서 언제든 시청하고 나누실 수 있습니다.
+        </p>
+      </div>
+      <a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener" class="btn-blue">유튜브 바로가기</a>
+    </div>
+  </section>
+
+  <!-- 8. Soft Architectural Light-Grey Footer -->
+  <footer id="footer">
+    <div class="foot-nav">
+      <button type="button" onclick="openVisitModal()">처음 방문</button>
+      <a href="#gatherings">주일예배</a>
+      <a href="tour/" data-tour>교회 둘러보기</a>
+      <a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener">설교말씀</a>
+      <a href="https://map.naver.com/p/search/%EC%96%91%EC%A3%BC%20%EC%84%B8%EC%9B%80%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener">네이버 지도</a>
+      <a href="https://map.kakao.com/?q=%EC%96%91%EC%A3%BC%20%EC%84%B8%EC%9B%80%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener">카카오맵</a>
+      <button type="button" onclick="copyAddress()">주소 복사</button>
+    </div>
+    <div class="foot-meta">
+      대한예수교장로회(통합) 양주 세움교회 (담임목사 이진행)<br />
+      경기도 양주시 고덕로 139번길 36-6 (덕계동) &nbsp;|&nbsp; <a href="tel:031-865-0091">031-865-0091</a>
+    </div>
+    <div class="foot-copy">Copyright © 2027 양주 세움교회 (SEUM CHURCH). All Rights Reserved.</div>
+  </footer>
+
+  <!-- Interactive First-Visit Guide Modal -->
+  <div class="modal-bg" id="visit-modal" onclick="if(event.target===this) closeVisitModal()">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeVisitModal()">×</button>
+      <h3 style="font-size:21px; font-weight:800;">처음 방문 맞춤 동선 가이드</h3>
+      <p style="font-size:13.5px; color:var(--muted); margin-top:6px;">참석하실 예배와 필요한 안내를 체크하시면 세움교회 맞춤 동선을 바로 만들어 드립니다.</p>
+      <div class="form-group">
+        <label>1. 참석 예정 예배</label>
+        <div class="check-grid">
+          <label class="check-chip"><input type="radio" name="svc" value="1부 (오전 9시 · 4F 본당)" checked /> 주일 1부 (09:00)</label>
+          <label class="check-chip"><input type="radio" name="svc" value="2부 (오전 11시 · 4F 본당)" /> 주일 2부 (11:00)</label>
+          <label class="check-chip"><input type="radio" name="svc" value="청년부 (오후 1시 20분 · 2F 강당)" /> 청년부 (13:20)</label>
+          <label class="check-chip"><input type="radio" name="svc" value="주중 1F 카페 마노아 방문" /> 주중 카페 방문</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>2. 함께 확인하고 싶은 항목</label>
+        <div class="check-grid">
+          <label class="check-chip"><input type="checkbox" id="opt-baby" checked /> 유모차 · 4F+ 자모실</label>
+          <label class="check-chip"><input type="checkbox" id="opt-kids" /> 영아/유치/초등부</label>
+          <label class="check-chip"><input type="checkbox" id="opt-park" checked /> 지상 주차장 이용</label>
+          <label class="check-chip"><input type="checkbox" id="opt-cafe" /> 1F 카페 마노아</label>
+        </div>
+      </div>
+      <button type="button" class="btn-blue" style="width:100%; margin-top:18px;" onclick="buildVisitGuide()">맞춤 동선 만들기</button>
+      <div class="visit-result" id="visit-result"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen 3D Tour Overlay -->
+  <div class="tour-full" id="tour-full" role="dialog" aria-modal="true" aria-label="세움교회 둘러보기" hidden>
+    <div class="tour-bar"><strong>세움교회 둘러보기</strong><button type="button" id="tour-close">닫기 ✕</button></div>
+    <iframe id="tour-frame" title="세움교회 둘러보기" allow="fullscreen"></iframe>
+  </div>
+
+  <div class="toast" id="toast">복사되었습니다</div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+    function copyAddress() {
+      navigator.clipboard?.writeText('경기도 양주시 고덕로 139번길 36-6').then(() => showToast('주소가 복사되었습니다: 양주시 고덕로 139번길 36-6'));
+    }
+    document.getElementById('mob-toggle').addEventListener('click', () => {
+      document.getElementById('mob-drawer').classList.toggle('open');
+    });
+    function closeMobileNav() { document.getElementById('mob-drawer').classList.remove('open'); }
+    function openVisitModal() { document.getElementById('visit-modal').classList.add('open'); }
+    function closeVisitModal() { document.getElementById('visit-modal').classList.remove('open'); }
+    function buildVisitGuide() {
+      const svc = document.querySelector('input[name="svc"]:checked').value;
+      const lines = [`<b>선택 예배:</b> ${svc}`, `<b>추천 도착:</b> 예배 시작 10분 전`];
+      if (document.getElementById('opt-park').checked) lines.push('• <b>주차:</b> 정면 지상 주차장 이용 후 1층 현관 엘리베이터로 바로 이동하세요.');
+      if (document.getElementById('opt-baby').checked) lines.push('• <b>자모실:</b> 엘리베이터로 4층 본당 로비 도착 후 우측 계단 위 <b>4F+ 복층 통유리 자모실</b>을 편히 이용하세요.');
+      if (document.getElementById('opt-kids').checked) lines.push('• <b>다음세대:</b> 영아부(2F 10:30) · 유치부(1F 선교원 11:00) · 초등부(2F 11:00) · 청소년부(3F 11:00)');
+      if (document.getElementById('opt-cafe').checked) lines.push('• <b>카페 마노아:</b> 예배 후 1층 카페 &amp; 3층 햇살 친교실에서 따뜻한 차 한 잔 나누세요.');
+      const box = document.getElementById('visit-result');
+      box.innerHTML = lines.join('<br/>') + `<div style="margin-top:10px;"><a href="tel:031-865-0091" style="color:var(--blue);font-weight:700;">문의 전화 031-865-0091 ↗</a></div>`;
+      box.style.display = 'block';
+    }
+
+    // THIS WEEK Interactive Carousel
+    (() => {
+      const slides = [...document.querySelectorAll('.carousel-section .slide')];
+      const dots = [...document.querySelectorAll('.car-dot')];
+      let cur = 0;
+      function show(idx) {
+        cur = (idx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+        dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+      }
+      document.getElementById('car-prev').addEventListener('click', () => show(cur - 1));
+      document.getElementById('car-next').addEventListener('click', () => show(cur + 1));
+      dots.forEach(d => d.addEventListener('click', () => show(Number(d.dataset.idx))));
+      setInterval(() => show(cur + 1), 6500);
+    })();
+
+    // Seamless Fullscreen 3D Tour Overlay + Prefetch
+    (() => {
+      const box = document.getElementById('tour-full'), frame = document.getElementById('tour-frame'), shut = document.getElementById('tour-close');
+      let from = null, full = false;
+      function open(e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        closeMobileNav();
+        from = e.currentTarget;
+        if (!frame.src) frame.src = 'tour/?in=1';
+        box.hidden = false;
+        document.documentElement.classList.add('tour-on');
+        history.pushState({ tour: 1 }, '');
+        shut.focus({ preventScroll: true });
+        try { box.requestFullscreen?.().then(() => { full = true; }, () => {}); } catch (_) {}
+      }
+      function hide() {
+        if (box.hidden) return;
+        box.hidden = true; full = false;
+        document.documentElement.classList.remove('tour-on');
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        from?.focus({ preventScroll: true });
+      }
+      const back = () => { if (!box.hidden) history.state?.tour ? history.back() : hide(); };
+      document.querySelectorAll('[data-tour]').forEach(a => a.addEventListener('click', open));
+      let got = false;
+      const ready = () => {
+        if (got || navigator.connection?.saveData) return;
+        got = true;
+        ['kit.js', 'labels.js', 'model.js', 'church3d.js'].forEach(f => {
+          const l = document.createElement('link');
+          l.rel = 'prefetch'; l.href = 'tour/' + f; document.head.append(l);
+        });
+      };
+      document.querySelectorAll('[data-tour]').forEach(a => a.addEventListener('pointerenter', ready));
+      const card = document.querySelector('.tour-card');
+      if (card) new IntersectionObserver((v, o) => { if (v.some(x => x.isIntersecting)) { ready(); o.disconnect(); } }, { rootMargin: '600px' }).observe(card);
+      shut.addEventListener('click', back);
+      addEventListener('popstate', hide);
+      addEventListener('keydown', e => { if (e.key === 'Escape') back(); });
+      document.addEventListener('fullscreenchange', () => { if (full && !document.fullscreenElement) back(); });
+    })();
+  </script>
+</body>
+</html>
