@@ -473,37 +473,12 @@
     #space3d { padding-top: 64px; }
   }
 </style>
+<link rel="stylesheet" href="assets/site.css?v=1">
 </head>
 <body>
   <!-- 1. Pitch-Black Minimalist Header -->
-  <header>
-    <div class="nav-inner">
-      <a class="brand" href="#">
-        <img class="brand-logo" src="assets/img/logo-white.png" alt="세움교회" />
-      </a>
-      <nav>
-        <a href="#manifesto">교회소개</a>
-        <a href="#thisweek">이번 주 소식</a>
-        <a href="#gatherings">주일예배</a>
-        <a href="tour/" data-tour>교회 둘러보기</a>
-        <a href="#connect">처음 방문</a>
-        <a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener">설교말씀</a>
-        <a href="#footer">오시는 길</a>
-      </nav>
-      <button class="nav-toggle" id="mob-toggle" aria-label="메뉴 열기">
-        <svg width="24" height="24" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
-      </button>
-    </div>
-    <div class="mobile-drawer" id="mob-drawer">
-      <a href="#manifesto" onclick="closeMobileNav()">교회소개</a>
-      <a href="#thisweek" onclick="closeMobileNav()">이번 주 소식</a>
-      <a href="#gatherings" onclick="closeMobileNav()">주일예배 안내</a>
-      <a href="tour/" data-tour>교회 둘러보기 (3D)</a>
-      <a href="#connect" onclick="closeMobileNav()">처음 방문 안내</a>
-      <a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener">설교말씀 ↗</a>
-      <a href="#footer" onclick="closeMobileNav()">오시는 길</a>
-    </div>
-  </header>
+  <!--머리글--><div class="sh" role="banner"><div class="sh-in"><a class="sh-logo" href="./" aria-label="세움교회 첫 화면"><img src="assets/img/logo-white.png" alt="세움교회" width="170" height="46"></a><div class="sh-nav" role="navigation" aria-label="주 메뉴"><div class="sh-g"><a href="about/">교회소개</a><div class="sh-d"><a href="about/">비전과 핵심 가치</a><a href="vision/">비전 선언문</a><a href="pastor/">담임목사</a><a href="staff/">섬기는 분들</a><a href="tour/">교회 둘러보기</a><a href="visit/">오시는 길</a><a href="faq/">자주 묻는 질문</a><a href="access/">편의 안내</a></div></div><div class="sh-g"><a href="welcome/">예배</a><div class="sh-d"><a href="welcome/">처음 오셨나요?</a><a href="gather/">주일예배</a><a href="prayer/">기도회</a><a href="music/">찬양</a><a href="give/">헌금</a></div></div><div class="sh-g"><a href="teachings/">말씀</a><div class="sh-d"><a href="teachings/">말씀 모두 보기</a><a href="sunday/">주일예배 말씀</a><a href="wednesday/">수요기도회 말씀</a><a href="special/">특별예배</a><a href="praise/">찬양 기도회</a></div></div><div class="sh-g"><a href="kids/">다음세대</a><div class="sh-d"><a href="kids/">다음세대 안내</a><a href="infants/">영아부</a><a href="preschool/">유치부</a><a href="elementary/">초등부</a><a href="youth/">청소년부 하다</a><a href="youngadults/">청년대학부</a><a href="family/">가정과 함께</a><a href="childcare/">세움 선교원</a><a href="school/">세움기독학교</a></div></div><div class="sh-g"><a href="pathway/">양육과 공동체</a><div class="sh-d"><a href="pathway/">신앙의 길</a><a href="courses/">삶 공부</a><a href="first-steps/">믿음이 궁금하신 분</a><a href="baptism/">세례</a><a href="community/">목장</a></div></div><div class="sh-g"><a href="serve/">섬김과 선교</a><div class="sh-d"><a href="serve/">섬김의 자리</a><a href="compassion/">이웃 섬김과 국내선교</a><a href="missions/">해외선교</a><a href="culture/">문화선교</a></div></div><div class="sh-g"><a href="events/">소식</a><div class="sh-d"><a href="events/">모임과 일정</a><a href="news/">세움 소식</a><a href="bulletin/">주보</a></div></div></div><button type="button" class="sh-btn" id="mm-open" aria-expanded="false" aria-controls="mm" aria-label="전체메뉴 열기"><i></i><span>전체메뉴</span></button></div></div>
+<div class="mm" id="mm" role="dialog" aria-modal="true" aria-label="전체메뉴"><div class="mm-top"><a class="sh-logo" href="./" aria-label="세움교회 첫 화면"><img src="assets/img/logo-white.png" alt="세움교회" width="170" height="46"></a><button type="button" class="mm-x" id="mm-close" aria-label="전체메뉴 닫기"></button></div><div class="mm-in"><form class="mm-s" action="search/" role="search"><input name="q" type="search" aria-label="찾을 말" placeholder="무엇을 찾으세요?"><button>찾기</button></form><div class="mm-g"><div><h2><b lang="en">About</b><small>교회소개</small></h2><a href="about/">비전과 핵심 가치</a><a href="vision/">비전 선언문</a><a href="pastor/">담임목사</a><a href="staff/">섬기는 분들</a><a href="tour/">교회 둘러보기</a><a href="visit/">오시는 길</a><a href="faq/">자주 묻는 질문</a><a href="access/">편의 안내</a></div><div><h2><b lang="en">Gather</b><small>예배</small></h2><a href="welcome/">처음 오셨나요?</a><a href="gather/">주일예배</a><a href="prayer/">기도회</a><a href="music/">찬양</a><a href="give/">헌금</a></div><div><h2><b lang="en">Teachings</b><small>말씀</small></h2><a href="teachings/">말씀 모두 보기</a><a href="sunday/">주일예배 말씀</a><a href="wednesday/">수요기도회 말씀</a><a href="special/">특별예배</a><a href="praise/">찬양 기도회</a></div><div><h2><b lang="en">Next Gen</b><small>다음세대</small></h2><a href="kids/">다음세대 안내</a><a href="infants/">영아부</a><a href="preschool/">유치부</a><a href="elementary/">초등부</a><a href="youth/">청소년부 하다</a><a href="youngadults/">청년대학부</a><a href="family/">가정과 함께</a><a href="childcare/">세움 선교원</a><a href="school/">세움기독학교</a></div><div><h2><b lang="en">Grow</b><small>양육과 공동체</small></h2><a href="pathway/">신앙의 길</a><a href="courses/">삶 공부</a><a href="first-steps/">믿음이 궁금하신 분</a><a href="baptism/">세례</a><a href="community/">목장</a></div><div><h2><b lang="en">Serve</b><small>섬김과 선교</small></h2><a href="serve/">섬김의 자리</a><a href="compassion/">이웃 섬김과 국내선교</a><a href="missions/">해외선교</a><a href="culture/">문화선교</a></div><div><h2><b lang="en">News</b><small>소식</small></h2><a href="events/">모임과 일정</a><a href="news/">세움 소식</a><a href="bulletin/">주보</a></div></div><div class="mm-m"><details><summary><b lang="en">About</b><small>교회소개</small></summary><div><a href="about/">비전과 핵심 가치</a><a href="vision/">비전 선언문</a><a href="pastor/">담임목사</a><a href="staff/">섬기는 분들</a><a href="tour/">교회 둘러보기</a><a href="visit/">오시는 길</a><a href="faq/">자주 묻는 질문</a><a href="access/">편의 안내</a></div></details><details><summary><b lang="en">Gather</b><small>예배</small></summary><div><a href="welcome/">처음 오셨나요?</a><a href="gather/">주일예배</a><a href="prayer/">기도회</a><a href="music/">찬양</a><a href="give/">헌금</a></div></details><details><summary><b lang="en">Teachings</b><small>말씀</small></summary><div><a href="teachings/">말씀 모두 보기</a><a href="sunday/">주일예배 말씀</a><a href="wednesday/">수요기도회 말씀</a><a href="special/">특별예배</a><a href="praise/">찬양 기도회</a></div></details><details><summary><b lang="en">Next Gen</b><small>다음세대</small></summary><div><a href="kids/">다음세대 안내</a><a href="infants/">영아부</a><a href="preschool/">유치부</a><a href="elementary/">초등부</a><a href="youth/">청소년부 하다</a><a href="youngadults/">청년대학부</a><a href="family/">가정과 함께</a><a href="childcare/">세움 선교원</a><a href="school/">세움기독학교</a></div></details><details><summary><b lang="en">Grow</b><small>양육과 공동체</small></summary><div><a href="pathway/">신앙의 길</a><a href="courses/">삶 공부</a><a href="first-steps/">믿음이 궁금하신 분</a><a href="baptism/">세례</a><a href="community/">목장</a></div></details><details><summary><b lang="en">Serve</b><small>섬김과 선교</small></summary><div><a href="serve/">섬김의 자리</a><a href="compassion/">이웃 섬김과 국내선교</a><a href="missions/">해외선교</a><a href="culture/">문화선교</a></div></details><details><summary><b lang="en">News</b><small>소식</small></summary><div><a href="events/">모임과 일정</a><a href="news/">세움 소식</a><a href="bulletin/">주보</a></div></details></div><div class="mm-q"><a href="tel:031-865-0091">전화 031-865-0091</a><a href="visit/">오시는 길</a><a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener">유튜브</a></div></div></div><!--머리글 끝-->
 
   <!-- 2. Minimalist Architectural Hero -->
   <section class="hero">
@@ -581,7 +556,7 @@
     <div class="gather-grid">
       <div class="gather-list">
         <div class="gather-item">
-          <h3>주일 1부 · 2부 예배</h3>
+          <h3><a href="gather/">주일 1부 · 2부 예배</a></h3>
           <p>
             <b>오전 9:00 · 오전 11:00</b><br />
             세움교회 4층 본당<br />
@@ -590,7 +565,7 @@
         </div>
 
         <div class="gather-item">
-          <h3>다음세대 동시예배</h3>
+          <h3><a href="kids/">다음세대 동시예배</a></h3>
           <p>
             <b>오전 10:30 · 오전 11:00</b><br />
             영아부(2F 10:30) · 유치부(1F 선교원 11:00)<br />
@@ -599,16 +574,16 @@
         </div>
 
         <div class="gather-item">
-          <h3>청년대학부 예배</h3>
+          <h3><a href="youngadults/">청년대학부 예배</a></h3>
           <p>
             <b>오후 1:20</b><br />
-            세움교회 2층 소강당<br />
+            세움교회 2층 예배실<br />
             2030 청년과 대학생이 함께하는 예배와 소그룹 나눔
           </p>
         </div>
 
         <div class="gather-item">
-          <h3>4층 자모실 · 온라인 예배</h3>
+          <h3><a href="teachings/">4층 자모실 · 온라인 예배</a></h3>
           <p>
             <b>주일 상시 개방 · 유튜브 실시간</b><br />
             본당이 내려다보이는 방음 복층 통유리 자모실<br />
@@ -652,55 +627,11 @@
   </section>
 
   <!-- 7. Signature 3 Stacked Charcoal Action Bars (#333333) -->
-  <section id="connect" class="charcoal-stack">
-    <div class="charcoal-bar">
-      <div>
-        <h3><span class="en" lang="en">First time here?</span><span class="ko">처음 오셨나요?</span></h3>
-        <p>
-          양주 세움교회 첫 방문이 편안하도록 주차 위치, 4층 복층 통유리 자모실, 아이 연령별 부서 동선을 맞춤으로 정리해 드립니다.
-        </p>
-      </div>
-      <button type="button" class="btn-blue" onclick="openVisitModal()">맞춤 동선 안내</button>
-    </div>
-
-    <div class="charcoal-bar">
-      <div>
-        <h3><span class="en" lang="en">Take a look around.</span><span class="ko">오시기 전에 3D로 둘러보세요.</span></h3>
-        <p>
-          건물을 터치해 1층 카페 마노아와 선교원, 2층 기독학교, 3층 햇살 친교실, 4층 본당과 자모실 위치를 미리 확인하실 수 있습니다.
-        </p>
-      </div>
-      <a href="tour/" data-tour class="btn-blue">전체화면 3D 보기</a>
-    </div>
-
-    <div class="charcoal-bar">
-      <div>
-        <h3><span class="en" lang="en">Watch the sermon.</span><span class="ko">이번 주일 말씀 다시 보기</span></h3>
-        <p>
-          매주 주일예배 설교와 찬양을 양주 세움교회 공식 유튜브 채널에서 언제든 시청하고 나누실 수 있습니다.
-        </p>
-      </div>
-      <a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener" class="btn-blue">유튜브 바로가기</a>
-    </div>
-  </section>
+  <!--더하기--><div class="pg home"><section class="s dark"><div class="w"><h2><b lang="en">Latest Teaching</b><small>가장 최근 주일예배</small></h2><button type="button" class="v big" data-v="PLEM0xf_nMwerzfqepDUvaYi8OiU3DfjfB"><i><img src="assets/img/p/teach.webp?v=1" alt="" loading="lazy"></i><span>누르면 가장 최근 예배가 나옵니다</span></button><div class="btns"><a class="btn l" href="teachings/">말씀 모두 보기</a></div></div></section><section class="s "><div class="w"><h2><b lang="en">Find your place</b><small>함께할 자리를 찾아 보세요</small></h2><div class="gd"><a href="community/"><img src="assets/img/p/lawn.webp?v=1" alt="교회 마당에 둘러앉은 성도들" loading="lazy"><h3><b lang="en">Live in Community</b>목장</h3><p>함께 먹고, 기도하고, 삶을 나누는 작은 가족입니다.</p></a><a href="kids/"><img src="assets/img/p/kinder.webp?v=1" alt="1층 선교원 교실" loading="lazy"><h3><b lang="en">Next Generation</b>다음세대</h3><p>영아부부터 청년까지 나이에 맞는 예배가 있습니다.</p></a><a href="serve/"><img src="assets/img/p/dining.webp?v=1" alt="3층 식당" loading="lazy"><h3><b lang="en">Serve</b>섬김의 자리</h3><p>교회와 양주의 이웃을 사랑으로 섬깁니다.</p></a></div></div></section><section class="s soft"><div class="w"><h2><b lang="en">Coming up</b><small>다가오는 모임</small></h2><ul class="nx" data-next="5"></ul><div class="btns"><a class="btn l" href="events/">모임과 일정 모두 보기</a></div></div></section></div><!--더하기 끝-->
+  <section id="connect" class="charcoal-stack"><div class="charcoal-bar"><div><h3><span class="en" lang="en">First time here?</span><span class="ko">처음 오셨나요?</span></h3><p>주차, 아이 예배, 자모실까지 우리 가족에게 맞는 길을 알려 드립니다.</p></div><button type="button" class="btn-blue" onclick="openVisitModal()">맞춤 동선 안내</button></div><div class="charcoal-bar"><div><h3><span class="en" lang="en">Need prayer?</span><span class="ko">기도가 필요하신가요?</span></h3><p>기도 제목을 적어 주세요. 함께 기도하겠습니다.</p></div><a class="btn-blue" href="prayer/#ask">기도 부탁하기</a></div><div class="charcoal-bar"><div><h3><span class="en" lang="en">Find us</span><span class="ko">오시는 길</span></h3><p>경기도 양주시 고덕로 139번길 36-6. 현관 앞에 새가족 전용 주차장이 있습니다.</p></div><a class="btn-blue" href="visit/">지도 보기</a></div></section>
 
   <!-- 8. Soft Architectural Light-Grey Footer -->
-  <footer id="footer">
-    <div class="foot-nav">
-      <button type="button" onclick="openVisitModal()">처음 방문</button>
-      <a href="#gatherings">주일예배</a>
-      <a href="tour/" data-tour>교회 둘러보기</a>
-      <a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener">설교말씀</a>
-      <a href="https://map.naver.com/p/search/%EC%96%91%EC%A3%BC%20%EC%84%B8%EC%9B%80%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener">네이버 지도</a>
-      <a href="https://map.kakao.com/?q=%EC%96%91%EC%A3%BC%20%EC%84%B8%EC%9B%80%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener">카카오맵</a>
-      <button type="button" onclick="copyAddress()">주소 복사</button>
-    </div>
-    <div class="foot-meta">
-      대한예수교장로회(통합) 양주 세움교회 (담임목사 이진행)<br />
-      경기도 양주시 고덕로 139번길 36-6 (덕계동) &nbsp;|&nbsp; <a href="tel:031-865-0091">031-865-0091</a>
-    </div>
-    <div class="foot-copy">Copyright © 2027 양주 세움교회 (SEUM CHURCH). All Rights Reserved.</div>
-  </footer>
+  <!--아래글--><footer class="sf" id="footer"><div class="sf-in"><div class="sf-g"><div><h2 lang="en">About</h2><a href="about/">비전과 핵심 가치</a><a href="vision/">비전 선언문</a><a href="pastor/">담임목사</a><a href="staff/">섬기는 분들</a><a href="tour/">교회 둘러보기</a><a href="visit/">오시는 길</a><a href="faq/">자주 묻는 질문</a><a href="access/">편의 안내</a></div><div><h2 lang="en">Gather</h2><a href="welcome/">처음 오셨나요?</a><a href="gather/">주일예배</a><a href="prayer/">기도회</a><a href="music/">찬양</a><a href="give/">헌금</a></div><div><h2 lang="en">Next Gen</h2><a href="kids/">다음세대 안내</a><a href="infants/">영아부</a><a href="preschool/">유치부</a><a href="elementary/">초등부</a><a href="youth/">청소년부 하다</a><a href="youngadults/">청년대학부</a><a href="family/">가정과 함께</a><a href="childcare/">세움 선교원</a><a href="school/">세움기독학교</a></div><div><h2 lang="en">Grow & Serve</h2><a href="pathway/">신앙의 길</a><a href="courses/">삶 공부</a><a href="first-steps/">믿음이 궁금하신 분</a><a href="baptism/">세례</a><a href="community/">목장</a><a href="serve/">섬김의 자리</a><a href="compassion/">이웃 섬김과 국내선교</a><a href="missions/">해외선교</a><a href="culture/">문화선교</a></div><div><h2 lang="en">Teachings & News</h2><a href="teachings/">말씀 모두 보기</a><a href="sunday/">주일예배 말씀</a><a href="wednesday/">수요기도회 말씀</a><a href="special/">특별예배</a><a href="praise/">찬양 기도회</a><a href="events/">모임과 일정</a><a href="news/">세움 소식</a><a href="bulletin/">주보</a><a href="search/">찾기</a></div></div><div class="sf-b"><p>대한예수교장로회(통합) 양주 세움교회<br>담임목사 이진행</p><p>경기도 양주시 고덕로 139번길 36-6 (덕계동)<br><a href="tel:031-865-0091">031-865-0091</a>, <a href="mailto:seumch.org@gmail.com">seumch.org@gmail.com</a></p><p><a href="https://map.naver.com/p/search/%EC%96%91%EC%A3%BC%20%EC%84%B8%EC%9B%80%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener">네이버 지도</a>, <a href="https://map.kakao.com/?q=%EC%96%91%EC%A3%BC%20%EC%84%B8%EC%9B%80%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener">카카오맵</a><br><a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener">유튜브</a></p></div><p class="sf-c">© 2027 양주 세움교회</p></div></footer><!--아래글 끝-->
 
   <!-- Interactive First-Visit Guide Modal -->
   <div class="modal-bg" id="visit-modal" onclick="if(event.target===this) closeVisitModal()">
@@ -749,10 +680,8 @@
     function copyAddress() {
       navigator.clipboard?.writeText('경기도 양주시 고덕로 139번길 36-6').then(() => showToast('주소가 복사되었습니다: 양주시 고덕로 139번길 36-6'));
     }
-    document.getElementById('mob-toggle').addEventListener('click', () => {
-      document.getElementById('mob-drawer').classList.toggle('open');
-    });
-    function closeMobileNav() { document.getElementById('mob-drawer').classList.remove('open'); }
+    function closeMobileNav() {}
+    if (location.hash === '#visit') addEventListener('load', openVisitModal);
     function openVisitModal() { document.getElementById('visit-modal').classList.add('open'); }
     function closeVisitModal() { document.getElementById('visit-modal').classList.remove('open'); }
     function buildVisitGuide() {
@@ -826,5 +755,6 @@
       document.addEventListener('fullscreenchange', () => { if (full && !document.fullscreenElement) back(); });
     })();
   </script>
+<script src="assets/site.js?v=1" data-root=""></script>
 </body>
 </html>
