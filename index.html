@@ -271,7 +271,7 @@
     font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: rgba(255,255,255,0.54);
     text-transform: uppercase; margin-bottom: 8px;
   }
-  .mood-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .mood-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .mood-btn {
     background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
     color: rgba(255,255,255,0.82); padding: 8px 6px; border-radius: 7px;
@@ -553,21 +553,18 @@
           <div>
             <div class="ctrl-group-title">조명 분위기 (Lighting)</div>
             <div class="mood-row">
-              <button type="button" class="mood-btn active" data-mood="sunset">해질녘</button>
-              <button type="button" class="mood-btn" data-mood="day">낮 자연광</button>
-              <button type="button" class="mood-btn" data-mood="night">밤 야경</button>
+              <button type="button" class="mood-btn active" data-mood="day">낮 자연광</button>
+              <button type="button" class="mood-btn" data-mood="sunset">해질녘</button>
             </div>
           </div>
 
           <div>
-            <div class="ctrl-group-title">구조물 개별 열기/닫기</div>
+            <div class="ctrl-group-title">구조물 열기/닫기</div>
             <div class="toggle-grid">
               <button type="button" class="tog-btn" id="tog-back"><span>뒷벽 열기</span><i class="tog-dot"></i></button>
               <button type="button" class="tog-btn" id="tog-front"><span>앞벽 열기</span><i class="tog-dot"></i></button>
-              <button type="button" class="tog-btn" id="tog-roof"><span>지붕 열기</span><i class="tog-dot"></i></button>
               <button type="button" class="tog-btn" id="tog-labels"><span>방 이름표</span><i class="tog-dot"></i></button>
               <button type="button" class="tog-btn" id="tog-rotate"><span>자동 회전</span><i class="tog-dot"></i></button>
-              <button type="button" class="tog-btn" id="tog-site"><span>주변 숨김</span><i class="tog-dot"></i></button>
             </div>
           </div>
         </aside>
@@ -748,6 +745,7 @@
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
     const wrap = document.getElementById('canvas-wrap');
     const canvas = document.getElementById('three-canvas');
@@ -758,19 +756,25 @@
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMappingExposure = 1.02;
+    // Keep Claude's clean baked textures crisp with ZERO harsh shadow-acne blotches!
+    renderer.shadowMap.enabled = false;
 
     const scene = new THREE.Scene();
 
-    // Gradient Twilight Sky Dome (#15 Anchor Sydney Sunset / Day / Night switchable!)
+    // Soft studio IBL environment so Claude's original materials stay crisp & spotless
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.45;
+
+    // Clean Sky Dome (Default: 낮 자연광 Daylight!)
     const skyUniforms = {
-      topColor: { value: new THREE.Color('#141824') },
-      midColor: { value: new THREE.Color('#2D2A38') },
-      horizonColor: { value: new THREE.Color('#C76D3A') },
-      bottomColor: { value: new THREE.Color('#12141A') }
+      topColor: { value: new THREE.Color('#6D9FD4') },
+      midColor: { value: new THREE.Color('#B5D5F0') },
+      horizonColor: { value: new THREE.Color('#EFEBE4') },
+      bottomColor: { value: new THREE.Color('#DCE2E8') }
     };
     const skyMat = new THREE.ShaderMaterial({
       uniforms: skyUniforms,
@@ -793,81 +797,75 @@
           float h = vPos.y;
           vec3 col = bottomColor;
           if (h >= 0.0) {
-            float t1 = smoothstep(0.0, 0.14, h);
-            float t2 = smoothstep(0.12, 0.55, h);
+            float t1 = smoothstep(0.0, 0.16, h);
+            float t2 = smoothstep(0.14, 0.58, h);
             col = mix(horizonColor, midColor, t1);
             col = mix(col, topColor, t2);
           } else {
-            col = mix(horizonColor * 0.35, bottomColor, smoothstep(0.0, -0.18, h));
+            col = mix(horizonColor, bottomColor, smoothstep(0.0, -0.18, h));
           }
           gl_FragColor = vec4(col, 1.0);
         }
       `
     });
-    scene.add(new THREE.Mesh(new THREE.SphereGeometry(220, 32, 24), skyMat));
+    scene.add(new THREE.Mesh(new THREE.SphereGeometry(240, 32, 24), skyMat));
 
-    const camera = new THREE.PerspectiveCamera(40, wrap.clientWidth / wrap.clientHeight, 0.3, 400);
-    camera.position.set(-24, 13, 28);
+    const camera = new THREE.PerspectiveCamera(40, wrap.clientWidth / wrap.clientHeight, 0.3, 450);
+    camera.position.set(-23, 12, 26);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
     controls.maxPolarAngle = Math.PI * 0.495;
-    controls.minDistance = 6;
+    controls.minDistance = 5;
     controls.maxDistance = 85;
     controls.target.set(0, 8, 0);
 
-    // Lighting Rig
-    const hemiLight = new THREE.HemisphereLight('#7B8CB8', '#2A221C', 0.85);
+    // Clean Architectural Daylight Rig (Default = 낮 자연광)
+    const hemiLight = new THREE.HemisphereLight('#FFFFFF', '#D6CEC4', 1.25);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight('#FF9D5C', 2.4);
-    sunLight.position.set(-28, 16, 26);
-    sunLight.castShadow = true;
-    sunLight.shadow.mapSize.set(2048, 2048);
-    sunLight.shadow.camera.left = -28;
-    sunLight.shadow.camera.right = 28;
-    sunLight.shadow.camera.top = 28;
-    sunLight.shadow.camera.bottom = -10;
-    sunLight.shadow.bias = -0.0005;
+    const sunLight = new THREE.DirectionalLight('#FFFBF2', 1.65);
+    sunLight.position.set(-22, 34, 28);
     scene.add(sunLight);
 
-    const fillLight = new THREE.DirectionalLight('#6C82B5', 0.9);
+    const fillLight = new THREE.DirectionalLight('#DCE8FA', 0.75);
     fillLight.position.set(24, 18, -22);
     scene.add(fillLight);
 
-    // Warm interior lights inside each floor so cutaway & glass wall glow!
+    // Subtle interior fill (softly boosts sunset warmth without harsh hotspots)
     const interiorLights = [];
     [
-      [-3, 2.2, 0, 18], [4, 2.2, 0, 15],
-      [-3, 5.2, 0, 18], [4, 5.2, 0, 15],
-      [-3, 8.2, 0, 20], [4, 8.2, 0, 16],
-      [-2, 12.2, 0, 28], [6, 12.6, 0, 16]
-    ].forEach(([x, y, z, intensity]) => {
-      const pl = new THREE.PointLight('#FFB970', intensity, 22, 1.5);
+      [-3, 2.2, 0], [4, 2.2, 0],
+      [-3, 5.2, 0], [4, 5.2, 0],
+      [-3, 8.2, 0], [4, 8.2, 0],
+      [-2, 12.2, 0], [6, 12.6, 0]
+    ].forEach(([x, y, z]) => {
+      const pl = new THREE.PointLight('#FFD39E', 0.0, 18, 1.6);
       pl.position.set(x, y, z);
       scene.add(pl);
       interiorLights.push(pl);
     });
 
-    // Named Collection Groups from Claude's 세움교회_3D.blend
+    // Named Collection Groups from Claude's 세움교회_3D.blend (100% original materials & UV maps!)
     const groups = {};
     const groupNames = [
       'GRP_1F','GRP_2F','GRP_3F','GRP_4F','GRP_MEZZ','GRP_STAIRS',
-      'GRP_SHELL','GRP_FRONT_WALL','GRP_BACK_WALL','GRP_ROOF','GRP_SITE','GRP_LABELS'
+      'GRP_SHELL','GRP_FRONT_WALL','GRP_BACK_WALL','GRP_ROOF','GRP_SITE',
+      'LBL_1F','LBL_2F','LBL_3F','LBL_4F'
     ];
+    const ALL_SOLID = ['GRP_1F','GRP_2F','GRP_3F','GRP_4F','GRP_MEZZ','GRP_STAIRS','GRP_SHELL','GRP_FRONT_WALL','GRP_BACK_WALL','GRP_ROOF','GRP_SITE'];
+    const ALL_LABELS = ['LBL_1F','LBL_2F','LBL_3F','LBL_4F'];
 
-    // Load Self-Hosted Draco GLB (12 clean floor layers, zero external decoder dependency!)
     const dracoLoader = new DRACOLoader();
     dracoLoader.setDecoderPath('./assets/draco/');
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
 
     gltfLoader.load(
-      'assets/3d/seum_church_3d.glb',
+      'assets/3d/seum_church_3d.glb?v=2',
       (gltf) => {
         const root = gltf.scene;
-        // Center model on X and Z, keep base resting on Y=0
         const box = new THREE.Box3().setFromObject(root);
         const center = box.getCenter(new THREE.Vector3());
         root.position.set(-center.x, -box.min.y, -center.z);
@@ -876,14 +874,10 @@
           if (groupNames.includes(obj.name)) {
             groups[obj.name] = obj;
           }
-          if (obj.isMesh) {
-            obj.castShadow = true;
-            obj.receiveShadow = true;
-          }
         });
         scene.add(root);
 
-        // Start in crisp exterior preset (labels hidden by default)
+        setMood('day');
         applyPreset('exterior', true);
         loaderOverlay.classList.add('hidden');
       },
@@ -900,7 +894,6 @@
       }
     );
 
-    // Smooth Camera Fly-to Animation State
     let animTargetCam = null;
     let animTargetLook = null;
     function flyTo(pos, look, instant = false) {
@@ -920,96 +913,98 @@
       animTargetLook = null;
     });
 
+    // All floor buttons keep the FULL SOLID building intact (no floating transparent top-view!)
+    // Only 마당쪽_뒷벽 opens cleanly, smoothly zooming right into each floor with ONLY that floor's labels!
     const PRESETS = {
       exterior: {
         label: '실시간 3D · 전체 외관',
         kicker: 'EXTERIOR · 1F–4F+',
         title: '양주 세움교회 전체 외관',
-        desc: '4층 통유리 계단실, 1층 카페 마노아, 그리고 옥상 십자가까지 실제 모델 그대로입니다. 상단 탭을 눌러 벽과 지붕을 열어보세요.',
+        desc: '클로드 원본 3D 모델 그대로입니다. 4층 통유리 계단실, 1층 카페 마노아, 옥상 십자가까지 자유롭게 돌려보세요.',
         tags: ['옥상 십자가', '4층 통유리', '1F 카페 마노아'],
         cam: [-23, 12, 26], look: [0, 8.2, 0],
-        show: ['GRP_1F','GRP_2F','GRP_3F','GRP_4F','GRP_MEZZ','GRP_STAIRS','GRP_SHELL','GRP_FRONT_WALL','GRP_BACK_WALL','GRP_ROOF','GRP_SITE'],
-        hide: ['GRP_LABELS']
+        openBack: false, labels: []
       },
       cutaway: {
         label: '실시간 3D · 4층 단면 투어',
-        kicker: 'DOLLHOUSE CUTAWAY · 1F → 4F+',
+        kicker: 'CUTAWAY · 1F → 4F+',
         title: '4개 층 + 자모실 전체 단면',
         desc: '마당쪽 외벽을 열어 1층 카페·선교원, 2층 강당·기독학교, 3층 친교실·청소년부, 4층 본당·복층 자모실과 옥상 십자가까지 한눈에 탐색합니다.',
         tags: ['1F 선교원·카페', '2F 기독학교', '3F 친교실', '4F 본당·자모실'],
-        cam: [0, 10.5, 34], look: [0, 8.5, 0],
-        show: ['GRP_1F','GRP_2F','GRP_3F','GRP_4F','GRP_MEZZ','GRP_STAIRS','GRP_SHELL','GRP_FRONT_WALL','GRP_ROOF','GRP_SITE'],
-        hide: ['GRP_BACK_WALL','GRP_LABELS']
+        cam: [0, 10.2, 33], look: [0, 8.6, 0],
+        openBack: true, labels: ['LBL_1F','LBL_2F','LBL_3F','LBL_4F']
       },
       f1: {
         label: '실시간 3D · 1F 카페·선교원',
         kicker: '1ST FLOOR · CAFE & MISSION',
         title: '1F 카페 마노아 · 세움선교원',
-        desc: '상부 층을 모두 열어 1층 카페 마노아와 유아들이 자라는 세움선교원, 교실 배치를 위에서 직접 살펴봅니다.',
-        tags: ['카페 마노아', '세움선교원', '야외 잔디마당'],
-        cam: [-14, 17, 19], look: [-1, 1.8, 0],
-        show: ['GRP_1F','GRP_SITE','GRP_LABELS'],
-        hide: ['GRP_2F','GRP_3F','GRP_4F','GRP_MEZZ','GRP_STAIRS','GRP_SHELL','GRP_FRONT_WALL','GRP_BACK_WALL','GRP_ROOF']
+        desc: '마당쪽 외벽을 열고 1층 눈높이로 가까이 다가갑니다. 좌측 카페 마노아와 중앙 세움선교원·교실을 그대로 살펴보세요.',
+        tags: ['카페 마노아', '세움선교원', '현관 로비'],
+        cam: [-3.5, 2.8, 17.5], look: [-1.5, 2.0, 0],
+        openBack: true, labels: ['LBL_1F']
       },
       f2: {
         label: '실시간 3D · 2F 강당·기독학교',
         kicker: '2ND FLOOR · HALL & SCHOOL',
         title: '2F 소강당 · 세움기독학교 · 영아부',
-        desc: '청년대학부 예배(13:20)와 세움기독학교 교실, 육각창 복도와 영아부 공간을 3D로 확인합니다.',
+        desc: '청년대학부 예배(13:20)가 드려지는 2층 강당과 세움기독학교 교실, 육각창 복도를 정면 단면으로 살펴봅니다.',
         tags: ['청년부 13:20', '세움기독학교', '영아부·초등부'],
-        cam: [-14, 20, 19], look: [0, 4.8, 0],
-        show: ['GRP_1F','GRP_2F','GRP_STAIRS','GRP_SITE'],
-        hide: ['GRP_3F','GRP_4F','GRP_MEZZ','GRP_SHELL','GRP_FRONT_WALL','GRP_BACK_WALL','GRP_ROOF','GRP_LABELS']
+        cam: [-2.0, 5.6, 18.0], look: [-1.0, 4.9, 0],
+        openBack: true, labels: ['LBL_2F']
       },
       f3: {
         label: '실시간 3D · 3F 친교실·청소년부',
         kicker: '3RD FLOOR · DINING & YOUTH',
         title: '3F 햇살 친교실 · 주방 · 청소년부',
-        desc: '주일 애찬과 따뜻한 식탁 교제가 이뤄지는 햇살 친교실, 주방, 그리고 청소년부(세움다함) 공간입니다.',
-        tags: ['3F 햇살 친교실', '주방', '청소년부 세움다함'],
-        cam: [-14, 23, 19], look: [0, 7.8, 0],
-        show: ['GRP_1F','GRP_2F','GRP_3F','GRP_STAIRS','GRP_SITE'],
-        hide: ['GRP_4F','GRP_MEZZ','GRP_SHELL','GRP_FRONT_WALL','GRP_BACK_WALL','GRP_ROOF','GRP_LABELS']
+        desc: '주일 애찬과 따뜻한 식탁 교제가 이뤄지는 3층 식당·주방과 청소년부(중고등부실) 공간을 정면에서 확인합니다.',
+        tags: ['3F 식당·주방', '중고등부실', 'VIP룸·세미나실'],
+        cam: [-1.5, 8.8, 18.5], look: [-0.5, 8.1, 0],
+        openBack: true, labels: ['LBL_3F']
       },
       f4: {
         label: '실시간 3D · 4F 본당 & 4F+ 자모실',
         kicker: '4TH FLOOR + MEZZANINE',
         title: '4F 우드 본당 · 4F+ 복층 통유리 자모실',
-        desc: '지붕을 열어 따뜻한 우드 본당과 그랜드 피아노, 로비, 그리고 우측 상단 4F+ 복층 통유리 자모실을 직접 들여다봅니다.',
-        tags: ['1부 09:00 · 2부 11:00', '우드 본당', '4F+ 통유리 자모실'],
-        cam: [-14, 27, 22], look: [0, 11.2, 0],
-        show: ['GRP_1F','GRP_2F','GRP_3F','GRP_4F','GRP_MEZZ','GRP_STAIRS','GRP_SHELL','GRP_FRONT_WALL','GRP_SITE'],
-        hide: ['GRP_BACK_WALL','GRP_ROOF','GRP_LABELS']
+        desc: '따뜻한 우드 천장의 4층 대강당(본당), 그랜드 피아노, 우드 로비, 그리고 우측 상단 4F+ 복층 자모실까지 한눈에 봅니다.',
+        tags: ['1부 09:00 · 2부 11:00', '4F 우드 본당', '4F+ 복층 자모실'],
+        cam: [-1.0, 12.6, 20.5], look: [0.5, 11.8, 0],
+        openBack: true, labels: ['LBL_4F']
       },
       street: {
         label: '실시간 3D · 현관 & 주차장',
         kicker: 'ENTRANCE & PARKING',
         title: '적벽돌 1층 현관 · 지상 주차장',
         desc: '지상 주차장에서 1층 현관 엘리베이터까지 유모차 진입이 편안한 동선과 현관쪽 양주 세움교회 간판 뷰입니다.',
-        tags: ['지상 주차장', '엘리베이터 직결', '가로등 야경'],
+        tags: ['지상 주차장', '엘리베이터 직결', '현관 정면'],
         cam: [24, 11, -26], look: [0, 7.8, 0],
-        show: ['GRP_1F','GRP_2F','GRP_3F','GRP_4F','GRP_MEZZ','GRP_STAIRS','GRP_SHELL','GRP_FRONT_WALL','GRP_BACK_WALL','GRP_ROOF','GRP_SITE'],
-        hide: ['GRP_LABELS']
+        openBack: false, labels: []
       }
     };
 
     let activePreset = 'exterior';
+    function anyLabelVisible() {
+      return ALL_LABELS.some(l => groups[l] && groups[l].visible);
+    }
     function syncToggleUI() {
       const setOn = (id, cond) => document.getElementById(id).classList.toggle('on', !!cond);
       setOn('tog-back', groups.GRP_BACK_WALL && !groups.GRP_BACK_WALL.visible);
       setOn('tog-front', groups.GRP_FRONT_WALL && !groups.GRP_FRONT_WALL.visible);
-      setOn('tog-roof', groups.GRP_ROOF && !groups.GRP_ROOF.visible);
-      setOn('tog-labels', groups.GRP_LABELS && groups.GRP_LABELS.visible);
+      setOn('tog-labels', anyLabelVisible());
       setOn('tog-rotate', controls.autoRotate);
-      setOn('tog-site', groups.GRP_SITE && !groups.GRP_SITE.visible);
     }
 
     function applyPreset(key, instant = false) {
       const p = PRESETS[key];
       if (!p) return;
       activePreset = key;
-      p.show.forEach(g => { if (groups[g]) groups[g].visible = true; });
-      p.hide.forEach(g => { if (groups[g]) groups[g].visible = false; });
+      // Always keep the full solid church building visible (never floating transparent layers!)
+      ALL_SOLID.forEach(g => { if (groups[g]) groups[g].visible = true; });
+      if (groups.GRP_BACK_WALL) groups.GRP_BACK_WALL.visible = !p.openBack;
+      // Show ONLY the selected floor's Korean labels
+      ALL_LABELS.forEach(l => {
+        if (groups[l]) groups[l].visible = p.labels.includes(l);
+      });
+
       flyTo(p.cam, p.look, instant);
 
       document.getElementById('hud-mode').textContent = p.label;
@@ -1025,47 +1020,46 @@
       btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
     });
 
-    // Individual Architectural Layer Toggles
-    const bindToggle = (id, grpName, invertLabel) => {
-      document.getElementById(id).addEventListener('click', () => {
-        if (!groups[grpName]) return;
-        groups[grpName].visible = !groups[grpName].visible;
-        syncToggleUI();
+    // Clean 4 Toggles: 뒷벽 열기, 앞벽 열기, 방 이름표, 자동 회전
+    document.getElementById('tog-back').addEventListener('click', () => {
+      if (!groups.GRP_BACK_WALL) return;
+      groups.GRP_BACK_WALL.visible = !groups.GRP_BACK_WALL.visible;
+      syncToggleUI();
+    });
+    document.getElementById('tog-front').addEventListener('click', () => {
+      if (!groups.GRP_FRONT_WALL) return;
+      groups.GRP_FRONT_WALL.visible = !groups.GRP_FRONT_WALL.visible;
+      syncToggleUI();
+    });
+    document.getElementById('tog-labels').addEventListener('click', () => {
+      const turnOn = !anyLabelVisible();
+      const targetLabels = (PRESETS[activePreset]?.labels?.length) ? PRESETS[activePreset].labels : ALL_LABELS;
+      ALL_LABELS.forEach(l => {
+        if (groups[l]) groups[l].visible = turnOn ? targetLabels.includes(l) : false;
       });
-    };
-    bindToggle('tog-back', 'GRP_BACK_WALL');
-    bindToggle('tog-front', 'GRP_FRONT_WALL');
-    bindToggle('tog-roof', 'GRP_ROOF');
-    bindToggle('tog-labels', 'GRP_LABELS');
-    bindToggle('tog-site', 'GRP_SITE');
+      syncToggleUI();
+    });
     document.getElementById('tog-rotate').addEventListener('click', () => {
       controls.autoRotate = !controls.autoRotate;
       controls.autoRotateSpeed = 0.85;
       syncToggleUI();
     });
 
-    // Lighting Mood Switcher (#15 Anchor Sunset / Day / Night)
+    // Lighting Mood Switcher: 낮 자연광 (Default) / 해질녘
     const MOODS = {
-      sunset: {
-        top: '#141824', mid: '#2D2A38', hor: '#C76D3A', bot: '#12141A',
-        hemi: ['#7B8CB8', '#2A221C', 0.85],
-        sun: ['#FF9D5C', 2.4, [-28, 16, 26]],
-        fill: ['#6C82B5', 0.9],
-        intMult: 1.0, exp: 1.08
-      },
       day: {
-        top: '#5E8EC4', mid: '#A8CBE8', hor: '#EDE6DB', bot: '#3E4752',
-        hemi: ['#FFFFFF', '#7D7468', 1.45],
-        sun: ['#FFF7E8', 2.9, [-24, 38, 28]],
-        fill: ['#C8DCFA', 0.85],
-        intMult: 0.32, exp: 1.05
+        top: '#6D9FD4', mid: '#B5D5F0', hor: '#EFEBE4', bot: '#DCE2E8',
+        hemi: ['#FFFFFF', '#D6CEC4', 1.25],
+        sun: ['#FFFBF2', 1.65, [-22, 34, 28]],
+        fill: ['#DCE8FA', 0.75],
+        envInt: 0.45, intLight: 0.0, exp: 1.02
       },
-      night: {
-        top: '#080B14', mid: '#101626', hor: '#232C42', bot: '#07090F',
-        hemi: ['#3A4B75', '#121014', 0.45],
-        sun: ['#7492D4', 0.65, [22, 26, -24]],
-        fill: ['#394B73', 0.5],
-        intMult: 1.55, exp: 1.15
+      sunset: {
+        top: '#181E2E', mid: '#3A3446', hor: '#CF7744', bot: '#1A1C24',
+        hemi: ['#9EB0D8', '#3F322A', 0.92],
+        sun: ['#FFA466', 1.85, [-28, 15, 26]],
+        fill: ['#8096C4', 0.72],
+        envInt: 0.30, intLight: 10.0, exp: 1.04
       }
     };
     function setMood(key) {
@@ -1078,7 +1072,8 @@
       hemiLight.color.set(m.hemi[0]); hemiLight.groundColor.set(m.hemi[1]); hemiLight.intensity = m.hemi[2];
       sunLight.color.set(m.sun[0]); sunLight.intensity = m.sun[1]; sunLight.position.set(...m.sun[2]);
       fillLight.color.set(m.fill[0]); fillLight.intensity = m.fill[1];
-      interiorLights.forEach((pl, i) => pl.intensity = [18,15,18,15,20,16,28,16][i] * m.intMult);
+      scene.environmentIntensity = m.envInt;
+      interiorLights.forEach(pl => pl.intensity = m.intLight);
       renderer.toneMappingExposure = m.exp;
       document.querySelectorAll('.mood-btn').forEach(b => b.classList.toggle('active', b.dataset.mood === key));
     }
@@ -1086,7 +1081,6 @@
       btn.addEventListener('click', () => setMood(btn.dataset.mood));
     });
 
-    // Reset & Fullscreen
     document.getElementById('btn-reset').addEventListener('click', () => applyPreset(activePreset));
     document.getElementById('btn-fs').addEventListener('click', () => {
       const el = document.getElementById('viewer-shell');
@@ -1094,7 +1088,6 @@
       else document.exitFullscreen?.();
     });
 
-    // Resize Observer
     const ro = new ResizeObserver(() => {
       const w = wrap.clientWidth, h = wrap.clientHeight;
       if (w > 0 && h > 0) {
@@ -1105,7 +1098,6 @@
     });
     ro.observe(wrap);
 
-    // Render Loop
     function animate() {
       requestAnimationFrame(animate);
       if (animTargetCam && animTargetLook) {
