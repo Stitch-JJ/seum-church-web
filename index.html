@@ -773,17 +773,17 @@
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environmentIntensity = 0.50;
 
-    // Start on clean front entrance view (양주 세움교회 + red brick 1F + rooftop cross, exact Image 3 angle!)
+    // Start on clean front entrance view (full rooftop cross + red brick 1F + trees cleanly framed!)
     const camera = new THREE.PerspectiveCamera(36, wrap.clientWidth / wrap.clientHeight, 0.3, 300);
-    camera.position.set(0, 10.5, -36);
+    camera.position.set(0, 11.4, -45);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
     controls.maxPolarAngle = Math.PI * 0.495;
     controls.minDistance = 7;
-    controls.maxDistance = 78;
-    controls.target.set(0, 8.6, 0);
+    controls.maxDistance = 85;
+    controls.target.set(0, 9.8, 0);
 
     // Clean Studio Daylight Lighting (Default)
     const hemiLight = new THREE.HemisphereLight('#FFFFFF', '#D9D5CE', 1.32);
@@ -930,14 +930,14 @@
 
       if (id === 'all') {
         setWalls(false, false);
-        flyTo([0, 10.2, -36], [0, 8.6, 0], instant);
+        flyTo([0, 11.4, -45], [0, 9.8, 0], instant);
         riTitle.textContent = '양주 세움교회 전체 외관';
         riDesc.textContent = '건물을 클릭·터치하면 벽이 열리며 1층~4층+자모실 내부를 바로 볼 수 있습니다.';
         return;
       }
       if (id === 'inside') {
         setWalls(true, false);
-        flyTo([0, 10.2, -35], [0, 8.6, 0], instant);
+        flyTo([0, 11.4, -44], [0, 9.8, 0], instant);
         riTitle.textContent = '1F–4F+ 전체 내부 단면';
         riDesc.textContent = '앞벽이 열려 현관 로비, 선교원, 카페 마노아, 영유아실, 중고등부실, 대강당, 자모실이 한눈에 보입니다.';
         return;
