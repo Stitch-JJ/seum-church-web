@@ -447,6 +447,26 @@
     .hero h1 .en { font-size: clamp(52px, 16.5vw, 104px); line-height: 0.96; }
     .hero h1 .en .ph { display: block; }
   }
+  .word { position: relative; overflow: hidden; background: #0b0a09; color: #fff; height: clamp(520px, 40.3vw, 860px); display: flex; align-items: center; }
+  .word > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .word::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,7,6,0.62) 0%, rgba(8,7,6,0.34) 45%, rgba(8,7,6,0.08) 75%); }
+  .word-in { position: relative; z-index: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  .word h2 .en { font-size: clamp(44px, 5.4vw, 100px); line-height: 0.96; }
+  .word h2 .en .ph { display: block; }
+  .word h2 .ko { font-size: clamp(19px, 1.6vw, 24px); margin-top: 0.9em; }
+  #space3d { padding-top: 96px; }
+  .btn-line { display: inline-flex; align-items: center; justify-content: center; min-width: 236px; min-height: 60px; margin-top: 30px; padding: 0 28px; border: 2px solid #fff; color: #fff; font: 700 18px 'Montserrat', sans-serif; letter-spacing: -0.02em; text-decoration: none; transition: background-color .2s, color .2s; }
+  .btn-line:hover { background-color: #fff; color: #111; }
+  .btn-line:focus-visible { outline: 3px solid #8ec5ff; outline-offset: 3px; }
+  @media (max-width: 820px) {
+    .word { height: 560px; align-items: flex-end; }
+    .word > img { object-position: 62% 50%; }
+    .word::after { background: linear-gradient(0deg, rgba(8,7,6,0.86) 0%, rgba(8,7,6,0.5) 55%, rgba(8,7,6,0.1) 100%); }
+    .word-in { padding: 0 20px 44px; }
+    .word h2 .en { font-size: clamp(34px, 10.8vw, 80px); }
+    .word h2 .en .ph { white-space: nowrap; }
+    #space3d { padding-top: 64px; }
+  }
 </style>
 </head>
 <body>
@@ -596,6 +616,15 @@
         <img class="collage-bg" src="assets/img/eth2_house.webp?v=1" alt="양주 세움교회 건물과 1층 카페 마노아" />
         <img class="collage-fg" src="assets/img/eth2_sing.webp?v=1" alt="마당에서 찬양하는 성도들" />
       </div>
+    </div>
+  </section>
+
+  <!-- 말씀을 듣고 행하는 -->
+  <section id="word" class="word">
+    <img src="assets/img/word.webp?v=1" alt="본당에서 함께 말씀을 듣는 성도들의 뒷모습" loading="lazy" />
+    <div class="word-in">
+      <h2><span class="en" lang="en"><span class="ph">Hearing and</span> <span class="ph">doing the Word</span> <span class="ph">together</span></span><span class="ko">함께 말씀을 듣고, 함께 행합니다.</span></h2>
+      <a href="tour/" data-tour class="btn-line" lang="en" aria-label="교회 둘러보기">LOOK INSIDE</a>
     </div>
   </section>
 
