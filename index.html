@@ -180,7 +180,7 @@
   }
   .map-link:hover { background: var(--ink); color: #fff; }
 
-  /* 5. CLAUDE-STYLE CLEAN STUDIO 3D EXPLORER (Tap-to-Open + Floating Pills + Room Bar) */
+  /* 5. INTERACTIVE STUDIO 3D TOUR (Tap-to-Open + High-Contrast Floating Labels + Room Bar) */
   .stage-3d-wrap {
     background: linear-gradient(180deg, #F3F5F8 0%, #E9EEF3 100%);
     color: var(--ink);
@@ -189,12 +189,26 @@
     border-bottom: 1px solid var(--line);
   }
   .stage-3d-inner { max-width: 1160px; margin: 0 auto; }
+  .stage-3d-inner:fullscreen {
+    max-width: none; width: 100%; height: 100%;
+    background: linear-gradient(180deg, #F3F5F8 0%, #E9EEF3 100%);
+    padding: 18px 24px; overflow-y: auto;
+    display: flex; flex-direction: column;
+  }
+  .stage-3d-inner:fullscreen .s3d-canvas-card {
+    flex: 1; height: auto; min-height: 62vh;
+  }
+  .stage-3d-inner:fullscreen .render-strip { display: none; }
   .s3d-header {
     display: flex; justify-content: space-between; align-items: flex-start;
     gap: 18px; flex-wrap: wrap; margin-bottom: 18px;
   }
   .s3d-title { font-size: clamp(26px, 3.2vw, 34px); font-weight: 800; letter-spacing: -0.025em; color: #161B22; }
   .s3d-guide { font-size: 14px; color: #4A5568; line-height: 1.65; margin-top: 6px; }
+  .s3d-fs-tip {
+    display: inline-block; margin-top: 6px;
+    color: var(--terracotta); font-weight: 700; font-size: 13.5px;
+  }
   .s3d-top-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .s3d-pill-btn {
     background: #FFFFFF; color: #1C2026;
@@ -204,7 +218,12 @@
     transition: all .18s ease;
   }
   .s3d-pill-btn:hover { background: #F8FAFC; border-color: #B8C4D4; }
-  .s3d-pill-btn.active { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+  .s3d-pill-btn.active { background: #1C2026; color: #fff; border-color: #1C2026; }
+  .s3d-pill-btn.fs-primary {
+    background: var(--terracotta); color: #fff; border-color: var(--terracotta);
+    box-shadow: 0 6px 18px rgba(200,75,40,0.28);
+  }
+  .s3d-pill-btn.fs-primary:hover { background: var(--terracotta-dark); border-color: var(--terracotta-dark); }
 
   .s3d-canvas-card {
     position: relative; height: 580px; min-height: 430px;
@@ -222,24 +241,29 @@
   #three-canvas { width: 100%; height: 100%; display: block; cursor: grab; }
   #three-canvas:active { cursor: grabbing; }
 
-  /* Floating Crisp White Room Pill Labels (Projected from 3D) */
+  /* Floating High-Contrast Room Pill Labels (Crisp & Clearly Readable Over Bright Walls!) */
   .label-layer {
     position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 4;
   }
   .room-pin {
     position: absolute; transform: translate(-50%, -50%);
-    background: rgba(255,255,255,0.96); color: #161B22;
-    font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em;
-    padding: 5px 11px; border-radius: 10px; white-space: nowrap;
-    box-shadow: 0 4px 14px rgba(15,23,42,0.16);
-    border: 1px solid rgba(15,23,42,0.08);
+    background: rgba(20, 24, 32, 0.90); color: #FFFFFF;
+    font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em;
+    padding: 6px 14px; border-radius: 999px; white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.45);
     pointer-events: auto; cursor: pointer;
-    transition: transform .18s ease, background .18s ease, color .18s ease, opacity .2s ease;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease;
   }
-  .room-pin:hover { transform: translate(-50%, -50%) scale(1.07); background: #161B22; color: #fff; }
+  .room-pin:hover {
+    transform: translate(-50%, -50%) scale(1.09);
+    background: var(--terracotta); border-color: #FFFFFF;
+  }
   .room-pin.highlight {
-    background: var(--terracotta); color: #fff; border-color: var(--terracotta);
-    transform: translate(-50%, -50%) scale(1.12); z-index: 6;
+    background: var(--terracotta); color: #FFFFFF; border: 2px solid #FFFFFF;
+    transform: translate(-50%, -50%) scale(1.16); z-index: 6;
+    box-shadow: 0 8px 24px rgba(200, 75, 40, 0.50);
   }
 
   .loader-overlay {
@@ -274,7 +298,7 @@
   .hud-mini-btn:hover { background: #161B22; color: #fff; }
   .hud-mini-btn.on { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
 
-  /* Room Chip Bar (Exact Claude Mobile-Friendly Scrollable Chips!) */
+  /* Room Chip Bar */
   .room-bar-wrap { margin-top: 16px; }
   .room-bar-hint {
     display: inline-block; background: #fff; border: 1px solid #DCE3EC;
@@ -396,6 +420,7 @@
     .nav-toggle { display: block; }
     .worship-split, .salon-grid, .ng-grid { grid-template-columns: 1fr; }
     .s3d-canvas-card { height: 430px; }
+    .room-pin { font-size: 13px; padding: 5px 11px; }
     .room-chips {
       flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px;
       -webkit-overflow-scrolling: touch;
@@ -508,7 +533,7 @@
     </div>
   </section>
 
-  <!-- CLAUDE-STYLE INTERACTIVE 3D EXPLORER (Tap Building to Open Interior + Room Pills) -->
+  <!-- INTERACTIVE 3D SPACE TOUR -->
   <section id="space3d" class="stage-3d-wrap">
     <div class="stage-3d-inner" id="viewer-shell">
       <div class="s3d-header">
@@ -516,14 +541,15 @@
           <h2 class="s3d-title">세움교회 둘러보기</h2>
           <p class="s3d-guide">
             <b>건물을 터치하면 내부가 보입니다.</b> 찾고 싶은 방은 아래 버튼을 눌러주세요.<br />
-            한 손가락 → 회전 · 두 손가락/우클릭 → 화면 이동 · 스크롤/핀치 → 확대
+            한 손가락 → 회전 · 두 손가락/우클릭 → 화면 이동 · 스크롤/핀치 → 확대<br />
+            <span class="s3d-fs-tip">※ 전체화면으로 보시면 1~4층 내부와 방 이름이 훨씬 시원하게 보입니다.</span>
           </p>
         </div>
         <div class="s3d-top-controls">
+          <button type="button" class="s3d-pill-btn fs-primary" id="btn-fs">전체화면으로 보기 (권장) ⛶</button>
           <button type="button" class="s3d-pill-btn" id="btn-always-labels">이름 항상 표시</button>
           <button type="button" class="s3d-pill-btn active" id="btn-mood-day">낮 자연광</button>
           <button type="button" class="s3d-pill-btn" id="btn-mood-sunset">해질녘</button>
-          <button type="button" class="s3d-pill-btn" id="btn-fs">전체화면 ⛶</button>
         </div>
       </div>
 
@@ -532,7 +558,7 @@
         <div class="label-layer" id="label-layer"></div>
 
         <div class="loader-overlay" id="loader-overlay">
-          <div class="loader-text" id="loader-text">세움교회 3D 모델 불러오는 중... 0%</div>
+          <div class="loader-text" id="loader-text">세움교회 공간 불러오는 중... 0%</div>
           <div class="loader-bar-bg"><div class="loader-bar" id="loader-bar"></div></div>
         </div>
 
@@ -546,7 +572,7 @@
         </div>
       </div>
 
-      <!-- Room Chip Navigation Bar (Exact Claude UX) -->
+      <!-- Room Chip Navigation Bar -->
       <div class="room-bar-wrap">
         <div class="room-bar-hint">→ 우측으로 넘기며 원하는 방을 눌러보세요</div>
         <div class="room-chips" id="room-chips">
@@ -573,19 +599,19 @@
         </div>
       </div>
 
-      <!-- Cycles High-Res Renders Lightbox Strip -->
+      <!-- Twilight Architectural Views Gallery -->
       <div class="render-strip">
         <div class="r-thumb" onclick="openLightbox('assets/img/bl_01_cafe.jpg')">
-          <img src="assets/img/bl_01_cafe.jpg" alt="해질녘 카페 정면 렌더" /><span>해질녘 렌더 · 카페정면 ↗</span>
+          <img src="assets/img/bl_01_cafe.jpg" alt="해질녘 카페 정면" /><span>해질녘 카페 정면 ↗</span>
         </div>
         <div class="r-thumb" onclick="openLightbox('assets/img/bl_04_cutaway.jpg')">
-          <img src="assets/img/bl_04_cutaway.jpg" alt="해질녘 4층 단면 렌더" /><span>해질녘 렌더 · 4층 단면 ↗</span>
+          <img src="assets/img/bl_04_cutaway.jpg" alt="해질녘 4층 단면" /><span>해질녘 4층 단면 ↗</span>
         </div>
         <div class="r-thumb" onclick="openLightbox('assets/img/bl_02_front.jpg')">
-          <img src="assets/img/bl_02_front.jpg" alt="해질녘 현관 정면 렌더" /><span>해질녘 렌더 · 현관정면 ↗</span>
+          <img src="assets/img/bl_02_front.jpg" alt="해질녘 현관 정면" /><span>해질녘 현관 정면 ↗</span>
         </div>
         <div class="r-thumb" onclick="openLightbox('assets/img/bl_03_aerial.jpg')">
-          <img src="assets/img/bl_03_aerial.jpg" alt="해질녘 조감도 렌더" /><span>해질녘 렌더 · 조감도 ↗</span>
+          <img src="assets/img/bl_03_aerial.jpg" alt="해질녘 조감도" /><span>해질녘 전체 조감도 ↗</span>
         </div>
       </div>
     </div>
@@ -701,9 +727,9 @@
     </div>
   </div>
 
-  <!-- Render Lightbox Modal -->
+  <!-- Photo Lightbox Modal -->
   <div class="modal-bg" id="lightbox" onclick="this.classList.remove('open')">
-    <img class="lightbox-img" id="lightbox-img" src="" alt="고화질 렌더 확대" />
+    <img class="lightbox-img" id="lightbox-img" src="" alt="공간 사진 크게 보기" />
   </div>
 
   <div class="toast" id="toast">복사되었습니다</div>
@@ -742,7 +768,7 @@
     }
   </script>
 
-  <!-- CLAUDE-STYLE REAL-TIME THREE.JS ENGINE (Spotless Walls + Tap-to-Open + 3D Floating Pills) -->
+  <!-- 3D SPACE TOUR VIEWER -->
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -768,7 +794,7 @@
 
     const scene = new THREE.Scene();
 
-    // Soft studio IBL so Claude's original stucco, brick & interior walls stay 100% spotless!
+    // Soft studio lighting environment
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environmentIntensity = 0.50;
@@ -813,7 +839,7 @@
     ];
     let churchRoot = null;
 
-    // Exact 3D Room Pins & Camera Targets (extracted directly from Claude's 세움교회_3D.blend!)
+    // 3D Room Pins & Camera Targets
     // Front wall = 현관쪽 (camera Z < 0), Back wall = 마당쪽 (camera Z > 0)
     const ROOM_PINS = [
       { id: 'zamo',      text: '자모실',     side: 'front', pos: [5.05, 14.05, -5.0],  cam: [5.0, 14.2, -19.5],  desc: '4F+ 복층 통유리 자모실 · 본당이 한눈에 내려다보이는 방음 수유·가족 공간' },
@@ -854,14 +880,14 @@
     let alwaysShowLabels = false;
     let activeRoomId = 'all';
 
-    // Load Self-Hosted Draco GLB (with 152 fixed AO UV links -> 100% spotless Claude walls!)
+    // Load 3D church geometry
     const dracoLoader = new DRACOLoader();
     dracoLoader.setDecoderPath('./assets/draco/');
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
 
     gltfLoader.load(
-      'assets/3d/seum_church_3d.glb?v=4',
+      'assets/3d/seum_church_3d.glb?v=5',
       (gltf) => {
         churchRoot = gltf.scene;
         const box = new THREE.Box3().setFromObject(churchRoot);
@@ -875,7 +901,6 @@
             mats.forEach(m => { if (m.aoMap) m.aoMapIntensity = 0.48; });
           }
         });
-        // Hide 3D mesh labels because we use Claude's crisp 2D floating pill labels!
         ['LBL_1F','LBL_2F','LBL_3F','LBL_4F'].forEach(l => { if (groups[l]) groups[l].visible = false; });
 
         scene.add(churchRoot);
@@ -886,12 +911,12 @@
         if (xhr.total) {
           const pct = Math.min(99, Math.round((xhr.loaded / xhr.total) * 100));
           loaderBar.style.width = pct + '%';
-          loaderText.textContent = `세움교회 3D 모델 불러오는 중... ${pct}%`;
+          loaderText.textContent = `세움교회 공간 불러오는 중... ${pct}%`;
         }
       },
       (err) => {
-        console.error('GLB Load Error:', err);
-        loaderText.textContent = '3D 모델 로드에 실패했습니다. 새로고침해 주세요.';
+        console.error('3D Load Error:', err);
+        loaderText.textContent = '공간 정보를 불러오지 못했습니다. 새로고침해 주세요.';
       }
     );
 
@@ -955,7 +980,7 @@
       btn.addEventListener('click', () => selectRoom(btn.dataset.room));
     });
 
-    // TAP / CLICK DIRECTLY ON BUILDING TO OPEN/CLOSE INTERIOR (Exact Claude UX!)
+    // Tap or click directly on building to open/close interior
     const raycaster = new THREE.Raycaster();
     const pointerDownPos = new THREE.Vector2();
     canvas.addEventListener('pointerdown', (e) => {
@@ -1027,10 +1052,14 @@
     }
     document.getElementById('btn-mood-day').addEventListener('click', () => setMood('day'));
     document.getElementById('btn-mood-sunset').addEventListener('click', () => setMood('sunset'));
-    document.getElementById('btn-fs').addEventListener('click', () => {
+    const fsBtn = document.getElementById('btn-fs');
+    fsBtn.addEventListener('click', () => {
       const el = document.getElementById('viewer-shell');
       if (!document.fullscreenElement) el.requestFullscreen?.();
       else document.exitFullscreen?.();
+    });
+    document.addEventListener('fullscreenchange', () => {
+      fsBtn.textContent = document.fullscreenElement ? '전체화면 닫기 ✕' : '전체화면으로 보기 (권장) ⛶';
     });
 
     // Project 3D room coordinates -> crisp 2D HTML pill labels
