@@ -3,7 +3,7 @@ ROOT='/home/claude/seum-church-web/'; V=json.load(open('/home/claude/site/vid.js
 YT='https://www.youtube.com/@seumch3927'; TEL='031-865-0091'; NV='https://map.naver.com/p/search/%EC%96%91%EC%A3%BC%20%EC%84%B8%EC%9B%80%EA%B5%90%ED%9A%8C'; KK='https://map.kakao.com/?q=%EC%96%91%EC%A3%BC%20%EC%84%B8%EC%9B%80%EA%B5%90%ED%9A%8C'; ADDR='경기도 양주시 고덕로 139번길 36-6'; GM='https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%96%91%EC%A3%BC%EC%8B%9C%20%EA%B3%A0%EB%8D%95%EB%A1%9C139%EB%B2%88%EA%B8%B8%2036-6&hl=ko&z=16&output=embed'
 L_SUN='PLEM0xf_nMwerzfqepDUvaYi8OiU3DfjfB'; L_WED='PLEM0xf_nMwerLGdwtnkyZTIAQtzT_uXYX'
 MENU=[('About','교회소개',[('about','비전과 핵심 가치'),('vision','비전 선언문'),('pastor','담임목사'),('staff','섬기는 분들'),('tour','교회 둘러보기'),('visit','오시는 길'),('faq','자주 묻는 질문'),('access','편의 안내')]),
-('Gather','예배',[('welcome','처음 오셨나요?'),('gather','주일예배'),('prayer','기도회'),('music','찬양'),('give','헌금')]),
+('Gather','예배',[('welcome','처음 오셨나요?'),('gather','주일예배'),('prayer','기도회'),('music','찬양'),('give','드림')]),
 ('Teachings','말씀',[('teachings','말씀 모두 보기'),('sunday','주일예배 말씀'),('wednesday','수요기도회 말씀'),('special','특별예배'),('praise','찬양 기도회')]),
 ('Next Gen','다음세대',[('kids','다음세대 안내'),('infants','영아부'),('preschool','유치부'),('elementary','초등부'),('youth','청소년부 하다'),('youngadults','청년대학부'),('family','가정과 함께'),('childcare','세움 선교원'),('school','세움기독학교')]),
 ('Grow','양육과 공동체',[('pathway','신앙의 길'),('courses','삶 공부'),('first-steps','믿음이 궁금하신 분'),('baptism','세례'),('community','목장')]),
@@ -43,7 +43,7 @@ def grid(l):
 ul=lambda l:'<ul class="ls">'+''.join(f'<li>{x}</li>' for x in l)+'</ul>'
 A=lambda u,t,c='':f'<a class="btn {c}" href="{u}"'+(' target="_blank" rel="noopener"' if u.startswith('http') else '')+f'>{t}</a>'
 btns=lambda *b:'<div class="btns">'+''.join(b)+'</div>'
-CALL=A('tel:'+TEL,'전화하기')
+CALL=A('tel:'+TEL,'전화로 문의하기')
 def dt(t):
     m=re.match(r'(\d+)년\s*(\d+)월\s*(\d+)일\s*세움교회\s*(\S+)',t); return f'{m[1]}년 {int(m[2])}월 {int(m[3])}일 '+{'예배':'주일예배','성탄예배':'성탄예배','수요예배':'수요기도회'}.get(m[4],m[4])
 def vids(l): return '<div class="vd">'+''.join(f'<button type="button" class="v" data-v="{v}"><i><img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"></i><span>{html.escape(t)}</span></button>' for v,t in l)+'</div>'
@@ -53,7 +53,7 @@ SUN=[(v,dt(t)) for v,t in V['sun']]; WED=[(v,dt(t)) for v,t in V['wed']]
 SPC=[(v,f'{8-k}. 하나님이 찾으시는 충성된 사람, 김미진 간사') for k,v in enumerate('szfFlZMmsdg t_vXhzKY3vs zP1B-RERgtY awMqiQCNi54 mby5xZ9LWvA 7qu1e2YuFUc rRUaGhp7oSQ UB1wq24gOH4'.split())]
 CHO=[(a,b) for a,b in zip('QUo1r1PhJcs aHQ8O9JcPfw GfEcIezUFl0 46OJDE7VoEc kt_9-xVpPuc S1PfGTXeZ_Y MyOKV8JXyTo DMUAwOJD7vQ gpgmTfM54PY meGAywhCV2o RwFehd3p0yY vdakT0J4LX0'.split(),['이 눈에 아무 증거 아니 뵈어도','주의 크신 사랑의 힘으로','존귀한 주, 우리 왕!','저 밝고 빛난 천국에','주 예수 내 삶을 변화시키네','믿음은','물가로 나오라','사랑','황무지가 장미꽃 같이','누가 우리를','예수 십자가에 흘린 피로써','예수 사랑하심을'])]
 PRA=[('06C7etDcHfg','2024년 9월 찬양 기도회'),('n_SQ9oMUzZo','2024년 8월 찬양 기도회')]
-CARD='''<form class="fm" data-mail="%s"><label>이름<input name="이름" autocomplete="name" required></label><label>연락처<input name="연락처" autocomplete="tel" inputmode="tel"></label><label>%s<textarea name="내용" required></textarea></label><div class="btns" style="margin-top:4px"><button class="btn">이메일로 보내기</button><a class="btn l" href="tel:031-865-0091">전화하기</a></div><small>보내기를 누르면 쓰시는 이메일 창이 열립니다. 이 홈페이지에는 적으신 내용이 남지 않습니다.</small></form>'''
+CARD='''<form class="fm" data-mail="%s"><label>이름<input name="이름" autocomplete="name" required></label><label>연락처<input name="연락처" autocomplete="tel" inputmode="tel"></label><label>%s<textarea name="내용" required></textarea></label><div class="btns" style="margin-top:4px"><button class="btn">이메일로 보내기</button><a class="btn l" href="tel:031-865-0091">전화로 문의하기</a></div><small>보내기를 누르면 쓰시는 이메일 창이 열립니다. 이 홈페이지에는 적으신 내용이 남지 않습니다.</small></form>'''
 # --- 교회소개
 page('about','비전과 핵심 가치','세움교회가 무엇을 믿고 어떤 교회로 세워지고 있는지 소개합니다.',
  H('Love God. Build people.','하나님을 사랑하고, 사람을 세우는 교회','세움교회는 하나님 사랑과 이웃 사랑을 실천하며 성령충만한 공동체를 사모합니다. 하나님과 친밀하게 사귀며 영혼을 구원하고, 다음 세대를 세우고, 세상을 변화시키는 선교적 교회를 지향합니다.',('house','파란 하늘 아래 세움교회 건물')),
@@ -101,9 +101,12 @@ page('music','찬양','예배찬양팀과 임마누엘찬양대를 소개합니�
  H('Sing together','찬양','예배찬양팀과 임마누엘찬양대가 예배를 섬깁니다.',('sing','마당에서 찬양하는 성도들')),
  S('Immanuel Choir','임마누엘찬양대가 부른 중앙성가 40집',vids(CHO),'soft'),
  S('Praise nights','찬양 기도회',vids(PRA)+btns(A('@/serve/','찬양으로 섬기기','l'))))
-page('give','헌금','세움교회 헌금 안내입니다.',
- H('Give','헌금','헌금은 하나님께 드리는 감사의 고백입니다.','',CALL),
- S2('How to give','드리는 방법',tx('예배에 오셔서 4층 본당 헌금대에 드리실 수 있습니다.',f'온라인으로 드리는 방법은 교회로 전화해 주시면 안내해 드립니다. <a href="tel:{TEL}">{TEL}</a>')+btns(A('@/compassion/','이웃 섬김','l'),A('@/missions/','해외선교','l')),'soft'))
+FB=lambda n,alt,inner,c='',tag='section':f'<section class="fb {c}"><img src="@/assets/img/p/{n}.webp?v=1" alt="{alt}"'+(' fetchpriority="high"' if 'top' in c else ' loading="lazy"')+f'><div class="w"><div class="fi">{inner}</div></div></section>'
+page('give','드림','감사로 드리는 헌금 안내입니다.',
+ FB('give-sky','맑은 하늘 아래 십자가가 선 예배당 지붕',T('Give','드림','h1')+'<p>받은 은혜에 감사하며 기쁨으로 헌금을 드립니다.</p>'+btns(A('#how','헌금 드리기','l')),'top'),
+ '<section class="s" id="how"><div class="w gv"><div>'+T('Give in worship','예배 때 드리기')+tx('예배에 오셔서 4층 본당 헌금대에 드리실 수 있습니다.')+btns(A('@/gather/','예배 시간 보기','l'))+'</div><div>'+T('Give online','계좌로 드리기')+tx('계좌로 드리고 싶으시면 교회로 전화해 주세요. 계좌번호를 안내해 드립니다.')+btns(A('tel:'+TEL,'계좌 문의 '+TEL,'l'))+'</div></div></section>',
+ FB('give-hands','서로를 향해 내민 손',T('Love our neighbors','이웃과 선교지를 함께 섬깁니다')+btns(A('@/compassion/','이웃 섬김','l'),A('@/missions/','해외선교','l')),'low'),
+ FB('give-field','햇살이 비치는 황금빛 밀밭',T('A cheerful giver','기쁨으로 드리는 마음')+'<p>각각 그 마음에 정한 대로 할 것이요 인색함으로나 억지로 하지 말지니 하나님은 즐겨 내는 자를 사랑하시느니라<br><small>고린도후서 9장 7절, 개역개정</small></p>','right'))
 # --- 말씀
 THUMB=lambda v:f'https://i.ytimg.com/vi/{v}/hqdefault.jpg'
 page('teachings','말씀','주일예배, 수요기도회, 특별예배 말씀 영상입니다.',
@@ -145,9 +148,9 @@ page('family','가정과 함께','유아세례와 가족이 함께하는 신앙 
  S2('Infant baptism','유아세례',rows([('받는 나이','만 2세(24개월) 미만'),('부모','한 분 이상이 세례교인'),('때','한 해 세 번. 어린이주일, 추수감사절, 성탄절')],'n2')+btns(A('@/baptism/','세례 안내','l')),'soft'),
  S('Together','온 가족이 함께',grid([('kids','Next Gen','나이에 맞는 예배','영아부터 청년까지 예배 시간과 장소입니다.'),('news-haggadah','Haggadah','목요 하가다 기도회','초등 고학년부터 어른까지 함께 모입니다.'),('courses','Marriage & Parents','부부의 삶, 부모의 삶','가정을 세우는 삶 공부입니다.')])))
 page('childcare','세움 선교원','세움교회 1층 세움 선교원 안내입니다.',
- H('Seum Childcare','세움 선교원','교회 1층에 있습니다. 모집 안내와 하루 이야기는 선교원 블로그에서 보실 수 있습니다.',('kinder','세움 선교원 교실'),A('https://blog.naver.com/seum-children','선교원 블로그')+A('tel:'+TEL,'전화하기','l')))
+ H('Seum Childcare','세움 선교원','교회 1층에 있습니다. 모집 안내와 하루 이야기는 선교원 블로그에서 보실 수 있습니다.',('kinder','세움 선교원 교실'),A('https://blog.naver.com/seum-children','선교원 블로그')+A('tel:'+TEL,'전화로 문의하기','l')))
 page('school','세움기독학교','신앙으로 배우는 세움기독학교 안내입니다.',
- H('Seum Christian School','세움기독학교','가정과 교회와 학교가 함께 아이를 키웁니다. 학교생활은 학교 블로그에서 보실 수 있습니다. 입학은 전화로 문의해 주세요.',('school','세움기독학교 복도'),A('https://blog.naver.com/seumschool2022','학교 블로그')+A('tel:'+TEL,'전화하기','l')),
+ H('Seum Christian School','세움기독학교','가정과 교회와 학교가 함께 아이를 키웁니다. 학교생활은 학교 블로그에서 보실 수 있습니다. 입학은 전화로 문의해 주세요.',('school','세움기독학교 복도'),A('https://blog.naver.com/seumschool2022','학교 블로그')+A('tel:'+TEL,'전화로 문의하기','l')),
  S('See the school','학예발표회',vids([('qQ8ZGZfh2A4','Blessing Day, 세움기독학교 학예발표회')]).replace('"vd"','"vd one"')+btns(A('@/news-sijo/','학생시조백일장 수상 소식','l')),'soft'))
 # --- 양육
 page('pathway','신앙의 길','처음 오신 날부터 섬기는 자리까지 함께 걷는 길입니다.',
@@ -211,10 +214,10 @@ def group(s):
 IDX=[]
 for s,(t,d,b) in P.items():
     r='../'; g=group(s); b=b.replace('@/',r)
-    cr=f'<div class="w crumb"><a href="{r}">첫 화면</a>'+(f' &nbsp;/&nbsp; <a href="{r}{g[2][0][0]}/">{g[1]}</a>' if g else '')+'</div>'
+    cr='' if 'fb top' in b else f'<div class="w crumb"><a href="{r}">첫 화면</a>'+(f' &nbsp;/&nbsp; <a href="{r}{g[2][0][0]}/">{g[1]}</a>' if g else '')+'</div>'
     more=''
     if g: more=f'<section class="more"><div class="w">{T(g[0],g[1]+" 더 보기")}<div class="in">'+''.join(f'<a href="{r}{x}/"'+(' aria-current="page"' if x==s else '')+f'>{k}</a>' for x,k in g[2])+'</div></div></section>'
-    doc=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} | 양주 세움교회</title><meta name="description" content="{d}"><meta property="og:title" content="{t} | 양주 세움교회"><meta property="og:description" content="{d}"><meta property="og:image" content="https://stitch-jj.github.io/seum-church-web/assets/img/p/house.webp"><meta name="theme-color" content="#000000">{FONT}<link rel="stylesheet" href="{r}assets/site.css?v=1"></head><body class="sub">{head(r)}<main class="pg">{cr}{b}{more}</main>{foot(r)}<script src="{r}assets/site.js?v=1" data-root="{r}"></script></body></html>'''
+    doc=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} | 양주 세움교회</title><meta name="description" content="{d}"><meta property="og:title" content="{t} | 양주 세움교회"><meta property="og:description" content="{d}"><meta property="og:image" content="https://stitch-jj.github.io/seum-church-web/assets/img/p/house.webp"><meta name="theme-color" content="#000000">{FONT}<link rel="stylesheet" href="{r}assets/site.css?v=2"></head><body class="sub">{head(r)}<main class="pg">{cr}{b}{more}</main>{foot(r)}<script src="{r}assets/site.js?v=1" data-root="{r}"></script></body></html>'''
     os.makedirs(ROOT+s,exist_ok=True); open(ROOT+s+'/index.html','w').write(doc)
     if s!='search': IDX.append([s+'/',NAME.get(s,''),t,re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',b))).strip()])
 IDX.append(['tour/','둘러보기 3D','교회 둘러보기','1층 카페 마노아 선교원 2층 강당 영아부실 기독학교 교실 3층 식당 중고등부실 세미나실 4층 본당 로비 자모실 방송실 건물 안을 미리 둘러보세요'])
@@ -226,7 +229,7 @@ f=ROOT+'index.html'; t=open(f).read()
 if '<!--머리글-->' in t: t=re.sub(r'<!--머리글-->.*?<!--머리글 끝-->',lambda m:head(''),t,flags=re.S); t=re.sub(r'<!--아래글-->.*?<!--아래글 끝-->',lambda m:foot(''),t,flags=re.S)
 else:
     t=re.sub(r'<header>.*?</header>',lambda m:head(''),t,count=1,flags=re.S); t=re.sub(r'<footer id="footer">.*?</footer>',lambda m:foot(''),t,count=1,flags=re.S)
-    t=t.replace('</head>','<link rel="stylesheet" href="assets/site.css?v=1">\n</head>',1)
+    t=t.replace('</head>','<link rel="stylesheet" href="assets/site.css?v=2">\n</head>',1)
     t=re.sub(r"    document\.getElementById\('mob-toggle'\).*?\n    \}\);\n    function closeMobileNav\(\) \{[^\n]*\n","    function closeMobileNav() {}\n    if (location.hash === '#visit') addEventListener('load', openVisitModal);\n",t,flags=re.S)
     k=t.rindex('</body>'); t=t[:k]+'<script src="assets/site.js?v=1" data-root=""></script>\n'+t[k:]
 hm='<!--더하기--><div class="pg home">'+S('Latest Teaching','가장 최근 주일예배',big(L_SUN,'@/assets/img/p/teach.webp?v=1','누르면 가장 최근 예배가 나옵니다')+btns(A('@/teachings/','말씀 모두 보기','l')),'dark')+S('Find your place','함께할 자리를 찾아 보세요',grid([('community','Live in Community','목장','함께 먹고, 기도하고, 삶을 나누는 작은 가족입니다.',('lawn','교회 마당에 둘러앉은 성도들')),('kids','Next Generation','다음세대','영아부부터 청년까지 나이에 맞는 예배가 있습니다.',('kinder','1층 선교원 교실')),('serve','Serve','섬김의 자리','교회와 양주의 이웃을 사랑으로 섬깁니다.',('dining','3층 식당'))]))+S('Coming up','다가오는 모임','<ul class="nx" data-next="5"></ul>'+btns(A('@/events/','모임과 일정 모두 보기','l')),'soft')+'</div><!--더하기 끝-->'
@@ -239,4 +242,4 @@ card=lambda en,ko,d,btn:f'<div class="charcoal-bar"><div><h3><span class="en" la
 t=t[:i]+'<section id="connect" class="charcoal-stack">'+card('First time here?','처음 오셨나요?','주차, 아이 예배, 자모실까지 우리 가족에게 맞는 길을 알려 드립니다.','<button type="button" class="btn-blue" onclick="openVisitModal()">맞춤 동선 안내</button>')+card('Need prayer?','기도가 필요하신가요?','기도 제목을 적어 주세요. 함께 기도하겠습니다.','<a class="btn-blue" href="prayer/#ask">기도 부탁하기</a>')+card('Find us','오시는 길','경기도 양주시 고덕로 139번길 36-6. 현관 앞에 새가족 전용 주차장이 있습니다.','<a class="btn-blue" href="visit/">지도 보기</a>')+t[j:]
 for x,y in (('주일 1부 · 2부 예배','gather/'),('다음세대 동시예배','kids/'),('청년대학부 예배','youngadults/'),('4층 자모실 · 온라인 예배','teachings/')): t=t.replace(f'<h3>{x}</h3>',f'<h3><a href="{y}">{x}</a></h3>')
 t=t.replace('세움교회 2층 소강당','세움교회 2층 예배실')
-t=re.sub(r'(assets/site\.(?:css|js))\?v=\d+',r'\1?v=1',t); open(f,'w').write(t)
+t=re.sub(r'(assets/site\.(?:css|js))\?v=\d+',r'\1?v=2',t); open(f,'w').write(t)
