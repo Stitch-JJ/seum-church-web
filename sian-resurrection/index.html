@@ -1,34 +1,43 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>양주 세움교회</title>
-<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* 모양: 흰 머리띠, 사람 사진, 예배 안내 한 줄. 색: 흰색과 주황. 기억할 것: 웃으며 맞아 주는 성도들. 스스로 평가: 얼굴을 가리지 않게 글을 의자 위에 둠 */
-:root{--paper:#fafafa;--white:#fff;--ink:#2b2a28;--go:#c93c0e;--go2:#a63009;--rule:#8f8f8f;--shade:rgb(28 20 18/.86);--shade0:rgb(28 20 18/0);--body:'Pretendard Variable',Pretendard,system-ui,sans-serif;--serif:'Nanum Myeongjo',serif}
-*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}body{font-family:var(--body);background:var(--paper);color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
-img{display:block}a{color:inherit;text-decoration:none}h1,h2{overflow-wrap:break-word;min-width:0;text-wrap:balance}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--go);outline-offset:3px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--paper);color:var(--ink);padding:10px}
-details{display:none}summary{list-style:none;cursor:pointer;width:48px;height:48px;display:grid;place-items:center}summary::-webkit-details-marker{display:none}
-summary svg{width:26px;height:26px;stroke:currentColor;stroke-width:2.4;fill:none}
-details nav{position:absolute;left:0;right:0;top:100%;display:grid;padding:8px 20px 18px;z-index:5}details nav a{padding:14px 0;font-size:18px;font-weight:700}
-body{min-height:100svh;display:flex;flex-direction:column}
-header{position:relative;background:var(--white);border-bottom:5px solid var(--rule);height:104px;padding:0 max(28px,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;color:var(--go)}
-header .l img{height:54px;width:auto}header>nav{display:flex;gap:34px;font-size:17px;font-weight:600}header>nav a{padding:14px 0}header>nav a:hover{color:var(--ink)}
-.h{position:relative;flex:1;min-height:400px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;color:var(--white);text-align:center}
-.h picture,.h img{position:absolute;inset:0;width:100%;height:100%}.h img{object-fit:cover;object-position:50% 42%}
-.h::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(var(--shade0),var(--shade) 78%)}
-.t{position:relative;z-index:1;padding:0 20px 38px}.t h1{font-size:clamp(44px,5.4vw,78px);font-weight:800;letter-spacing:-.045em;line-height:1.05}
-.t p{font:800 clamp(20px,2.3vw,32px)/1.35 var(--serif);margin-top:12px;letter-spacing:-.02em}
-.w{width:100%;max-width:1320px;margin:0 auto;padding:34px 28px 38px;display:grid;grid-template-columns:auto 1fr auto;gap:48px;align-items:center}
-.w h2{font-size:34px;font-weight:800;letter-spacing:-.035em}.w p{font-size:18px;line-height:1.6}.w b{font-weight:800}
-.b{display:flex;gap:12px}.b a{background:var(--go);color:var(--white);font-size:17px;font-weight:700;padding:16px 26px}.b a:hover{background:var(--go2)}
-details nav{background:var(--white);border-bottom:5px solid var(--rule);color:var(--go)}
-@media(max-width:1000px){header{height:76px;padding:0 10px 0 20px}header .l img{height:42px}header>nav{display:none}details{display:block}
-.h{min-height:0;flex:1 1 46svh}.h img{object-position:42% 40%}.t{padding-bottom:26px}
-.w{grid-template-columns:1fr;gap:10px;text-align:center;padding:24px 20px calc(26px + env(safe-area-inset-bottom))}.w h2{font-size:28px}.w p{font-size:17px}.b{justify-content:center;margin-top:8px}.b a{flex:1;max-width:190px;padding:16px 10px}}
+/* 모양: 흰 머리띠, 멈춰 있는 큰 사진과 밝은 글이 번갈아 나옴, 어두운 3단 끝. 색: 먹색, 주황, 회갈색 사진. 기억할 것: 사진 위로 글이 지나가는 느낌. 스스로 평가: 원본의 순서와 여백을 지킴 */
+:root{--paper:#fafafa;--warm:#f5f3ef;--white:#fff;--ink:#2f2e2e;--soft:#636262;--go:#d83c10;--go2:#b22f0a;--rule:#8f8f8f;--line:#cfcdc9;--foot:#2e2e2e;--foot2:#1a1a1a;--fsoft:#b9b6b1;--shade:rgb(58 50 42/.5);--body:'Noto Sans KR',system-ui,sans-serif;--slab:'Hahmlet',serif}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}html{scroll-behavior:smooth}body{font-family:var(--body);background:var(--paper);color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}h1,h2,h3{overflow-wrap:break-word;min-width:0;text-wrap:balance}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--white);color:var(--ink);padding:10px}
+details{display:none}summary{list-style:none;cursor:pointer;width:48px;height:48px;display:grid;place-items:center}summary::-webkit-details-marker{display:none}summary svg{width:26px;height:26px;stroke:currentColor;stroke-width:2.2;fill:none}
+details nav{position:absolute;left:0;right:0;top:100%;display:grid;padding:6px 20px 16px;z-index:6}details nav a{padding:13px 0;font-size:17px}
+header{position:relative;z-index:5;background:var(--white);height:104px;border-bottom:5px solid var(--rule)}.hb{max-width:1180px;height:100%;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between}
+.l{align-self:center}.l img{height:54px;width:auto}.hb>nav{align-self:flex-end;display:flex;gap:36px;font-size:15px;color:var(--go2);padding-bottom:5px}.hb>nav a{padding:10px 0}.hb>nav a:hover,.now{color:var(--ink)}
+.px{position:relative;clip-path:inset(0);overflow:hidden}.px>picture,.px>.pic{position:fixed;inset:0;display:block}.px img{width:100%;height:100%;object-fit:cover;filter:saturate(.72)}.px::after{content:'';position:absolute;inset:0;background:var(--shade)}
+#m{height:min(66vh,620px);min-height:460px;display:grid;place-items:end center;text-align:center;color:var(--white)}#m>picture{top:44px}#m img{object-position:50% 0}
+.t{position:relative;z-index:1;padding:0 20px 34px}.t h1{font-size:clamp(42px,4.9vw,64px);font-weight:800;line-height:1.22;letter-spacing:-.02em}.t h1 span{display:block;font-weight:700}
+.t p{font:700 clamp(21px,2.9vw,36px)/1.4 var(--slab);margin-top:10px;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.35}
+#worship{background:var(--paper)}.w{max-width:1040px;margin:0 auto;padding:130px 24px 115px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.27fr);gap:80px;align-items:center;text-align:center}
+.w p{font-size:18px;line-height:1.65;margin-top:8px}.b{display:grid;justify-items:center;gap:28px;margin-top:36px}.b a{background:var(--go);color:var(--white);font-size:16px;font-weight:500;padding:13px 24px}.b a:hover{background:var(--go2)}
+.w .n{font-size:14px;color:var(--soft);line-height:1.6;margin-top:36px;text-align:left}.map{height:390px;background:var(--line);overflow:hidden}.map iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(.86) brightness(1.06);display:block}
+.s1{height:455px}.s2{height:min(78vh,679px)}
+.x{padding:64px 24px 90px;text-align:center;background:var(--paper)}.x.warm{background:var(--warm);padding:96px 24px 100px}.x h2::after{content:'';display:block;width:66px;height:1px;background:var(--line);margin:14px auto 28px}
+.x p{max-width:700px;margin:0 auto 22px;font-size:16px;line-height:1.85}.x.warm p{color:var(--soft)}.x p a{text-decoration:underline;text-underline-offset:4px}.x p a:hover{color:var(--go2)}
+footer{background:var(--foot);color:var(--fsoft)}.f{max-width:1040px;margin:0 auto;padding:60px 24px 48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.f>div{padding:16px 36px 40px;border-left:1px solid var(--soft)}.f>div:first-child{border:0;padding-left:0}
+.f h3{font:700 19px/1.5 var(--slab);letter-spacing:.06em;margin-bottom:14px}.f p{font-size:14.5px;line-height:1.8}.f a{text-decoration:underline;text-underline-offset:4px}.f a:hover{color:var(--white)}.f .c{display:grid;place-items:center;text-align:center}.f .c a{font:700 20px/1.7 var(--slab);letter-spacing:.06em}
+.z{background:var(--foot2);font-size:13px}.z p{max-width:1040px;margin:0 auto;padding:17px 24px}
+details nav{background:var(--white);border-bottom:5px solid var(--rule);color:var(--go2)}
+@media(max-width:900px){header{height:78px}.hb{padding:0 10px 0 20px}.l img{height:42px}.hb>nav{display:none}details{display:block;align-self:center}
+#m{height:62svh;min-height:400px}#m>picture{top:40px;bottom:auto;height:calc(62svh + 38px)}.s1 img{object-position:72% 50%}.s2 img{object-position:66% 50%}#m img{object-position:50% 0}.w{grid-template-columns:minmax(0,1fr);gap:44px;padding:64px 24px}.w .n{text-align:center}.map{height:300px}.s1{height:300px}.s2{height:380px}.x{padding:56px 24px 60px}.x.warm{padding:64px 24px}
+.f{grid-template-columns:minmax(0,1fr);padding:34px 24px}.f>div,.f>div:first-child{border:0;border-top:1px solid var(--soft);padding:24px 0}.f>div:first-child{border:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body><a class="skip" href="#m">본문으로</a>
-<header><a class="l" href="#m"><img src="logo.png" alt="세움교회"></a><nav aria-label="주 메뉴"><a href="../#manifesto">교회 소개</a><a href="../#gatherings">주일예배</a><a href="../#thisweek">이번 주 소식</a><a href="../tour/" target="_blank" rel="noopener">교회 둘러보기</a><a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener">설교</a><a href="https://map.naver.com/p/search/%EC%96%91%EC%A3%BC%20%EC%84%B8%EC%9B%80%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener">오시는 길</a></nav><details><summary aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="메뉴"><a href="../#manifesto">교회 소개</a><a href="../#gatherings">주일예배</a><a href="../#thisweek">이번 주 소식</a><a href="../tour/" target="_blank" rel="noopener">교회 둘러보기</a><a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener">설교</a><a href="https://map.naver.com/p/search/%EC%96%91%EC%A3%BC%20%EC%84%B8%EC%9B%80%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener">오시는 길</a></nav></details></header>
-<main id="m" style="display:contents"><section class="h"><picture><source media="(max-width:700px)" srcset="hello-p.webp"><img src="hello.webp" alt="예배당에서 환하게 웃으며 손뼉 치는 성도들" fetchpriority="high"></picture>
-<div class="t"><h1>양주 세움교회</h1><p>듣고 행하는 믿음의 교회</p></div></section>
-<section class="w"><h2>함께 예배해요</h2><p><b>주일 오전 9시, 11시</b><br>경기도 양주시 고덕로 139번길 36-6</p><div class="b"><a href="https://map.naver.com/p/search/%EC%96%91%EC%A3%BC%20%EC%84%B8%EC%9B%80%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener">오시는 길</a><a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener">설교 듣기</a></div></section></main></body></html>
+<header><div class="hb"><a class="l" href="#m"><img src="logo.png" alt="세움교회"></a><nav aria-label="주 메뉴"><a href="#m" class="now">홈</a><a href="#about">교회 소개</a><a href="#worship">주일예배</a><a href="#first">처음 방문</a><a href="../tour/" target="_blank" rel="noopener">교회 둘러보기</a><a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener">설교</a></nav><details><summary aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="메뉴"><a href="#m" class="now">홈</a><a href="#about">교회 소개</a><a href="#worship">주일예배</a><a href="#first">처음 방문</a><a href="../tour/" target="_blank" rel="noopener">교회 둘러보기</a><a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener">설교</a></nav></details></div></header>
+<main><section id="m" class="px"><picture><source media="(max-width:700px)" srcset="hero-p.webp"><img src="hero.webp" alt="성찬을 나누는 성도들" fetchpriority="high"></picture><div class="t"><h1>세움교회<span>양주</span></h1><p>말씀을 듣고 | 삶으로 행합니다</p></div></section>
+<section id="worship"><div class="w"><div><h2>함께 예배해요</h2><p>주일 오전 9시, 11시<br>경기도 양주시 고덕로 139번길 36-6<br>4층 본당</p><div class="b"><a href="https://map.naver.com/p/search/%EC%96%91%EC%A3%BC%20%EC%84%B8%EC%9B%80%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener">오시는 길</a><a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener">설교 듣기</a></div><p class="n">예배 시간에 영아부부터 청소년부까지 아이들 예배가 따로 있습니다.</p></div>
+<div class="map"><iframe title="세움교회 위치 지도" loading="lazy" src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%96%91%EC%A3%BC%EC%8B%9C%20%EA%B3%A0%EB%8D%95%EB%A1%9C139%EB%B2%88%EA%B8%B8%2036-6&hl=ko&z=16&output=embed"></iframe></div></div></section>
+<section class="px s1" role="img" aria-label="해 질 무렵의 세움교회 건물"><div class="pic"><img src="building.webp" alt=""></div></section>
+<section id="first" class="x"><h2>처음 오시나요?</h2><p>신앙이 있든 없든 편하게 오시면 됩니다. 함께 찬양하고, 성경 말씀을 듣고, 서로를 위해 기도합니다. 교회가 처음이라 무엇을 해야 할지 몰라도 괜찮습니다. 자리에 앉아 함께해 주시는 것으로 충분합니다.</p><p>아이와 함께 오셔도 좋습니다. 영아부는 오전 10시 30분, 유치부와 초등부, 청소년부는 오전 11시에 예배합니다. 본당 위에는 아이와 함께 예배할 수 있는 자모실이 있습니다.</p><p>지난 설교는 <a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener">유튜브</a>에서 들으실 수 있습니다.</p></section>
+<section class="px s2" role="img" aria-label="마당에서 찬양하는 성도들"><div class="pic"><img src="praise.webp" alt=""></div></section>
+<section id="about" class="x warm"><h2>듣고 행하는<br>믿음의 교회</h2><p>우리는 하나님의 말씀을 듣는 데서 멈추지 않고, 그 말씀대로 살아가기를 바랍니다.</p><p>예배에서 받은 은혜가 가정과 일터, 그리고 양주의 이웃에게 이어지기를 기도합니다.</p><p><a href="../tour/" target="_blank" rel="noopener">교회 둘러보기</a>에서 건물 안을 미리 보실 수 있습니다.</p></section></main>
+<footer><div class="f"><div><h3>교회 안내</h3><p>궁금한 점은 교회로 전화해 주세요.<br><a href="tel:031-865-0091">031-865-0091</a></p></div><div><h3>주일예배</h3><p>오전 9시, 11시<br>경기도 양주시 고덕로 139번길 36-6</p></div><div class="c"><a href="https://www.youtube.com/@seumch3927" target="_blank" rel="noopener">유튜브에서 설교 보기</a></div></div><div class="z"><p>© 2026 양주 세움교회</p></div></footer>
+<script>document.querySelectorAll('details nav a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));</script></body></html>
