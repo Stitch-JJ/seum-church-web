@@ -3,7 +3,7 @@ var $=function(s){return document.querySelector(s)},E=function(s){return String(
 var P={home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',book:'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14',news:'M4 9v6h3l7 4V5L7 9zM18 9c1 2 1 4 0 6',flock:'M8 11a3 3 0 100-6 3 3 0 000 6zM16.500 11a2.500 2.500 0 100-5M3 20c0-4 2-6 5-6s5 2 5 6M16 14c3 0 5 2 5 6',me:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-5 3-7 8-7s8 2 8 7',check:'M4 12l5 5L20 6',mail:'M3 6h18v12H3zM3 7l9 7 9-7',pen:'M4 20l1-5L16 4l4 4L9 19z',more:'M5 12h.010M12 12h.010M19 12h.010',won:'M4 7h16v11H4zM4 11h16M8 15h3',list:'M8 6h12M8 12h12M8 18h12M4 6h.010M4 12h.010M4 18h.010',paper:'M6 3h9l4 4v14H6zM9 11h7M9 15h7',bell:'M6 17V11a6 6 0 1112 0v6l2 2H4zM10 21h4',pray:'M12 20s-8-5-8-11a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11z',play:'M7 5l12 7-12 7z'};
 var I=function(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k==='more'?3.4:1.9)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+P[k]+'"/></svg>'};
 var LOGO='<img src="../assets/img/logo-white.png" alt="세움교회">';
-var ROLE={member:'성도',leader:'목자',team:'교육부',pastor:'교역자',money:'재정부'};
+var ROLE={member:'성도',leader:'목자',team:'교육부',money:'재정부',pastor:'교역자'};
 // 맨 위 탭은 그 사람이 맡은 일만 뜬다. 견본에서는 모두 보이고, 예시 버튼을 누르면 목자이면서 교육부인 분처럼 둘만 뜬다
 var TWO=['leader','team'];
 var NAV={member:[['today','오늘','home'],['read','통독','book'],['news','소식','news'],['flock','목장','flock'],['me','내 정보','me']],
