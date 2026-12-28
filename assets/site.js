@@ -24,4 +24,7 @@ var run=function(s){s=s.trim().toLowerCase();sr.textContent='';if(!s)return;var 
 var c=d.createElement('p');c.textContent=r.length?'찾은 곳 '+r.length+'곳':'찾은 내용이 없습니다. 다른 말로 찾아 보시거나 031-865-0091로 전화해 주세요.';c.setAttribute('role','status');sr.append(c);
 r.forEach(function(z){var p=z[1],a=d.createElement('a'),t=d.createElement('b'),y=d.createElement('p');a.href=R+p[0];t.textContent=p[2];var i=p[3].toLowerCase().indexOf(k[0]);y.textContent=(i>40?'… ':'')+p[3].substr(Math.max(0,i-40),110)+' …';a.append(t,y);sr.append(a)})};
 var sc=d.createElement('script');sc.src=R+'assets/search.js?v=1';sc.onload=function(){run(q)};d.body.append(sc);inp.form.addEventListener('submit',function(e){e.preventDefault();history.replaceState(null,'','?q='+encodeURIComponent(inp.value));run(inp.value)})}
+// 성도 로그인: 견본을 볼 때만 보임 (주소 끝 ?app=1)
+var ap=/[?&]app=1/.test(location.search);try{if(ap)sessionStorage.setItem('seum-app','1');ap=ap||sessionStorage.getItem('seum-app')==='1'}catch(x){}
+var mb=d.getElementById('mm-open');if(ap&&mb){var la=d.createElement('a');la.className='sh-in-app';la.href=mb.closest('.sh').querySelector('.sh-logo').getAttribute('href')+'app/';la.textContent='성도 로그인';mb.before(la)}
 })();

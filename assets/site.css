@@ -18,6 +18,8 @@
 .sh-btn i{display:block;width:24px;height:16px;border-top:2.4px solid #fff;border-bottom:2.4px solid #fff;position:relative}
 .sh-btn i::after{content:'';position:absolute;left:0;right:0;top:4.4px;height:2.4px;background:#fff}
 .sh a:focus-visible,.sh button:focus-visible,.mm a:focus-visible,.mm button:focus-visible,.mm summary:focus-visible,.mm input:focus-visible,.pg a:focus-visible,.pg button:focus-visible,.pg summary:focus-visible,.pg input:focus-visible,.pg textarea:focus-visible,.sf a:focus-visible{outline:3px solid #6db7f2;outline-offset:3px}
+.sh .sh-in-app{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #fff;font-size:16px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}.sh .sh-in-app:hover{background:#fff;color:#111}
+@media(max-width:1279px){.sh .sh-in-app{margin-left:auto}}
 .mm{position:fixed;inset:0;z-index:90;background:#0a0a0a;color:#fff;font-family:var(--s-ko);overflow-y:auto;overscroll-behavior:contain;display:none}
 .mm.on{display:block}
 html.mm-on{overflow:hidden}
