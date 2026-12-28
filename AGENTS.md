@@ -12,7 +12,7 @@
 - 사진 색과 출처: `_src/film.py`, `_src/church.py`
 - 성도 앱 견본: `app/` (자료는 모두 지어낸 것). `app.js`의 V는 화면, M은 기획 메모, NAV는 메뉴
 - 3D 둘러보기: `tour/`
-- 점검: `_src/apptest.py`, `_src/flow2.py`
+- 점검: `_src/apptest.py`, `_src/flow3.py`
 
 ## 지킬 것
 - PC와 휴대폰에 늘 함께 반영한다.

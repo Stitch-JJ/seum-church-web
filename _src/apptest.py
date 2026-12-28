@@ -7,7 +7,7 @@ class H(http.server.SimpleHTTPRequestHandler):
 s=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=R)); threading.Thread(target=s.serve_forever,daemon=True).start()
 U=f'http://127.0.0.1:{s.server_port}/'
 import os
-V={'member':'today read news flock me edit receipt','leader':'attend flock ask','multi-team':'budget spend mine ask dept','pastor':'board word write okay more report','money':'cash receipts ask'}
+V={'member':'read flock found today','leader':'attend flock','team':'budget edu dept','multi-team':'budget','pastor':'board word report','money':'cash approve'}
 def sheet(fs,w,out,cols):
     I=[Image.open(f).convert('RGB') for f in fs]; I=[i.resize((w,int(i.height*w/i.width))) for i in I]; rows=[I[k:k+cols] for k in range(0,len(I),cols)]
     H=sum(max(i.height for i in r)+10 for r in rows); c=Image.new('RGB',((w+10)*cols,H),'red'); y=0
