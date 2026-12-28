@@ -24,12 +24,23 @@ def foot(r):
     return f'''<!--아래글--><footer class="sf" id="footer"><div class="sf-in"><div class="sf-g">'''+''.join(f'<div><h2 lang="en">{e}</h2>'+''.join(f'<a href="{r}{s}/">{k}</a>' for s,k in l)+'</div>' for e,l in G)+f'''</div><div class="sf-b"><p>대한예수교장로회(통합) 양주 세움교회<br>담임목사 이진행</p><p>{ADDR} (덕계동)<br><a href="tel:{TEL}">{TEL}</a>, <a href="mailto:seumch.org@gmail.com">seumch.org@gmail.com</a></p><p><a href="{NV}" target="_blank" rel="noopener">네이버 지도</a>, <a href="{KK}" target="_blank" rel="noopener">카카오맵</a><br><a href="{YT}" target="_blank" rel="noopener">유튜브</a></p></div><p class="sf-c">© 2027 양주 세움교회</p></div></footer><!--아래글 끝-->'''
 # --- 조각
 T=lambda en,ko,h='h2':f'<{h}><b lang="en">{en}</b><small>{ko}</small></{h}>'
-def pic(n,alt): return f'<img src="@/assets/img/p/{n}.webp?v=1" alt="{alt}" loading="lazy">'
+def pic(n,alt): return f'<img src="@/assets/img/f/{n}-s.webp?v=1" alt="{alt}" loading="lazy">'
+class HH(str): pass
 def H(en,ko,lead='',img=None,btn=''):
-    b=f'<div class="btns">{btn}</div>' if btn else ''
-    x=f'<div>{T(en,ko,"h1")}'+(f'<p class="lead">{lead}</p>' if lead else '')+b+'</div>'
-    if img: n,a=img; return f'<section class="h0 two"><div class="w">{x}<img src="@/assets/img/p/{n}.webp?v=1" alt="{a}" fetchpriority="high"></div></section>'
-    return f'<section class="h0"><div class="w">{x}</div></section>'
+    bt=f'<div class="btns">{btn}</div>' if btn else ''
+    x=f'<div>{T(en,ko,"h1")}'+(f'<p class="lead">{lead}</p>' if lead else '')+bt+'</div>'
+    o=HH(f'<section class="h0"><div class="w">{x}</div></section>'); o.x=x
+    if img: n,a=img; o.two=f'<section class="h0 two"><div class="w">{x}<img src="@/assets/img/{n if "/" in n else "p/"+n}.webp?v=1" alt="{a}" fetchpriority="high"></div></section>'
+    return o
+FB=lambda n,alt,inner,c='':f'<section class="fb {c}"><img src="@/assets/img/f/{n}.webp?v=2" alt="{alt}"'+(' fetchpriority="high"' if 'top' in c else '')+f'><div class="w"><div class="fi">{inner}</div></div></section>'
+# 원문의 사진 자리: 흰 제목 아래 화면 가득한 사진, 오른쪽에 큰 글씨
+PH={'gather':('예배를 기다리는 4층 본당 의자','Come as you are','오신 모습 그대로 환영합니다'),'welcome':('따뜻한 불이 켜진 창가 자리','We are glad you are here','와 주셔서 반갑습니다'),'visit':('파란 하늘 아래 세움교회 건물','See you in Yangju','양주시 덕계동에서 만나요','house'),'access':('4층 본당 앞 로비','Come with ease','편하게 오세요','lobby'),
+'prayer':('해 질 녘 고개 숙인 사람의 옆모습','Everyone is welcome','누구나 오실 수 있습니다'),'kids':('풀밭 길을 걷는 아이와 어른의 뒷모습','Growing in faith','믿음 안에서 함께 자랍니다'),'infants':('바닷가를 걷는 아빠와 아이의 뒷모습','First steps of faith','믿음의 첫걸음을 함께합니다'),'preschool':('햇살이 드는 선교원 교실','Learning to follow','말씀을 따라 자랍니다','childcare'),'elementary':('햇살이 드는 2층 강당 바닥','Fruit of the Spirit','성령의 열매를 맺으며'),
+'youth':('건물 앞 농구대','Everything through Him','예수님 안에서 무엇이든 다 하다!'),'youngadults':('나뭇가지 사이로 보이는 벽돌집과 하늘','Walk together','함께 걷는 청년들'),'family':('본당에서 함께 예배하는 성도들의 뒷모습','Worship side by side','온 가족이 나란히 예배합니다'),'childcare':('세움 선교원 교실','A place to grow','아이들이 자라는 자리'),'school':('세움기독학교 교실','Learn. Love. Grow.','배우고 사랑하며 자랍니다'),
+'pathway':('길을 함께 걷는 두 사람','One step at a time','한 걸음씩 함께합니다'),'courses':('강단에 펼친 성경','Learn it. Live it.','배운 대로 살아 봅니다','bible'),'first-steps':('1층 카페 마노아','Come and ask','편하게 물어 보세요','cafe'),'baptism':('고요한 물결','A new beginning','새로운 시작입니다'),'community':('한 식탁에서 음식을 나누는 손들','Around one table','한 식탁에 둘러앉은 가족'),
+'compassion':('해 질 녘 하늘과 전봇대','Love in action','사랑은 움직입니다'),'missions':('노을 아래 끝없이 이어진 산','Go into all the world','온 천하에 다니며'),'culture':('불 켜진 창 너머로 이야기하는 사람들','More than Sundays','주일 밖에서도 만납니다')}
+TOP={'serve':'위에서 내려다본 도시','events':'아침 햇살이 드는 골목','music':'함께 어울려 움직이는 사람들'}
+SPLIT=('pastor','teachings'); BLK=('staff','vision')
 def S(en,ko,body,c=''): return f'<section class="s {c}"><div class="w">{T(en,ko)}{body}</div></section>'
 def S2(en,ko,body,c=''): return f'<section class="s {c}"><div class="w two2">{T(en,ko)}<div>{body}</div></div></section>'
 tx=lambda *p:'<div class="txt">'+''.join(f'<p>{x}</p>' for x in p)+'</div>'
@@ -48,7 +59,15 @@ def dt(t):
     m=re.match(r'(\d+)년\s*(\d+)월\s*(\d+)일\s*세움교회\s*(\S+)',t); return f'{m[1]}년 {int(m[2])}월 {int(m[3])}일 '+{'예배':'주일예배','성탄예배':'성탄예배','수요예배':'수요기도회'}.get(m[4],m[4])
 def vids(l): return '<div class="vd">'+''.join(f'<button type="button" class="v" data-v="{v}"><i><img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"></i><span>{html.escape(t)}</span></button>' for v,t in l)+'</div>'
 def big(v,img,t): return f'<button type="button" class="v big" data-v="{v}"><i><img src="{img}" alt="" loading="lazy"></i><span>{t}</span></button>'
-def page(slug,title,desc,*body): P[slug]=(title,desc,''.join(body))
+def page(slug,title,desc,*body):
+    body=list(body); h=body[0]
+    if isinstance(h,HH):
+        if slug in SPLIT: body[0]=h.two
+        elif slug in TOP: body[0]=FB(slug,TOP[slug],re.sub(r'class="btn ?"','class="btn l"',h.x),'top')
+        elif slug in BLK: body[0]=h.replace('class="h0"','class="h0 blk"')
+        elif slug in PH: a,en,ko,*n=PH[slug]; body[0]=h+FB(n[0] if n else slug,a,T(en,ko),'r')
+        elif slug=='about': body[0]=h+'<section class="s blk"><div class="w"><div class="fi">'+T('A family on mission','다음 세대를 세우고 세상을 변화시키는 선교적 교회')+'</div></div></section>'
+    P[slug]=(title,desc,''.join(body))
 SUN=[(v,dt(t)) for v,t in V['sun']]; WED=[(v,dt(t)) for v,t in V['wed']]
 SPC=[(v,f'{8-k}. 하나님이 찾으시는 충성된 사람, 김미진 간사') for k,v in enumerate('szfFlZMmsdg t_vXhzKY3vs zP1B-RERgtY awMqiQCNi54 mby5xZ9LWvA 7qu1e2YuFUc rRUaGhp7oSQ UB1wq24gOH4'.split())]
 CHO=[(a,b) for a,b in zip('QUo1r1PhJcs aHQ8O9JcPfw GfEcIezUFl0 46OJDE7VoEc kt_9-xVpPuc S1PfGTXeZ_Y MyOKV8JXyTo DMUAwOJD7vQ gpgmTfM54PY meGAywhCV2o RwFehd3p0yY vdakT0J4LX0'.split(),['이 눈에 아무 증거 아니 뵈어도','주의 크신 사랑의 힘으로','존귀한 주, 우리 왕!','저 밝고 빛난 천국에','주 예수 내 삶을 변화시키네','믿음은','물가로 나오라','사랑','황무지가 장미꽃 같이','누가 우리를','예수 십자가에 흘린 피로써','예수 사랑하심을'])]
@@ -101,16 +120,15 @@ page('music','찬양','예배찬양팀과 임마누엘찬양대를 소개합니�
  H('Sing together','찬양','예배찬양팀과 임마누엘찬양대가 예배를 섬깁니다.',('sing','마당에서 찬양하는 성도들')),
  S('Immanuel Choir','임마누엘찬양대가 부른 중앙성가 40집',vids(CHO),'soft'),
  S('Praise nights','찬양 기도회',vids(PRA)+btns(A('@/serve/','찬양으로 섬기기','l'))))
-FB=lambda n,alt,inner,c='',tag='section':f'<section class="fb {c}"><img src="@/assets/img/p/{n}.webp?v=1" alt="{alt}"'+(' fetchpriority="high"' if 'top' in c else ' loading="lazy"')+f'><div class="w"><div class="fi">{inner}</div></div></section>'
 page('give','드림','감사로 드리는 헌금 안내입니다.',
- FB('give-sky','맑은 하늘 아래 십자가가 선 예배당 지붕',T('Give','드림','h1')+'<p>받은 은혜에 감사하며 기쁨으로 헌금을 드립니다.</p>'+btns(A('#how','헌금 드리기','l')),'top'),
+ FB('give1','건물 사이로 올려다본 파란 하늘',T('Give','드림','h1')+'<p>받은 은혜에 감사하며 기쁨으로 헌금을 드립니다.</p>'+btns(A('#how','헌금 드리기','l')),'top'),
  '<section class="s" id="how"><div class="w gv"><div>'+T('Give in worship','예배 때 드리기')+tx('예배에 오셔서 4층 본당 헌금대에 드리실 수 있습니다.')+btns(A('@/gather/','예배 시간 보기','l'))+'</div><div>'+T('Give online','계좌로 드리기')+tx('계좌로 드리고 싶으시면 교회로 전화해 주세요. 계좌번호를 안내해 드립니다.')+btns(A('tel:'+TEL,'계좌 문의 '+TEL,'l'))+'</div></div></section>',
- FB('give-hands','서로를 향해 내민 손',T('Love our neighbors','이웃과 선교지를 함께 섬깁니다')+btns(A('@/compassion/','이웃 섬김','l'),A('@/missions/','해외선교','l')),'low'),
- FB('give-field','햇살이 비치는 황금빛 밀밭',T('A cheerful giver','기쁨으로 드리는 마음')+'<p>각각 그 마음에 정한 대로 할 것이요 인색함으로나 억지로 하지 말지니 하나님은 즐겨 내는 자를 사랑하시느니라<br><small>고린도후서 9장 7절, 개역개정</small></p>','right'))
+ FB('give2','위에서 내려다본 도시의 거리',T('Love our neighbors','이웃과 선교지를 함께 섬깁니다')+btns(A('@/compassion/','이웃 섬김','l'),A('@/missions/','해외선교','l')),'r'),
+ FB('give3','노을이 물든 길과 가로등',T('A cheerful giver','기쁨으로 드리는 마음')+'<p>각각 그 마음에 정한 대로 할 것이요 인색함으로나 억지로 하지 말지니 하나님은 즐겨 내는 자를 사랑하시느니라<br><small>고린도후서 9장 7절, 개역개정</small></p>','r'))
 # --- 말씀
 THUMB=lambda v:f'https://i.ytimg.com/vi/{v}/hqdefault.jpg'
 page('teachings','말씀','주일예배, 수요기도회, 특별예배 말씀 영상입니다.',
- H('Teachings','말씀','지난 예배의 말씀을 다시 보고 들으실 수 있습니다. 가장 새로운 예배가 맨 먼저 나옵니다.','',A(YT+'/live','실시간 예배')+A(YT+'?sub_confirmation=1','유튜브 구독','l')),
+ H('Teachings','말씀','지난 예배의 말씀을 다시 보고 들으실 수 있습니다. 가장 새로운 예배가 맨 먼저 나옵니다.',('bible','강단에 펼친 성경'),A(YT+'/live','실시간 예배')+A(YT+'?sub_confirmation=1','유튜브 구독','l')),
  S('Latest','가장 최근 주일예배',big(L_SUN,'@/assets/img/p/teach.webp?v=1','누르면 가장 최근 예배가 나옵니다'),'dark'),
  S('Series','모아 보기',grid([('sunday','Sundays','주일예배 말씀','매주 주일예배 실황입니다.'),('wednesday','Wednesdays','수요기도회 말씀','매주 수요기도회 실황입니다.'),('special','Faithful','특별예배','하나님이 찾으시는 충성된 사람, 김미진 간사. 여덟 편입니다.'),('praise','Praise nights','찬양 기도회','함께 찬양하고 기도한 밤입니다.'),('music','Choir','임마누엘찬양대','찬양대가 부른 성가 열두 곡입니다.')])))
 page('sunday','주일예배 말씀','세움교회 주일예배 실황 영상입니다.',H('Sundays','주일예배 말씀','누르면 그 자리에서 바로 나옵니다.'),
@@ -123,7 +141,7 @@ page('praise','찬양 기도회','세움교회 찬양 기도회 영상입니다.
 page('kids','다음세대','영아부부터 청년까지 나이에 맞는 예배 안내입니다.',
  H('Next Generation','다음세대','가정과 학교와 교회가 하나 되어 아이들을 믿음으로 키웁니다.',('kinder','1층 선교원 교실')),
  S('Find your place','나이에 맞는 예배',rows([('<a href="@/infants/">영아부</a>','오전 10:30','만 0~3세, 2층 영아부실'),('<a href="@/preschool/">유치부</a>','오전 11:00','1층 선교원'),('<a href="@/elementary/">초등부</a>','오전 11:00','2층 강당'),('<a href="@/youth/">청소년부 하다</a>','오전 11:00','3층'),('<a href="@/youngadults/">청년대학부</a>','오후 1:20','2층 예배실')])+tx('아기와 함께 본당 예배를 드리고 싶으시면 4층 자모실을 이용해 주세요. 큰 유리창으로 본당이 내려다보입니다.'),'soft'),
- S('More for families','가정을 위해',grid([('family','Family','가정과 함께','유아세례와 가족이 함께 드리는 예배입니다.'),('childcare','Childcare','세움 선교원','1층에 있는 선교원입니다.',('kinder','선교원 교실')),('school','Seum School','세움기독학교','신앙으로 배우는 기독 대안학교입니다.',('school','2층 학교 복도'))])))
+ S('More for families','가정을 위해',grid([('family','Family','가정과 함께','유아세례와 가족이 함께 드리는 예배입니다.'),('childcare','Childcare','세움 선교원','1층에 있는 선교원입니다.',('childcare','선교원 교실')),('school','Seum School','세움기독학교','신앙으로 배우는 기독 대안학교입니다.',('school','세움기독학교 교실'))])))
 page('infants','영아부','만 0~3세 아기와 부모가 함께 드리는 예배입니다.',
  H('Infants','영아부','만 0~3세 아기들이 하나님께 생애 첫 예배를 드립니다. 부모와 교사가 함께 아이를 믿음으로 키웁니다.','',CALL),
  S('When & where','모이는 때',rows([('영아부 예배','오전 10:30','주일, 2층 영아부실')])+tx('예배, 말씀놀이, 함께 먹기, 자유놀이 순서로 이어집니다. 오전 10시부터 오셔서 아이가 자리에 익숙해지도록 도와주세요.'),'soft'),
@@ -217,7 +235,7 @@ for s,(t,d,b) in P.items():
     cr='' if 'fb top' in b else f'<div class="w crumb"><a href="{r}">첫 화면</a>'+(f' &nbsp;/&nbsp; <a href="{r}{g[2][0][0]}/">{g[1]}</a>' if g else '')+'</div>'
     more=''
     if g: more=f'<section class="more"><div class="w">{T(g[0],g[1]+" 더 보기")}<div class="in">'+''.join(f'<a href="{r}{x}/"'+(' aria-current="page"' if x==s else '')+f'>{k}</a>' for x,k in g[2])+'</div></div></section>'
-    doc=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} | 양주 세움교회</title><meta name="description" content="{d}"><meta property="og:title" content="{t} | 양주 세움교회"><meta property="og:description" content="{d}"><meta property="og:image" content="https://stitch-jj.github.io/seum-church-web/assets/img/p/house.webp"><meta name="theme-color" content="#000000">{FONT}<link rel="stylesheet" href="{r}assets/site.css?v=2"></head><body class="sub">{head(r)}<main class="pg">{cr}{b}{more}</main>{foot(r)}<script src="{r}assets/site.js?v=1" data-root="{r}"></script></body></html>'''
+    doc=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} | 양주 세움교회</title><meta name="description" content="{d}"><meta property="og:title" content="{t} | 양주 세움교회"><meta property="og:description" content="{d}"><meta property="og:image" content="https://stitch-jj.github.io/seum-church-web/assets/img/p/house.webp"><meta name="theme-color" content="#000000">{FONT}<link rel="stylesheet" href="{r}assets/site.css?v=3"></head><body class="sub">{head(r)}<main class="pg">{cr}{b}{more}</main>{foot(r)}<script src="{r}assets/site.js?v=1" data-root="{r}"></script></body></html>'''
     os.makedirs(ROOT+s,exist_ok=True); open(ROOT+s+'/index.html','w').write(doc)
     if s!='search': IDX.append([s+'/',NAME.get(s,''),t,re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',b))).strip()])
 IDX.append(['tour/','둘러보기 3D','교회 둘러보기','1층 카페 마노아 선교원 2층 강당 영아부실 기독학교 교실 3층 식당 중고등부실 세미나실 4층 본당 로비 자모실 방송실 건물 안을 미리 둘러보세요'])
@@ -229,10 +247,10 @@ f=ROOT+'index.html'; t=open(f).read()
 if '<!--머리글-->' in t: t=re.sub(r'<!--머리글-->.*?<!--머리글 끝-->',lambda m:head(''),t,flags=re.S); t=re.sub(r'<!--아래글-->.*?<!--아래글 끝-->',lambda m:foot(''),t,flags=re.S)
 else:
     t=re.sub(r'<header>.*?</header>',lambda m:head(''),t,count=1,flags=re.S); t=re.sub(r'<footer id="footer">.*?</footer>',lambda m:foot(''),t,count=1,flags=re.S)
-    t=t.replace('</head>','<link rel="stylesheet" href="assets/site.css?v=2">\n</head>',1)
+    t=t.replace('</head>','<link rel="stylesheet" href="assets/site.css?v=3">\n</head>',1)
     t=re.sub(r"    document\.getElementById\('mob-toggle'\).*?\n    \}\);\n    function closeMobileNav\(\) \{[^\n]*\n","    function closeMobileNav() {}\n    if (location.hash === '#visit') addEventListener('load', openVisitModal);\n",t,flags=re.S)
     k=t.rindex('</body>'); t=t[:k]+'<script src="assets/site.js?v=1" data-root=""></script>\n'+t[k:]
-hm='<!--더하기--><div class="pg home">'+S('Latest Teaching','가장 최근 주일예배',big(L_SUN,'@/assets/img/p/teach.webp?v=1','누르면 가장 최근 예배가 나옵니다')+btns(A('@/teachings/','말씀 모두 보기','l')),'dark')+S('Find your place','함께할 자리를 찾아 보세요',grid([('community','Live in Community','목장','함께 먹고, 기도하고, 삶을 나누는 작은 가족입니다.',('lawn','교회 마당에 둘러앉은 성도들')),('kids','Next Generation','다음세대','영아부부터 청년까지 나이에 맞는 예배가 있습니다.',('kinder','1층 선교원 교실')),('serve','Serve','섬김의 자리','교회와 양주의 이웃을 사랑으로 섬깁니다.',('dining','3층 식당'))]))+S('Coming up','다가오는 모임','<ul class="nx" data-next="5"></ul>'+btns(A('@/events/','모임과 일정 모두 보기','l')),'soft')+'</div><!--더하기 끝-->'
+hm='<!--더하기--><div class="pg home">'+S('Latest Teaching','가장 최근 주일예배',big(L_SUN,'@/assets/img/p/teach.webp?v=1','누르면 가장 최근 예배가 나옵니다')+btns(A('@/teachings/','말씀 모두 보기','l')),'dark')+S('Find your place','함께할 자리를 찾아 보세요',grid([('community','Live in Community','목장','함께 먹고, 기도하고, 삶을 나누는 작은 가족입니다.',('community','한 식탁에서 음식을 나누는 손들')),('kids','Next Generation','다음세대','영아부부터 청년까지 나이에 맞는 예배가 있습니다.',('kids','풀밭 길을 걷는 아이와 어른의 뒷모습')),('serve','Serve','섬김의 자리','교회와 양주의 이웃을 사랑으로 섬깁니다.',('serve','위에서 내려다본 도시'))]))+S('Coming up','다가오는 모임','<ul class="nx" data-next="5"></ul>'+btns(A('@/events/','모임과 일정 모두 보기','l')),'soft')+'</div><!--더하기 끝-->'
 hm=hm.replace('@/','')
 if '<!--더하기-->' in t: t=re.sub(r'<!--더하기-->.*?<!--더하기 끝-->',lambda m:hm,t,flags=re.S)
 else:
@@ -242,4 +260,4 @@ card=lambda en,ko,d,btn:f'<div class="charcoal-bar"><div><h3><span class="en" la
 t=t[:i]+'<section id="connect" class="charcoal-stack">'+card('First time here?','처음 오셨나요?','주차, 아이 예배, 자모실까지 우리 가족에게 맞는 길을 알려 드립니다.','<button type="button" class="btn-blue" onclick="openVisitModal()">맞춤 동선 안내</button>')+card('Need prayer?','기도가 필요하신가요?','기도 제목을 적어 주세요. 함께 기도하겠습니다.','<a class="btn-blue" href="prayer/#ask">기도 부탁하기</a>')+card('Find us','오시는 길','경기도 양주시 고덕로 139번길 36-6. 현관 앞에 새가족 전용 주차장이 있습니다.','<a class="btn-blue" href="visit/">지도 보기</a>')+t[j:]
 for x,y in (('주일 1부 · 2부 예배','gather/'),('다음세대 동시예배','kids/'),('청년대학부 예배','youngadults/'),('4층 자모실 · 온라인 예배','teachings/')): t=t.replace(f'<h3>{x}</h3>',f'<h3><a href="{y}">{x}</a></h3>')
 t=t.replace('세움교회 2층 소강당','세움교회 2층 예배실')
-t=re.sub(r'(assets/site\.(?:css|js))\?v=\d+',r'\1?v=2',t); open(f,'w').write(t)
+t=re.sub(r'(assets/site\.(?:css|js))\?v=\d+',r'\1?v=3',t); open(f,'w').write(t)
