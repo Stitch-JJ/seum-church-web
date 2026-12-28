@@ -2,7 +2,7 @@
 export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
-const MEET = [['주일 1부 예배', [0], 9, 0], ['주일 2부 예배', [0], 11, 0], ['새벽기도', [1, 2, 3, 4, 5], 5, 30], ['수요기도회', [3], 19, 20], ['금요기도회', [5], 21, 30]];
+const MEET = [['주일 1부 예배', [0], 9, 0], ['주일 2부 예배', [0], 11, 0], ['새벽기도', [1, 2, 3, 4, 5], 5, 30], ['수요기도회', [3], 19, 20], ['금요기도회', [5], 21, 0]];
 const kst = () => { const n = new Date(); return new Date(n.getTime() + (n.getTimezoneOffset() + 540) * 60000); };
 export const clock = (h, m) => `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}시${m ? ` ${m}분` : ''}`;
 export function nextMeet(k = kst()) {
