@@ -143,6 +143,7 @@ html{-webkit-text-size-adjust:100%}
 .fb.r::after{background:rgba(8,12,16,.34)}.fb.r .fi{margin-left:50%;max-width:none}.fb.r>img{object-position:50% 52%}
 .pg .fb.top .lead{font-size:20px;max-width:27em;margin-top:22px}
 .fb.top::after{background:linear-gradient(90deg,rgba(8,14,20,.6),rgba(8,14,20,.34) 50%,rgba(8,14,20,.16))}
+.pg .blk .lead{color:#fff}.crumb:has(+.blk){padding-bottom:22px}
 .blk{background:#000;color:#fff}.s.blk{padding:120px 0}.s.blk .fi{margin-left:50%}
 .fb.low{align-items:flex-end;padding-bottom:60px;min-height:clamp(540px,46vw,860px)}
 .fb.low::after{background:linear-gradient(0deg,rgba(8,12,16,.82),rgba(8,12,16,.38) 34%,rgba(8,12,16,.04) 66%)}.fb.low>img{object-position:50% 40%}

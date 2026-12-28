@@ -242,7 +242,7 @@ for s,(t,d,b) in P.items():
     cr='' if 'fb top' in b else f'<div class="w crumb"><a href="{r}">첫 화면</a>'+(f' &nbsp;/&nbsp; <a href="{r}{g[2][0][0]}/">{g[1]}</a>' if g else '')+'</div>'
     more=''
     if g: more=f'<section class="more"><div class="w">{T(g[0],g[1]+" 더 보기")}<div class="in">'+''.join(f'<a href="{r}{x}/"'+(' aria-current="page"' if x==s else '')+f'>{k}</a>' for x,k in g[2])+'</div></div></section>'
-    doc=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} | 양주 세움교회</title><meta name="description" content="{d}"><meta property="og:title" content="{t} | 양주 세움교회"><meta property="og:description" content="{d}">{OG}<meta name="theme-color" content="#000000">{FONT}<link rel="stylesheet" href="{r}assets/site.css?v=4"></head><body class="sub">{head(r)}<main class="pg">{cr}{b}{more}</main>{foot(r)}<script src="{r}assets/site.js?v=2" data-root="{r}"></script></body></html>'''
+    doc=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} | 양주 세움교회</title><meta name="description" content="{d}"><meta property="og:title" content="{t} | 양주 세움교회"><meta property="og:description" content="{d}">{OG}<meta name="theme-color" content="#000000">{FONT}<link rel="stylesheet" href="{r}assets/site.css?v=5"></head><body class="sub">{head(r)}<main class="pg">{cr}{b}{more}</main>{foot(r)}<script src="{r}assets/site.js?v=2" data-root="{r}"></script></body></html>'''
     os.makedirs(ROOT+s,exist_ok=True); open(ROOT+s+'/index.html','w').write(doc)
     if s!='search': IDX.append([s+'/',NAME.get(s,''),t,re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',b))).strip()])
 IDX.append(['tour/','둘러보기 3D','교회 둘러보기','1층 카페 마노아 선교원 2층 강당 영아부실 기독학교 교실 3층 식당 중고등부실 세미나실 4층 본당 로비 자모실 방송실 건물 안을 미리 둘러보세요'])
@@ -254,7 +254,7 @@ f=ROOT+'index.html'; t=open(f).read()
 if '<!--머리글-->' in t: t=re.sub(r'<!--머리글-->.*?<!--머리글 끝-->',lambda m:head(''),t,flags=re.S); t=re.sub(r'<!--아래글-->.*?<!--아래글 끝-->',lambda m:foot(''),t,flags=re.S)
 else:
     t=re.sub(r'<header>.*?</header>',lambda m:head(''),t,count=1,flags=re.S); t=re.sub(r'<footer id="footer">.*?</footer>',lambda m:foot(''),t,count=1,flags=re.S)
-    t=t.replace('</head>','<link rel="stylesheet" href="assets/site.css?v=4">\n</head>',1)
+    t=t.replace('</head>','<link rel="stylesheet" href="assets/site.css?v=5">\n</head>',1)
     t=re.sub(r"    document\.getElementById\('mob-toggle'\).*?\n    \}\);\n    function closeMobileNav\(\) \{[^\n]*\n","    function closeMobileNav() {}\n    if (location.hash === '#visit') addEventListener('load', openVisitModal);\n",t,flags=re.S)
     k=t.rindex('</body>'); t=t[:k]+'<script src="assets/site.js?v=2" data-root=""></script>\n'+t[k:]
 hm='<!--더하기--><div class="pg home">'+S('Latest Teaching','가장 최근 주일예배',big(L_SUN,'@/assets/img/p/teach.webp?v=1','누르면 가장 최근 예배가 나옵니다')+btns(A('@/teachings/','말씀 모두 보기','l')),'dark')+S('Find your place','함께할 자리를 찾아 보세요',grid([('community','Live in Community','목장','함께 먹고, 기도하고, 삶을 나누는 작은 가족입니다.',('community','집 앞에 둘러앉아 웃는 목장 식구들')),('kids','Next Generation','다음세대','영아부부터 청년까지 나이에 맞는 예배가 있습니다.',('kids','선생님 말씀을 듣는 아이들')),('serve','Serve','섬김의 자리','교회와 양주의 이웃을 사랑으로 섬깁니다.',('serve','마당에서 찬양으로 섬기는 성도들'))]))+S('Coming up','다가오는 모임','<ul class="nx" data-next="5"></ul>'+btns(A('@/events/','모임과 일정 모두 보기','l')),'soft')+'</div><!--더하기 끝-->'
@@ -267,7 +267,7 @@ card=lambda en,ko,d,btn:f'<div class="charcoal-bar"><div><h3><span class="en" la
 t=t[:i]+'<section id="connect" class="charcoal-stack">'+card('First time here?','처음 오셨나요?','주차, 아이 예배, 자모실까지 우리 가족에게 맞는 길을 알려 드립니다.','<button type="button" class="btn-blue" onclick="openVisitModal()">맞춤 동선 안내</button>')+card('Need prayer?','기도가 필요하신가요?','기도 제목을 적어 주세요. 함께 기도하겠습니다.','<a class="btn-blue" href="prayer/#ask">기도 부탁하기</a>')+card('Find us','오시는 길','경기도 양주시 고덕로 139번길 36-6. 현관 앞에 새가족 전용 주차장이 있습니다.','<a class="btn-blue" href="visit/">지도 보기</a>')+t[j:]
 for x,y in (('주일 1부 · 2부 예배','gather/'),('다음세대 동시예배','kids/'),('청년대학부 예배','youngadults/'),('4층 자모실 · 온라인 예배','teachings/')): t=t.replace(f'<h3>{x}</h3>',f'<h3><a href="{y}">{x}</a></h3>')
 t=t.replace('세움교회 2층 소강당','세움교회 2층 예배실')
-t=re.sub(r'(assets/site\.(?:css|js))\?v=\d+',r'\1?v=4',t); open(f,'w').write(t)
+t=re.sub(r'(assets/site\.(?:css|js))\?v=\d+',r'\1?v=5',t); open(f,'w').write(t)
 
 t=open(f).read(); t=re.sub(r'\s*<meta (?:property="og:[^>]*|name="twitter:[^>]*)>','',t)
 t=re.sub(r'(<title>)[^<]*(</title>)',lambda m:m[1]+'양주 세움교회 | SEUM CHURCH'+m[2]+'\n<meta property="og:title" content="양주 세움교회"><meta property="og:description" content="하나님을 사랑하고, 사람을 세우며, 양주를 섬기는 교회. 주일예배 오전 9시, 11시">'+OG+f'<meta property="og:url" content="{U}">',t,count=1)
