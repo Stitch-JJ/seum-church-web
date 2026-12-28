@@ -15,7 +15,7 @@ with sync_playwright() as p:
     ok('사랑 목장 나눔 안 보임','출근길' not in T()); ok('질문','교역자가 드리는' in T()); ok('묵상 위치',T().index('이번 주 나의 통독')<T().index('교역자 통독 나눔')<T().index('온유 목장 나눔'))
     g.click('[data-a=wd][data-i="9"]'); C('읽었음'); ok('9일 고침','on' in g.get_attribute('[data-a=wd][data-i="9"]','class')); g.click('[data-a=wd][data-i="8"]'); C('안 읽었음'); ok('8일 고침','on' not in (g.get_attribute('[data-a=wd][data-i="8"]','class') or '').split()); ok('앞날 잠김',g.is_disabled('[data-a=wd][data-i="12"]'))
     g.fill('#po','쓰던 글'); g.click('[data-a=amen] >> nth=0'); ok('쓰던 글 남음',g.input_value('#po')=='쓰던 글'); C('올리기'); ok('나눔 시간','오늘 오' in T() and g.input_value('#po')=='')
-    g.click('[data-a=rep] >> nth=1'); g.fill('#rt','아멘입니다'); g.click('[data-a=repsend]'); ok('화답','아멘입니다' in T())
+    g.click('[data-a=rep] >> nth=1'); g.fill('#rt','아멘입니다'); g.click('[data-a=repsend]'); ok('나눔 댓글','아멘입니다' in T())
     N('news'); ok('성도 글쓰기 없음','공지 신청하기' not in T() and '공지 쓰기' not in T())
     N('flock'); ok('사진 단추 없음','목장 사진 바꾸기' not in T()); ok('이번 주 모임','수요일 번개' in T() and '(목장모임)' in T()); C('불참'); C('모임 올리기'); ok('성도 목장모임 체크 없음',g.locator('#mc').count()==0); g.fill('#mn','산책'); g.fill('#mh','오후 3:00'); g.click('[data-a=madd]'); ok('모임 올림','산책' in T()); g.fill('#pt','시험'); C('기도 제목 올리기'); ok('기도','시험' in T())
     N('me'); C('고쳐 달라고 하기'); g.fill('#en','주소 바뀜'); C('보내기'); ok('정보 요청','내 정보' in T()); ok('기부금 영수증','기부금 영수증' in T())

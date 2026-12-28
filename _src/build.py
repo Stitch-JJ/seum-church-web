@@ -5,7 +5,7 @@ L_SUN='PLEM0xf_nMwerzfqepDUvaYi8OiU3DfjfB'; L_WED='PLEM0xf_nMwerLGdwtnkyZTIAQtzT
 MENU=[('About','교회소개',[('about','비전과 핵심 가치'),('vision','비전 선언문'),('pastor','담임목사'),('staff','섬기는 분들'),('tour','교회 둘러보기 (3D)'),('visit','오시는 길'),('faq','자주 묻는 질문'),('access','편의 안내')]),
 ('Gather','예배',[('welcome','처음 오셨나요?'),('gather','주일예배'),('prayer','기도회'),('music','찬양'),('give','드림')]),
 ('Teachings','말씀',[('teachings','말씀 모두 보기'),('sunday','주일예배 말씀'),('wednesday','수요기도회 말씀'),('special','특별예배'),('praise','찬양 기도회')]),
-('Next Gen','다음세대',[('kids','다음세대 안내'),('infants','영아부'),('preschool','유치부'),('elementary','초등부'),('youth','청소년부 ‘하다’'),('youngadults','청년대학부'),('family','가정과 함께'),('childcare','세움 선교원'),('school','세움기독학교')]),
+('Next Gen','다음세대',[('kids','다음세대 안내'),('infants','영아부'),('preschool','유치부'),('elementary','아동부'),('youth','청소년부 ‘하다’'),('youngadults','청년대학부'),('family','가정과 함께'),('childcare','세움 선교원'),('school','세움기독학교')]),
 ('Grow','양육과 공동체',[('pathway','신앙의 길'),('courses','삶 공부'),('first-steps','믿음이 궁금하신 분'),('baptism','세례'),('community','목장')]),
 ('Serve','섬김과 선교',[('serve','섬김의 자리'),('compassion','이웃 섬김과 국내선교'),('missions','해외선교'),('culture','문화선교')]),
 ('News','소식',[('events','모임과 일정'),('news','세움 소식'),('bulletin','주보')])]
@@ -93,7 +93,7 @@ page('pastor','담임목사','세움교회 이진행 담임목사를 소개합�
  S2('Study','공부한 길',ul(['한국외국어대학교 스페인어과 졸업','장로회신학대학교 신학대학원 졸업','장로회신학대학원 일반대학원 신학과 졸업(Th.M.)','풀러신학교 목회학박사 과정(D.Min.)','서울사이버대학교 사회복지학과 졸업'])+btns(A('@/sunday/','주일예배 말씀 보기'))))
 page('staff','섬기는 분들','세움교회 교역자와 장로를 소개합니다.',
  H('Our Team','섬기는 분들','세움교회를 섬기는 교역자와 장로입니다.'),
- S('Pastors & Staff','교역자',rows([('이진행 목사','담임목사'),('이갑헌 목사','협력목사, 세움 선교원'),('이기창 목사','교육목사, 교육부 총괄, 중고등부, 청년부'),('권혁돈 전도사','교회 행정, 선교원, HBC 야구교실'),('권선영 전도사','선교원, 초등부'),('권지영 전도사','선교원, 유아부'),('배에스더 전도사','영어 예배')],'n2'),'soft'),
+ S('Pastors & Staff','교역자',rows([('이진행 목사','담임목사'),('이갑헌 목사','협력목사, 세움 선교원'),('이기창 목사','교육목사, 교육부 총괄, 중고등부, 청년부'),('권혁돈 전도사','교회 행정, 선교원, HBC 야구교실'),('권선영 전도사','선교원, 아동부'),('권지영 전도사','선교원, 유아부'),('배에스더 전도사','영어 예배')],'n2'),'soft'),
  S('Elders','장로',rows([('조영철 장로','제1사역'),('정재교 장로','제2사역')],'n2')+btns(A('@/pastor/','담임목사 소개'),A('@/serve/','섬김의 자리','l'))))
 page('visit','오시는 길','경기도 양주시 고덕로 139번길 36-6. 지도, 주차, 전화 안내입니다.',
  H('Find us','오시는 길',f'{ADDR} (덕계동)<br>전화 {TEL}',('entrance','세움교회 현관 유리문'),A(NV,'네이버 지도')+A(KK,'카카오맵','l')+f'<button type="button" class="btn l" data-copy="{ADDR}">주소 복사</button>'),
@@ -114,7 +114,7 @@ page('welcome','처음 오셨나요?','세움교회에 처음 오시는 분을 �
  f'<section class="s soft" id="card"><div class="w">{T("Say hello","방문 인사 남기기")}{CARD%("세움교회 방문 인사","전하고 싶은 말씀, 궁금한 점")}</div></section>')
 page('gather','주일예배','주일예배와 부서 예배 시간, 장소 안내입니다.',
  H('Gather on Sundays','주일예배','주일예배는 온 교회가 함께 모이는 자리입니다. 찬양하고, 말씀을 듣고, 서로를 위해 기도합니다. 누구든 환영합니다.',('sanctuary','4층 본당에서 예배하는 성도들'),A('@/visit/','오시는 길')+A(YT+'/live','실시간 예배','l')),
- S('Sundays','주일',rows([('주일 1부 예배','오전 9:00','4층 본당'),('주일 2부 예배','오전 11:00','4층 본당'),('<a href="@/infants/">영아부</a>','오전 10:30','2층 영아부실'),('<a href="@/preschool/">유치부</a>','오전 11:00','1층 선교원'),('<a href="@/elementary/">초등부</a>','오전 11:00','2층 강당'),('<a href="@/youth/">청소년부</a>','오전 11:00','3층'),('<a href="@/youngadults/">청년대학부</a>','오후 1:20','2층 예배실'),('찬양 예배','오후 2:00','매달 마지막 주일, 4층 본당')]),'soft'),
+ S('Sundays','주일',rows([('주일 1부 예배','오전 9:00','4층 본당'),('주일 2부 예배','오전 11:00','4층 본당'),('<a href="@/infants/">영아부</a>','오전 10:30','2층 영아부실'),('<a href="@/preschool/">유치부</a>','오전 11:00','1층 선교원'),('<a href="@/elementary/">아동부</a>','오전 11:00','2층 강당'),('<a href="@/youth/">청소년부</a>','오전 11:00','3층'),('<a href="@/youngadults/">청년대학부</a>','오후 1:20','2층 예배실'),('찬양 예배','오후 2:00','매달 마지막 주일, 4층 본당')]),'soft'),
  S('Through the week','평일',rows([('새벽기도','오전 5:30','평일, 4층 본당'),('수요기도회','오후 7:20','수요일, 4층 본당'),('금요기도회','오후 9:00','금요일, 4층 본당. 자율 개인 찬양예배')])+btns(A('@/prayer/','기도회 안내','l'))),
  S('Coming up','다가오는 모임','<ul class="nx" data-next="6"></ul>','soft'))
 page('prayer','기도회','새벽기도, 수요기도회, 금요기도회, 하가다 기도회 안내입니다.',
@@ -145,7 +145,7 @@ page('praise','찬양 기도회','세움교회 찬양 기도회 영상입니다.
 # --- 다음세대
 page('kids','다음세대','영아부부터 청년까지 나이에 맞는 예배 안내입니다.',
  H('Next Generation','다음세대','가정과 학교와 교회가 하나 되어 아이들을 믿음으로 키웁니다.',('kinder','1층 선교원 교실')),
- S('Find your place','나이에 맞는 예배',rows([('<a href="@/infants/">영아부</a>','오전 10:30','만 0~3세, 2층 영아부실'),('<a href="@/preschool/">유치부</a>','오전 11:00','1층 선교원'),('<a href="@/elementary/">초등부</a>','오전 11:00','2층 강당'),('<a href="@/youth/">청소년부 ‘하다’</a>','오전 11:00','3층'),('<a href="@/youngadults/">청년대학부</a>','오후 1:20','2층 예배실')])+tx('아기와 함께 본당 예배를 드리고 싶으시면 4층 자모실을 이용해 주세요. 큰 유리창으로 본당이 내려다보입니다.'),'soft'),
+ S('Find your place','나이에 맞는 예배',rows([('<a href="@/infants/">영아부</a>','오전 10:30','만 0~3세, 2층 영아부실'),('<a href="@/preschool/">유치부</a>','오전 11:00','1층 선교원'),('<a href="@/elementary/">아동부</a>','오전 11:00','2층 강당'),('<a href="@/youth/">청소년부 ‘하다’</a>','오전 11:00','3층'),('<a href="@/youngadults/">청년대학부</a>','오후 1:20','2층 예배실')])+tx('아기와 함께 본당 예배를 드리고 싶으시면 4층 자모실을 이용해 주세요. 큰 유리창으로 본당이 내려다보입니다.'),'soft'),
  S('More for families','가정을 위해',grid([('family','Family','가정과 함께','유아세례와 가족이 함께 드리는 예배입니다.'),('childcare','Childcare','세움 선교원','1층에 있는 선교원입니다.',('childcare','선교원 교실')),('school','Seum School','세움기독학교','신앙으로 배우는 기독 대안학교입니다.',('school','세움기독학교 교실'))])))
 page('infants','영아부','만 0~3세 아기와 부모가 함께 드리는 예배입니다.',
  H('Infants','영아부','만 0~3세 아기들이 하나님께 생애 첫 예배를 드립니다. 부모와 교사가 함께 아이를 믿음으로 키웁니다.','',CALL),
@@ -155,9 +155,9 @@ page('preschool','유치부','세움교회 유치부 예배 안내입니다.',
  H('Preschool','유치부','하나님이 원하시는 뜻대로 순종하며 거룩하게 구별되는 어린이로 자랍니다.',('kinder','유치부가 모이는 1층 선교원'),CALL),
  S('When & where','모이는 때',rows([('유치부 예배','오전 11:00','주일, 1층 선교원'),('담당','권지영 전도사')] if 0 else [('유치부 예배','오전 11:00','주일, 1층 선교원')])+tx('담당 교역자는 권지영 전도사입니다.'),'soft'),
  S2('What we hope','교육 목표',tx('하나님의 선하시고 기뻐하시고 온전하신 뜻을 말씀으로 깨닫고, 믿음으로 따라가는 어린이가 됩니다.','주제 말씀은 로마서 12장 2절입니다.')))
-page('elementary','초등부','세움교회 초등부 예배 안내입니다.',
- H('Elementary','초등부','말씀과 기도 안에서 성령의 열매를 가득 맺는 어린이로 자랍니다.',('hall','초등부가 모이는 2층 강당'),CALL),
- S('When & where','모이는 때',rows([('초등부 예배','오전 11:00','주일, 2층 강당')])+tx('담당 교역자는 권선영 전도사입니다.'),'soft'),
+page('elementary','아동부','세움교회 아동부 예배 안내입니다.',
+ H('Elementary','아동부','말씀과 기도 안에서 성령의 열매를 가득 맺는 어린이로 자랍니다.',('hall','아동부가 모이는 2층 강당'),CALL),
+ S('When & where','모이는 때',rows([('아동부 예배','오전 11:00','주일, 2층 강당')])+tx('담당 교역자는 권선영 전도사입니다.'),'soft'),
  S2('What we do','함께하는 일',tx('올해의 주제 말씀은 갈라디아서 5장 22~23절, 성령의 열매입니다.' if 0 else '주제 말씀은 갈라디아서 5장 22~23절, 성령의 열매입니다.','말씀 암송 프로젝트를 밴드에서 함께하고 있습니다.')+btns(A('https://band.us/n/a8a20f31n2W8Q','말씀 암송 밴드'))))
 page('youth','청소년부 ‘하다’','세움교회 청소년부 ‘하다’를 소개합니다.',
  H('HADA','청소년부 ‘하다’','세상을 움직이고 하나님 나라를 세우는 청소년 공동체입니다.',('youth','청소년부가 모이는 3층'),CALL),
@@ -199,7 +199,7 @@ page('community','목장','함께 삶을 나누는 작은 가족, 목장 안내�
 # --- 섬김
 page('serve','섬김의 자리','예배, 다음세대, 봉사 등 섬김의 자리를 소개합니다.',
  H('Serve','섬김의 자리','교회와 양주의 이웃을 사랑으로 섬깁니다. 받은 은사대로 함께해 주세요.',('dining','봉사자들이 섬기는 3층 식당'),CALL),
- '<section class="s soft"><div class="w tm"><div class="cl"><img src="@/assets/img/f/serve-a.webp?v=3" alt="아이들과 함께 찬양하는 선생님" loading="lazy"><img src="@/assets/img/f/serve-b.webp?v=3" alt="함께 찬양하는 성도들" loading="lazy"></div><div>'+T('Find your team','이런 자리가 있습니다')+acc([('예배와 찬양','예배 안내, 주차 안내, 예배찬양팀(싱어, 키보드, 기타, 드럼), 임마누엘찬양대'),('미디어','자막, 영상, 사진, 홈페이지'),('다음세대 교사','영아부, 유치부, 초등부, 청소년부 ‘하다’, 청년부'),('새가족과 양육','새가족부, 새가족 교육, 삶 공부'),('전도와 선교','전도대, 온라인 전도, 단기선교 기획'),('봉사와 관리','주방 봉사, 시설과 소방 관리, 비품 관리'),('중보기도','중보기도팀, 밴드 중보기도'),('행정과 재정','교회 행정, 재정')])+'</div></div></section>',
+ '<section class="s soft"><div class="w tm"><div class="cl"><img src="@/assets/img/f/serve-a.webp?v=3" alt="아이들과 함께 찬양하는 선생님" loading="lazy"><img src="@/assets/img/f/serve-b.webp?v=3" alt="함께 찬양하는 성도들" loading="lazy"></div><div>'+T('Find your team','이런 자리가 있습니다')+acc([('예배와 찬양','예배 안내, 주차 안내, 예배찬양팀(싱어, 키보드, 기타, 드럼), 임마누엘찬양대'),('미디어','자막, 영상, 사진, 홈페이지'),('다음세대 교사','영아부, 유치부, 아동부, 청소년부 ‘하다’, 청년부'),('새가족과 양육','새가족부, 새가족 교육, 삶 공부'),('전도와 선교','전도대, 온라인 전도, 단기선교 기획'),('봉사와 관리','주방 봉사, 시설과 소방 관리, 비품 관리'),('중보기도','중보기도팀, 밴드 중보기도'),('행정과 재정','교회 행정, 재정')])+'</div></div></section>',
  S2('Before you start','시작하기 전에',tx('교회 사역은 생명의 삶을 마친 뒤 시작할 수 있습니다. 어떤 자리가 맞을지 함께 찾아 드리겠습니다.')+btns(A('@/courses/','생명의 삶 안내'),A('@/pathway/','신앙의 길','l'))))
 page('compassion','이웃 섬김과 국내선교','지역사회와 국내 교회, 단체를 섬깁니다.',
  H('Love our neighbors','이웃 섬김과 국내선교','지역사회를 돌보고, 작은 교회와 다음 세대를 세우는 단체들과 힘을 모읍니다.',('house','세움교회 건물')),
@@ -242,7 +242,7 @@ for s,(t,d,b) in P.items():
     cr='' if 'fb top' in b else f'<div class="w crumb"><a href="{r}">첫 화면</a>'+(f' &nbsp;/&nbsp; <a href="{r}{g[2][0][0]}/">{g[1]}</a>' if g else '')+'</div>'
     more=''
     if g: more=f'<section class="more"><div class="w">{T(g[0],g[1]+" 더 보기")}<div class="in">'+''.join(f'<a href="{r}{x}/"'+(' aria-current="page"' if x==s else '')+f'>{k}</a>' for x,k in g[2])+'</div></div></section>'
-    doc=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} | 양주 세움교회</title><meta name="description" content="{d}"><meta property="og:title" content="{t} | 양주 세움교회"><meta property="og:description" content="{d}">{OG}<meta name="theme-color" content="#000000">{FONT}<link rel="stylesheet" href="{r}assets/site.css?v=6"></head><body class="sub">{head(r)}<main class="pg">{cr}{b}{more}</main>{foot(r)}<script src="{r}assets/site.js?v=3" data-root="{r}"></script></body></html>'''
+    doc=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} | 양주 세움교회</title><meta name="description" content="{d}"><meta property="og:title" content="{t} | 양주 세움교회"><meta property="og:description" content="{d}">{OG}<meta name="theme-color" content="#000000">{FONT}<link rel="stylesheet" href="{r}assets/site.css?v=6"></head><body class="sub">{head(r)}<main class="pg">{cr}{b}{more}</main>{foot(r)}<script src="{r}assets/site.js?v=4" data-root="{r}"></script></body></html>'''
     os.makedirs(ROOT+s,exist_ok=True); open(ROOT+s+'/index.html','w').write(doc)
     if s!='search': IDX.append([s+'/',NAME.get(s,''),t,re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',b))).strip()])
 IDX.append(['tour/','둘러보기 3D','교회 둘러보기','1층 카페 마노아 선교원 2층 강당 영아부실 기독학교 교실 3층 식당 중고등부실 세미나실 4층 본당 로비 자모실 방송실 건물 안을 미리 둘러보세요'])
@@ -256,7 +256,7 @@ else:
     t=re.sub(r'<header>.*?</header>',lambda m:head(''),t,count=1,flags=re.S); t=re.sub(r'<footer id="footer">.*?</footer>',lambda m:foot(''),t,count=1,flags=re.S)
     t=t.replace('</head>','<link rel="stylesheet" href="assets/site.css?v=6">\n</head>',1)
     t=re.sub(r"    document\.getElementById\('mob-toggle'\).*?\n    \}\);\n    function closeMobileNav\(\) \{[^\n]*\n","    function closeMobileNav() {}\n    if (location.hash === '#visit') addEventListener('load', openVisitModal);\n",t,flags=re.S)
-    k=t.rindex('</body>'); t=t[:k]+'<script src="assets/site.js?v=3" data-root=""></script>\n'+t[k:]
+    k=t.rindex('</body>'); t=t[:k]+'<script src="assets/site.js?v=4" data-root=""></script>\n'+t[k:]
 hm='<!--더하기--><div class="pg home">'+S('Latest Teaching','가장 최근 주일예배',big(L_SUN,'@/assets/img/p/teach.webp?v=1','누르면 가장 최근 예배가 나옵니다')+btns(A('@/teachings/','말씀 모두 보기','l')),'dark')+S('Find your place','함께할 자리를 찾아 보세요',grid([('community','Live in Community','목장','함께 먹고, 기도하고, 삶을 나누는 작은 가족입니다.',('community','집 앞에 둘러앉아 웃는 목장 식구들')),('kids','Next Generation','다음세대','영아부부터 청년까지 나이에 맞는 예배가 있습니다.',('kids','선생님 말씀을 듣는 아이들')),('serve','Serve','섬김의 자리','교회와 양주의 이웃을 사랑으로 섬깁니다.',('serve','마당에서 찬양으로 섬기는 성도들'))]))+S('Coming up','다가오는 모임','<ul class="nx" data-next="5"></ul>'+btns(A('@/events/','모임과 일정 모두 보기','l')),'soft')+'</div><!--더하기 끝-->'
 hm=hm.replace('@/','')
 if '<!--더하기-->' in t: t=re.sub(r'<!--더하기-->.*?<!--더하기 끝-->',lambda m:hm,t,flags=re.S)
