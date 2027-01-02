@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<title>통독 글 복사 | 세움교회</title>
+<title>세움 365 성경 통독</title>
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:title" content="통독 글 복사"><meta property="og:description" content="오늘 통독 글을 복사해 밴드에 올려 주세요."><meta property="og:type" content="website"><meta property="og:site_name" content="양주 세움교회"><meta property="og:image" content="https://stitch-jj.github.io/seum-church-web/assets/img/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:title" content="세움 365 성경 통독"><meta property="og:description" content="오늘 통독 글을 복사해 밴드에 올려 주세요."><meta property="og:type" content="website"><meta property="og:site_name" content="양주 세움교회"><meta property="og:image" content="https://stitch-jj.github.io/seum-church-web/assets/img/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
@@ -10,38 +10,65 @@
 :root{color-scheme:light;--ink:#141414;--sub:#55585d;--line:#dfe1e4;--soft:#f4f5f6;--blue:#0e73ba}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 "Wanted Sans Variable","Wanted Sans",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
-main{max-width:1080px;margin:auto;padding:28px max(5vw,16px) 130px}
-h1{margin:0;font:700 clamp(38px,8vw,52px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em}
+.pic img{display:block;width:100%;aspect-ratio:5/3;max-height:340px;object-fit:cover;object-position:42% 62%;background:#2a6cb8}
+h1{margin:0;padding:24px max(5vw,16px) 0;font:700 clamp(32px,9.4vw,44px)/1.08 Montserrat,sans-serif;letter-spacing:-.03em}h1 br{display:none}
 h1 small{display:block;margin-top:8px;font:700 18px/1.4 "Wanted Sans Variable",sans-serif;letter-spacing:0}
-.say{margin:10px 0 0;color:var(--sub);font-size:15px}
+main{max-width:860px;margin:auto;padding:10px max(5vw,16px) 140px}
+.say{margin:0;color:var(--sub);font-size:15px}
 button,.open{font:inherit;border-radius:12px}button,.open{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .go{min-height:56px;border:0;background:var(--blue);color:#fff;font-size:18px;font-weight:700}
-#lock{max-width:440px;padding-top:max(12vh,40px)}#lock p{margin:28px 0 0;font-size:18px;font-weight:500}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:24px 0 0;padding:0;list-style:none}
+#why{margin:18px 0 0;font-size:18px;font-weight:500}
+.month{display:flex;align-items:center;gap:8px;margin:22px 0 8px}.month b{flex:1;font-size:18px}
+.month button{width:44px;height:44px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;line-height:1}
+.days{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/7);gap:6px;margin:0;padding:0;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}.days::-webkit-scrollbar{display:none}
+.days.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.days li{scroll-snap-align:start}
 .days button{width:100%;min-height:64px;padding:6px 0;border:1px solid var(--line);background:#fff;color:var(--ink);line-height:1.3;font-size:13px}
+.days button:focus-visible{outline-offset:-3px}
 .days b{display:block;font-size:19px}
 .days button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.days .done b::after{content:"";display:inline-block;width:7px;height:7px;margin-left:3px;border-radius:50%;background:#3aa0e8;vertical-align:super}
-.top{margin:28px 0 14px}
+.goto{display:flex;align-items:center;gap:12px;margin:12px 0 0}.goto label{flex:none;font-weight:600}
+.goto input{flex:1;min-height:48px;padding:0 14px;border:1px solid #8b9097;border-radius:12px;background:#fff;color:var(--ink);font:inherit;text-align:left}
+.days .done{position:relative}.days .done::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#3aa0e8}
+.head{margin:28px 0 14px}
 h2{margin:0;font-size:clamp(24px,5vw,30px);line-height:1.3}
 .top p{margin:4px 0 0;color:var(--sub)}
 #text{padding:20px;border-radius:14px;background:var(--soft);white-space:pre-wrap}
 #text a{color:var(--blue)}
-.bar{position:fixed;inset:auto 0 0;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}
-.bar div{display:flex;gap:10px;max-width:1080px;margin:auto}
+.bar{position:fixed;z-index:2;inset:auto 0 0;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}
+.bar div{display:flex;gap:10px;max-width:640px;margin:auto}
 #copy{flex:1}
+.go:disabled,.open:not([href]){opacity:.45;cursor:default}#text button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:#fff;color:var(--ink);font-weight:600}
 .open{display:grid;place-items:center;min-height:56px;padding:0 16px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
-#msg{max-width:1080px;margin:0 auto 8px;font-size:15px;font-weight:500}#msg:empty{display:none}#msg a{display:inline-block;padding:8px 0;color:var(--blue);font-weight:700}
-@media(min-width:900px){#read{display:grid;grid-template-columns:320px minmax(0,1fr);column-gap:56px;align-items:start;padding-top:56px}.side{position:sticky;top:40px}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.top{margin-top:0}}
+#msg{max-width:640px;margin:0 auto 8px;font-size:15px;font-weight:500}#msg:empty{display:none}#msg a{display:inline-block;padding:8px 0;color:var(--blue);font-weight:700}
+/* PC: 왼쪽에 사진을 세우고, 단추는 글 제목 옆에 짧게 붙여 따라다니게 한다 */
+@media(min-width:900px){
+body{display:grid;grid-template-columns:clamp(340px,36vw,620px) minmax(0,1fr);align-items:start}
+.pic{position:sticky;top:0;height:100vh}.pic img{position:absolute;inset:0;height:100%;max-height:none;aspect-ratio:auto;object-position:50% 88%}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,10,14,.28),rgba(8,10,14,0) 55%)}
+h1{position:relative;z-index:1;padding:clamp(28px,3vw,48px);color:#fff;font-size:clamp(46px,4.6vw,80px);line-height:1}h1 br{display:inline}h1 small{margin-top:18px;font-size:20px}
+main{width:100%;padding:clamp(32px,4vw,64px) clamp(28px,4vw,64px) 80px}
+.month{margin-top:18px}.days button{min-height:72px}
+.goto input{flex:none;width:200px}
+.head{position:sticky;z-index:2;top:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:24px 0 0;padding:16px 0 12px;background:#fff}
+.top{flex:1 1 260px}
+.bar{position:static;padding:0;border:0;background:none}.bar div{max-width:none;margin:0}
+.go,.open{min-height:48px;font-size:16px}#copy{flex:none;min-width:148px;padding:0 20px}
+#msg{position:absolute;top:100%;right:0;max-width:none;margin:0;padding:8px 14px;border-radius:10px;background:var(--ink);color:#fff}
+#text{padding:28px 32px}
+}
 </style></head><body>
-<main id="lock" hidden><h1 lang="en">Read<small lang="ko">통독 글 복사</small></h1>
-<p id="why">받으신 링크를 다시 눌러 열어 주세요.</p></main>
-<div id="app" hidden><main id="read"><div class="side"><h1 lang="en">Read<small lang="ko">통독 글 복사</small></h1>
-<p class="say">날짜를 고르고 아래 복사를 누른 뒤, 밴드 글쓰기에 붙여넣으세요.</p>
-<ul class="days" id="days"></ul></div>
-<section><div class="top"><h2 id="ttl"></h2><p id="ref"></p></div><div id="text"></div></section></main>
+<header class="pic"><picture><source media="(min-width:900px)" srcset="../assets/img/eth4_hero_p.webp?v=1"><img src="../assets/img/eth3_hero_s.webp?v=1" alt="세움교회 앞마당에서 손을 흔드는 성도들"></picture>
+<h1 lang="en">Bible <br>in a <br>Year<small lang="ko">세움 365 성경 통독</small></h1></header>
+<main id="lock" hidden><p id="why">받으신 링크를 다시 눌러 열어 주세요.</p></main>
+<main id="app" hidden><p class="say">날짜를 고르고 복사를 누른 뒤, 밴드 글쓰기에 붙여넣으세요.</p>
+<div class="month"><b id="month"></b><button type="button" id="prev" aria-label="앞 7일">‹</button><button type="button" id="fwd" aria-label="다음 7일">›</button></div>
+<ul class="days" id="days"></ul>
+<div class="goto"><label for="goto">날짜로 가기</label><input type="date" id="goto"></div>
+<div class="head"><div class="top"><h2 id="ttl"></h2><p id="ref"></p></div>
 <div class="bar"><p id="msg" role="status"></p><div><button class="go" id="copy" type="button">복사</button><a class="open" id="open" href="https://www.band.us/" target="_blank" rel="noopener">밴드 열기</a></div></div></div>
+<div id="text"></div></main>
 <noscript>이 페이지를 보려면 브라우저 설정에서 자바스크립트를 켜 주세요.</noscript>
 <script>
 {
@@ -50,48 +77,71 @@ const LOCK=/*LOCK*/;
 const $=i=>document.getElementById(i),KEY='tongdok-copied',LINK='tongdok-link',NEXT='tongdok-next',Y=2027,W='일월화수목금토';
 const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const openWith=async s=>{const k=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)),'AES-GCM',false,['decrypt']);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(LOCK.iv)},k,un(LOCK.data))))};
+const keyOf=async s=>crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)),'AES-GCM',false,['decrypt']);
+// 앞 12바이트는 잠글 때 쓴 값, 나머지가 잠긴 글이다
+const unlock=async(k,u)=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},k,u.subarray(12))));
 // 한 번 연 기기에서는 열쇠를 기억해 두어, 뒷부분이 잘린 주소로 들어와도 열린다
 (async()=>{if(!window.crypto||!crypto.subtle)$('why').textContent='여기서는 열 수 없습니다. 크롬이나 사파리에서 열어 주세요.';
- else for(const s of [location.hash.slice(1),load(LINK)])if(s)try{const D=await openWith(s);save(LINK,s);start(D);return}catch(e){}
+ else for(const s of [location.hash.slice(1),load(LINK)])if(s)try{const k=await keyOf(s),D=await unlock(k,un(LOCK.list));save(LINK,s);start(D,k);return}catch(e){}
  $('lock').hidden=false})();
 addEventListener('hashchange',()=>location.reload());
 
 // 일차가 곧 1월 1일부터 센 날짜다
-const date=n=>new Date(Y,0,n),head=n=>{const d=date(n);return Y+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+W[d.getDay()]},full=x=>head(x.n)+'\n\n'+x.t;
+const two=v=>String(v).padStart(2,'0'),date=n=>new Date(Y,0,n),nth=(y,m,d)=>Math.round((Date.UTC(y,m,d)-Date.UTC(Y,0,1))/864e5)+1,head=n=>{const d=date(n);return Y+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+W[d.getDay()]};
 // 휴대폰이면 밴드 앱의 글쓰기 화면을 바로 연다(밴드 공식 공유 주소). PC는 새 창
 const phone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 // 카카오톡 안에서 앱이 안 열리면 크롬이나 사파리로 옮겨 열 수 있게 한다
 const kakao=/KAKAOTALK/i.test(navigator.userAgent);
 const old=t=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok};
 const put=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return old(t)}};
-function start(D){
+function start(D,key){
  $('lock').hidden=true;$('app').hidden=false;
  let done={};try{done=JSON.parse(load(KEY))||{}}catch(e){}
- const now=new Date(),today=now.getFullYear()===Y?Math.round((Date.UTC(Y,now.getMonth(),now.getDate())-Date.UTC(Y,0,1))/864e5)+1:0;
- let cur=D.find(x=>x.n===today)||D[0],sent=null,timer=0;
- const after=n=>D[D.findIndex(x=>x.n===n)+1];
- const draw=()=>{
-  $('days').innerHTML=D.map(x=>{const d=date(x.n);return '<li><button type="button" data-n="'+x.n+'" aria-pressed="'+(x===cur)+'" class="'+(done[x.n]?'done':'')+'" aria-label="'+head(x.n)+', '+x.n+'일차'+(done[x.n]?', 복사함':'')+'"><b>'+d.getDate()+'</b>'+W[d.getDay()]+'</button></li>'}).join('');
-  $('ttl').textContent=cur.ref;$('ref').textContent=head(cur.n)+', '+cur.n+'일차. '+cur.ttl;
-  const box=$('text');box.textContent='';
-  full(cur).split(/(https?:\/\/\S+)/).forEach(s=>{if(/^https?:\/\//.test(s)){const a=document.createElement('a');a.href=s;a.target='_blank';a.rel='noopener noreferrer';a.textContent=s;box.append(a)}else box.append(s)});
-  $('copy').textContent=cur.n+'일차 복사';
-  if(phone){$('open').href='bandapp://create/post?text='+encodeURIComponent(full(cur))+'&route='+(location.hostname||'www.seumch.org');$('open').removeAttribute('target');$('open').textContent='밴드 앱 열기'}
- };
- $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=D.find(x=>x.n===+b.dataset.n);sent=null;$('msg').textContent='';draw();$('days').querySelector('[aria-pressed=true]').focus()});
+ const now=new Date(),today=now.getFullYear()===Y?nth(Y,now.getMonth(),now.getDate()):0,at=n=>D.find(x=>x.n===n),after=n=>at(n+1),row=$('days');
+ let cur=at(today)||D[0],sent=null,timer=0;
+ // 글은 한 달치씩 따로 잠겨 있다. 고른 날의 달만 불러온다
+ const TX={},wait={},mon=n=>two(date(n).getMonth()+1),full=x=>head(x.n)+'\n\n'+TX[x.n];
+ const fetchMonth=m=>wait[m]||(wait[m]=fetch('m'+m+'.bin?v='+LOCK.v[m]).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(b=>unlock(key,new Uint8Array(b))).then(o=>Object.assign(TX,o)).catch(e=>{delete wait[m];throw e}));
+ row.innerHTML=D.map(x=>{const d=date(x.n);return '<li><button type="button" data-n="'+x.n+'"><b>'+d.getDate()+'</b>'+W[d.getDay()]+'</button></li>'}).join('');
+ const cell=n=>row.querySelector('[data-n="'+n+'"]');
+ const mark=()=>row.querySelectorAll('button').forEach(b=>{const n=+b.dataset.n,on=n===cur.n;b.setAttribute('aria-pressed',on);b.tabIndex=on?0:-1;b.classList.toggle('done',!!done[n]);b.setAttribute('aria-label',head(n)+', '+n+'일차'+(done[n]?', 복사함':''))});
+ // 줄 맨 앞에 보이는 날의 달을 위에 적는다
+ const month=()=>{const w=row.firstChild.offsetWidth+6,i=Math.min(D.length-1,Math.max(0,Math.round(row.scrollLeft/w))),a=date(D[i].n).getMonth()+1,b=date(D[Math.min(D.length-1,i+6)].n).getMonth()+1;$('month').textContent=Y+'년 '+(a===b?a:a+'~'+b)+'월'};
+ const bring=(n,first)=>{const li=cell(n).parentNode,l=li.offsetLeft,v=row.scrollLeft;if(first||l<v-2||l+li.offsetWidth>v+row.clientWidth+2)row.scrollTo({left:l,behavior:'instant'});month()};
+ const show=()=>{const x=cur,box=$('text'),ok=x.n in TX,d=date(x.n),iso=Y+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());
+  $('ttl').textContent=x.ref;$('ref').textContent=head(x.n)+', '+x.n+'일차'+(x.ttl?'. '+x.ttl:'');if($('goto').value!==iso)$('goto').value=iso;
+  $('copy').textContent=x.n+'일차 복사';$('copy').disabled=!ok;
+  if(phone){$('open').textContent='밴드 앱 열기';$('open').removeAttribute('target');if(ok)$('open').href='bandapp://create/post?text='+encodeURIComponent(full(x))+'&route='+(location.hostname||'www.seumch.org');else $('open').removeAttribute('href')}
+  box.textContent=ok?'':'글을 불러오는 중입니다.';
+  if(ok)full(x).split(/(https?:\/\/\S+)/).forEach(s=>{if(/^https?:\/\//.test(s)){const a=document.createElement('a');a.href=s;a.target='_blank';a.rel='noopener noreferrer';a.textContent=s;box.append(a)}else box.append(s)});
+  else fetchMonth(mon(x.n)).then(()=>{if(cur===x)show()},()=>{if(cur!==x)return;const b=document.createElement('button');b.type='button';b.textContent='다시 불러오기';b.onclick=show;box.textContent='글을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.\n\n';box.append(b)});
+  // 달이 바뀌기 전에 다음 달 글을 미리 받아 둔다
+  if(ok&&at(x.n+7))fetchMonth(mon(x.n+7)).catch(()=>{})};
+ const pick=(x,first)=>{cur=x;mark();bring(x.n,first);show()};
+ row.addEventListener('scroll',()=>requestAnimationFrame(month),{passive:true});
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,slide=k=>row.scrollBy({left:k*(row.clientWidth+6),behavior:calm?'instant':'smooth'});
+ $('prev').addEventListener('click',()=>slide(-1));$('fwd').addEventListener('click',()=>slide(1));addEventListener('resize',()=>bring(cur.n));
+ let drag=null,moved=false;
+ row.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.button)drag={x:e.clientX,l:row.scrollLeft}});
+ addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;if(!drag.on&&Math.abs(d)>6){drag.on=true;row.classList.add('drag')}if(drag.on)row.scrollLeft=drag.l-d});
+ addEventListener('pointerup',()=>{if(drag&&drag.on){moved=true;setTimeout(()=>{moved=false},50);const w=row.firstChild.offsetWidth+6;row.scrollTo({left:Math.round(row.scrollLeft/w)*w,behavior:calm?'instant':'smooth'});setTimeout(()=>row.classList.remove('drag'),400)}drag=null});
+ row.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||moved)return;sent=null;$('msg').textContent='';pick(at(+b.dataset.n))});
+ row.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key],x=k&&at(cur.n+k);if(!x)return;e.preventDefault();sent=null;$('msg').textContent='';pick(x);cell(x.n).focus({preventScroll:true})});
+ // 고른 날짜가 보이는 7일 가운데 맨 앞에 오게 한다
+ $('goto').min=Y+'-01-01';$('goto').max=Y+'-12-31';
+ $('goto').addEventListener('change',e=>{const m=e.target.value.match(/^(\d+)-(\d+)-(\d+)$/),x=m&&+m[1]===Y&&at(nth(Y,m[2]-1,+m[3]));if(!x)return;sent=null;$('msg').textContent='';pick(x,true)});
  // 밴드에 다녀오면 다음 날을 골라 둔다. 다녀오는 사이 화면이 새로 열려도 이어지게 적어 둔다
- const back=n=>{const y=after(n);save(NEXT,'');if(y){cur=y;draw();scrollTo(0,0)}$('msg').textContent=y?n+'일차 다음, '+y.n+'일차를 골라 두었습니다.':n+'일차가 여기 있는 마지막 날입니다.'};
+ const back=n=>{const y=after(n);save(NEXT,'');if(y){pick(y);scrollTo(0,0)}$('msg').textContent=y?n+'일차 다음, '+y.n+'일차를 골라 두었습니다.':n+'일차가 여기 있는 마지막 날입니다.'};
  document.addEventListener('visibilitychange',()=>{if(sent===null)return;if(document.visibilityState==='hidden'){clearTimeout(timer);save(NEXT,sent+' '+Date.now())}else{const n=sent;sent=null;back(n)}});
  // 누른 날에 점을 찍고, 앱이 안 열릴 때를 대비해 글을 복사해 둔다. 화면이 그대로면 알려 준다
- $('open').addEventListener('click',async()=>{if(!phone)return;const x=cur;sent=x.n;done[x.n]=1;save(KEY,JSON.stringify(done));clearTimeout(timer);
-  const ok=await put(full(x));$('days').querySelector('[data-n="'+x.n+'"]').classList.add('done');
+ $('open').addEventListener('click',async()=>{const x=cur;if(!phone||!(x.n in TX))return;sent=x.n;done[x.n]=1;save(KEY,JSON.stringify(done));clearTimeout(timer);
+  const ok=await put(full(x));mark();
   if(sent===x.n&&document.visibilityState==='visible')timer=setTimeout(()=>{$('msg').textContent='밴드 앱이 안 열리면 앱을 직접 열어 주세요.'+(ok?' 글은 복사해 두었습니다.':'');if(kakao){const a=document.createElement('a');a.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0]+'#'+(load(LINK)||location.hash.slice(1)));a.textContent='카카오톡 밖에서 열기';$('msg').append(document.createElement('br'),a)}},1800)});
  $('copy').addEventListener('click',async()=>{const x=cur,ok=await put(full(x));
-  if(ok){done[x.n]=1;save(KEY,JSON.stringify(done));draw();$('msg').textContent=x.n+'일차를 복사했습니다. 밴드 글쓰기에 붙여넣으세요.'}
+  if(ok){done[x.n]=1;save(KEY,JSON.stringify(done));mark();const s=x.n+'일차를 복사했습니다. 밴드 글쓰기에 붙여넣으세요.';$('msg').textContent=s;if(!phone)setTimeout(()=>{if($('msg').textContent===s)$('msg').textContent=''},4000)}
   else{const r=document.createRange();r.selectNodeContents($('text'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('msg').textContent='저절로 복사되지 않았습니다. 파랗게 잡힌 글을 길게 눌러 복사해 주세요.'}});
- draw();
- const [n,at]=(load(NEXT)||'').split(' ').map(Number);if(n&&Date.now()-at<6*36e5&&D.some(x=>x.n===n))back(n);
+ pick(cur,true);
+ const [n,when]=(load(NEXT)||'').split(' ').map(Number);if(n&&Date.now()-when<6*36e5&&at(n))back(n);
 }
 }
 </script></body></html>
