@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <title>세움 365 성경 통독</title>
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:title" content="세움 365 성경 통독"><meta property="og:description" content="오늘 통독 글을 복사해 밴드에 올려 주세요."><meta property="og:type" content="website"><meta property="og:site_name" content="양주 세움교회"><meta property="og:image" content="https://stitch-jj.github.io/seum-church-web/assets/img/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:title" content="2027 세움 365 통독 아카이브"><meta property="og:description" content="통독 글을 복사해 밴드에 올려주세요"><meta property="og:type" content="website"><meta property="og:site_name" content="양주 세움교회"><meta property="og:image" content="https://stitch-jj.github.io/seum-church-web/assets/img/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
@@ -30,7 +30,6 @@ button,.open{font:inherit;border-radius:12px}button,.open{cursor:pointer;touch-a
 .days button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .goto{display:flex;align-items:center;gap:12px;margin:12px 0 0}.goto label{flex:none;font-weight:600}
 .goto input{flex:1;min-height:48px;padding:0 14px;border:1px solid #8b9097;border-radius:12px;background:#fff;color:var(--ink);font:inherit;text-align:left}
-.days .done{position:relative}.days .done::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#3aa0e8}
 .head{margin:28px 0 14px}
 h2{margin:0;font-size:clamp(24px,5vw,30px);line-height:1.3}
 .top p{margin:4px 0 0;color:var(--sub)}
@@ -74,14 +73,16 @@ main{width:100%;padding:clamp(32px,4vw,64px) clamp(28px,4vw,64px) 80px}
 {
 // 글은 잠긴 채로 들어 있다. 링크 끝(# 뒤)의 열쇠가 맞아야 풀린다(_src/tongdok.js가 만든다)
 const LOCK=/*LOCK*/;
-const $=i=>document.getElementById(i),KEY='tongdok-copied',LINK='tongdok-link',NEXT='tongdok-next',Y=2027,W='일월화수목금토';
+const $=i=>document.getElementById(i),LINK='tongdok-link',NEXT='tongdok-next',Y=2027,W='일월화수목금토';
 const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const keyOf=async s=>crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)),'AES-GCM',false,['decrypt']);
+const S=window.crypto&&crypto.subtle,enc=s=>new TextEncoder().encode(s),aes=r=>S.importKey('raw',r,'AES-GCM',false,['decrypt']);
 // 앞 12바이트는 잠글 때 쓴 값, 나머지가 잠긴 글이다
-const unlock=async(k,u)=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},k,u.subarray(12))));
+const open=(k,u)=>S.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},k,u.subarray(12)),unlock=async(k,u)=>JSON.parse(new TextDecoder().decode(await open(k,u)));
+// 짧은 링크는 열쇠가 여덟 글자라, 마구 넣어 보지 못하게 일부러 오래 계산해 진짜 열쇠를 꺼낸다. 처음에 나눠 준 긴 링크도 그대로 열린다
+const keyOf=async s=>aes(s.length>20?await S.digest('SHA-256',enc(s)):await open(await aes(await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc(LOCK.salt),iterations:LOCK.turns},await S.importKey('raw',enc(s),'PBKDF2',false,['deriveBits']),256)),un(LOCK.key)));
 // 한 번 연 기기에서는 열쇠를 기억해 두어, 뒷부분이 잘린 주소로 들어와도 열린다
-(async()=>{if(!window.crypto||!crypto.subtle)$('why').textContent='여기서는 열 수 없습니다. 크롬이나 사파리에서 열어 주세요.';
+(async()=>{if(!S)$('why').textContent='여기서는 열 수 없습니다. 크롬이나 사파리에서 열어 주세요.';
  else for(const s of [location.hash.slice(1),load(LINK)])if(s)try{const k=await keyOf(s),D=await unlock(k,un(LOCK.list));save(LINK,s);start(D,k);return}catch(e){}
  $('lock').hidden=false})();
 addEventListener('hashchange',()=>location.reload());
@@ -96,7 +97,6 @@ const old=t=>{const a=document.createElement('textarea');a.value=t;a.style.cssTe
 const put=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return old(t)}};
 function start(D,key){
  $('lock').hidden=true;$('app').hidden=false;
- let done={};try{done=JSON.parse(load(KEY))||{}}catch(e){}
  const now=new Date(),today=now.getFullYear()===Y?nth(Y,now.getMonth(),now.getDate()):0,at=n=>D.find(x=>x.n===n),after=n=>at(n+1),row=$('days');
  let cur=at(today)||D[0],sent=null,timer=0;
  // 글은 한 달치씩 따로 잠겨 있다. 고른 날의 달만 불러온다
@@ -104,7 +104,7 @@ function start(D,key){
  const fetchMonth=m=>wait[m]||(wait[m]=fetch('m'+m+'.bin?v='+LOCK.v[m]).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(b=>unlock(key,new Uint8Array(b))).then(o=>Object.assign(TX,o)).catch(e=>{delete wait[m];throw e}));
  row.innerHTML=D.map(x=>{const d=date(x.n);return '<li><button type="button" data-n="'+x.n+'"><b>'+d.getDate()+'</b>'+W[d.getDay()]+'</button></li>'}).join('');
  const cell=n=>row.querySelector('[data-n="'+n+'"]');
- const mark=()=>row.querySelectorAll('button').forEach(b=>{const n=+b.dataset.n,on=n===cur.n;b.setAttribute('aria-pressed',on);b.tabIndex=on?0:-1;b.classList.toggle('done',!!done[n]);b.setAttribute('aria-label',head(n)+', '+n+'일차'+(done[n]?', 복사함':''))});
+ const mark=()=>row.querySelectorAll('button').forEach(b=>{const n=+b.dataset.n,on=n===cur.n;b.setAttribute('aria-pressed',on);b.tabIndex=on?0:-1;b.setAttribute('aria-label',head(n)+', '+n+'일차')});
  // 줄 맨 앞에 보이는 날의 달을 위에 적는다
  const month=()=>{const w=row.firstChild.offsetWidth+6,i=Math.min(D.length-1,Math.max(0,Math.round(row.scrollLeft/w))),a=date(D[i].n).getMonth()+1,b=date(D[Math.min(D.length-1,i+6)].n).getMonth()+1;$('month').textContent=Y+'년 '+(a===b?a:a+'~'+b)+'월'};
  const bring=(n,first)=>{const li=cell(n).parentNode,l=li.offsetLeft,v=row.scrollLeft;if(first||l<v-2||l+li.offsetWidth>v+row.clientWidth+2)row.scrollTo({left:l,behavior:'instant'});month()};
@@ -133,12 +133,12 @@ function start(D,key){
  // 밴드에 다녀오면 다음 날을 골라 둔다. 다녀오는 사이 화면이 새로 열려도 이어지게 적어 둔다
  const back=n=>{const y=after(n);save(NEXT,'');if(y){pick(y);scrollTo(0,0)}$('msg').textContent=y?n+'일차 다음, '+y.n+'일차를 골라 두었습니다.':n+'일차가 여기 있는 마지막 날입니다.'};
  document.addEventListener('visibilitychange',()=>{if(sent===null)return;if(document.visibilityState==='hidden'){clearTimeout(timer);save(NEXT,sent+' '+Date.now())}else{const n=sent;sent=null;back(n)}});
- // 누른 날에 점을 찍고, 앱이 안 열릴 때를 대비해 글을 복사해 둔다. 화면이 그대로면 알려 준다
- $('open').addEventListener('click',async()=>{const x=cur;if(!phone||!(x.n in TX))return;sent=x.n;done[x.n]=1;save(KEY,JSON.stringify(done));clearTimeout(timer);
-  const ok=await put(full(x));mark();
+ // 앱이 안 열릴 때를 대비해 글을 복사해 둔다. 화면이 그대로면 알려 준다
+ $('open').addEventListener('click',async()=>{const x=cur;if(!phone||!(x.n in TX))return;sent=x.n;clearTimeout(timer);
+  const ok=await put(full(x));
   if(sent===x.n&&document.visibilityState==='visible')timer=setTimeout(()=>{$('msg').textContent='밴드 앱이 안 열리면 앱을 직접 열어 주세요.'+(ok?' 글은 복사해 두었습니다.':'');if(kakao){const a=document.createElement('a');a.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0]+'#'+(load(LINK)||location.hash.slice(1)));a.textContent='카카오톡 밖에서 열기';$('msg').append(document.createElement('br'),a)}},1800)});
  $('copy').addEventListener('click',async()=>{const x=cur,ok=await put(full(x));
-  if(ok){done[x.n]=1;save(KEY,JSON.stringify(done));mark();const s=x.n+'일차를 복사했습니다. 밴드 글쓰기에 붙여넣으세요.';$('msg').textContent=s;if(!phone)setTimeout(()=>{if($('msg').textContent===s)$('msg').textContent=''},4000)}
+  if(ok){const s=x.n+'일차를 복사했습니다. 밴드 글쓰기에 붙여넣으세요.';$('msg').textContent=s;if(!phone)setTimeout(()=>{if($('msg').textContent===s)$('msg').textContent=''},4000)}
   else{const r=document.createRange();r.selectNodeContents($('text'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('msg').textContent='저절로 복사되지 않았습니다. 파랗게 잡힌 글을 길게 눌러 복사해 주세요.'}});
  pick(cur,true);
  const [n,when]=(load(NEXT)||'').split(' ').map(Number);if(n&&Date.now()-when<6*36e5&&at(n))back(n);
