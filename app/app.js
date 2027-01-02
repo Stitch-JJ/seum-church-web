@@ -174,4 +174,7 @@ var f=b.dataset.a,sel='[data-a="'+f+'"]'+(b.dataset.i!==undefined?'[data-i="'+b.
 function route(){var h=location.hash.slice(1).split('/'),r=h[0].replace('multi-','');if(NAV[r]){S.two=h[0]!==r&&TWO.indexOf(r)>=0;S.role=r}if(h[1]&&(V[h[1]]||LG[h[1]]))S.view=h[1];draw()}
 document.addEventListener('input',function(e){if(e.target.dataset.why)S.why[e.target.dataset.why]=e.target.value});document.addEventListener('change',function(e){if(e.target.id==='mdf'&&e.target.files[0]){S.mu=URL.createObjectURL(e.target.files[0]);draw(1);toast('녹음을 붙였습니다','올리기를 누르면 나눔과 함께 올라갑니다')}if(e.target.id==='rcf'&&e.target.files[0]){S.rec={u:URL.createObjectURL(e.target.files[0])};draw(1)}if(e.target.id==='phf'&&e.target.files[0]){S.ph=URL.createObjectURL(e.target.files[0]);draw(1);toast('목장 사진을 바꿨습니다','견본이라 이 화면에서만 바뀌고 어디에도 올라가지 않습니다')}});
 window.addEventListener('popstate',route);window.addEventListener('hashchange',route);route();
+// 휴대폰 설치용. 앱을 다시 펼쳤을 때 그사이 고친 것이 있으면(?v= 숫자가 바뀌었으면) 새 화면으로 바꾼다
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible')return;fetch('./',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).then(function(t){var old=[].some.call(document.querySelectorAll('script[src^="app."],link[href^="app."]'),function(x){return t.indexOf(x.getAttribute('src')||x.getAttribute('href'))<0});if(t.indexOf('app.js?v=')>0&&old)location.reload()}).catch(function(){})})}
 })();
